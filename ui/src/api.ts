@@ -110,5 +110,5 @@ export const api = {
 //   "quotes-updated"   payload: RefreshResult   (manual, automatic or tray refresh)
 //   "defi-synced"      payload: { accountId: string, result: SyncResult }
 //   "rebalance-suggested" payload: { walletId: string }
-//   "menu"             payload: "new-wallet" | "new-transaction" | "refresh" | "export" | "import" | "preferences" | "privacy"
+//   "menu"             payload: "new-wallet" | "new-transaction" | "refresh" | "export" | "import" | "preferences" | "privacy" | "donate"
 //   "open-file"        payload: string (path of a .json opened by double-click / drag; UI shows the import sheet)

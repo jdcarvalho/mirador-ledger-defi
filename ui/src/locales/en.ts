@@ -317,12 +317,35 @@ const en: Shape<Messages> = {
     commit: "Commit",
     license: "License",
     sourceCode: "Source code",
+    support: "Support the project",
     licenseNote:
       "Free software, with no warranty. You may redistribute and modify it under the AGPL-3.0 or later; modified versions must keep their source open.",
     buildDate: "Built on",
     saved: "Preferences saved",
     saving: "Saving…",
     autosave: "Changes are saved automatically.",
+  },
+  donate: {
+    title: "Support Mirador",
+    menu: "Support Mirador",
+    intro:
+      "Mirador is free, open source and ad-free. If it helps you look after your holdings, consider a crypto donation, straight to the project's wallets, with no middlemen.",
+    copy: "Copy address",
+    copied: "Address copied",
+    copiedShort: "Copied",
+    copyFailed: "Could not copy. Select the address and copy it manually.",
+    qrLabel: "QR code of the {{name}} donation address",
+    note: "Donations are voluntary and non-refundable. Always double-check the address before sending. Thank you for your support!",
+    btc: {
+      name: "Bitcoin",
+      networks: "Bitcoin network (on-chain).",
+      warning: "Send only BTC on the Bitcoin network.",
+    },
+    evm: {
+      name: "Ethereum and EVM networks",
+      networks: "ETH, USDC, USDT or DAI on Ethereum, Arbitrum, Base, Optimism or Polygon.",
+      warning: "Use EVM-compatible networks only. Do not send over Tron, Solana or other networks: the funds would be lost.",
+    },
   },
   defi: {
     addTitle: "Add Aave V3 account",

@@ -312,12 +312,35 @@ const ptBR = {
     commit: "Commit",
     license: "Licença",
     sourceCode: "Código-fonte",
+    support: "Apoie o projeto",
     licenseNote:
       "Software livre, sem nenhuma garantia. Você pode redistribuí-lo e modificá-lo sob a AGPL-3.0 ou posterior; versões modificadas precisam manter o código aberto.",
     buildDate: "Compilado em",
     saved: "Preferências salvas",
     saving: "Salvando…",
     autosave: "As mudanças são salvas automaticamente.",
+  },
+  donate: {
+    title: "Apoie o Mirador",
+    menu: "Apoiar o Mirador",
+    intro:
+      "O Mirador é gratuito, de código aberto e sem anúncios. Se ele ajuda você a cuidar do seu patrimônio, considere uma doação em cripto, direto para as carteiras do projeto, sem intermediários.",
+    copy: "Copiar endereço",
+    copied: "Endereço copiado",
+    copiedShort: "Copiado",
+    copyFailed: "Não consegui copiar. Selecione o endereço e copie manualmente.",
+    qrLabel: "QR code do endereço de doação em {{name}}",
+    note: "Doações são voluntárias e não são reembolsáveis. Confira sempre o endereço antes de enviar. Obrigado pelo apoio!",
+    btc: {
+      name: "Bitcoin",
+      networks: "Rede Bitcoin (on-chain).",
+      warning: "Envie só BTC pela rede Bitcoin.",
+    },
+    evm: {
+      name: "Ethereum e redes EVM",
+      networks: "ETH, USDC, USDT ou DAI na Ethereum, Arbitrum, Base, Optimism ou Polygon.",
+      warning: "Use só redes compatíveis com EVM. Não envie por Tron, Solana ou outras redes: o valor se perde.",
+    },
   },
   defi: {
     addTitle: "Adicionar conta Aave V3",

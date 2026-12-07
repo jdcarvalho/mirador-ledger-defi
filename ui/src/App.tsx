@@ -4,6 +4,7 @@ import { LockGate } from "./components/LockGate";
 import { Sidebar } from "./components/Sidebar";
 import { Toasts } from "./components/Toasts";
 import { Toolbar } from "./components/Toolbar";
+import { DonateDialog } from "./dialogs/DonateDialog";
 import { DefiAccountDialog } from "./dialogs/DefiAccountDialog";
 import { ExportDialog } from "./dialogs/ExportDialog";
 import { ImportSheet } from "./dialogs/ImportSheet";
@@ -34,6 +35,8 @@ function Dialogs() {
       return <ExportDialog />;
     case "defi":
       return <DefiAccountDialog account={dialog.account} />;
+    case "donate":
+      return <DonateDialog />;
   }
 }
 
