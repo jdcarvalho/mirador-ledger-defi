@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Urutau Ledger &amp; DeFi — your crypto portfolio, on your computer</title>
+    <meta name="description" content="⟦Free desktop app for macOS, Windows and Linux: average cost, Aave V3 positions with own capital, leverage and expenses kept apart, a Bitcoin mission and a cash target. No account, no server, no telemetry.⟧⟦App desktop gratuito para macOS, Windows e Linux: custo médio, posições na Aave V3 com capital próprio, alavancagem e gastos separados, Missão Bitcoin e percentual de caixa. Sem conta, sem servidor, sem telemetria.⟧" />
+    <meta property="og:title" content="Urutau Ledger &amp; DeFi" />
+    <meta property="og:description" content="⟦Your crypto portfolio and your Aave V3 positions, on your own computer.⟧⟦Seu portfólio cripto e suas posições na Aave V3, no seu próprio computador.⟧" />
+    <meta property="og:image" content="https://jdcarvalho.github.io/urutau-ledger-defi/icon.png" />
+    <link rel="icon" href="icon.png" />
+    <link rel="alternate" hreflang="en" href="https://jdcarvalho.github.io/urutau-ledger-defi/?lang=en" />
+    <link rel="alternate" hreflang="pt-BR" href="https://jdcarvalho.github.io/urutau-ledger-defi/?lang=pt" />
+    <link rel="alternate" hreflang="x-default" href="https://jdcarvalho.github.io/urutau-ledger-defi/" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main" data-t>⟦Skip to content⟧⟦Pular para o conteúdo⟧</a>
+    <header class="top">
+      <div class="wrap nav">
+        <a class="brand" href="#top" aria-label="Urutau Ledger &amp; DeFi">
+          <img src="icon.png" alt="" width="36" height="36" />
+          <span><strong>Urutau</strong> <span class="brand-sub">Ledger &amp; DeFi</span></span>
+        </a>
+        <nav class="links" aria-label="⟦Sections⟧⟦Seções⟧">
+          <a href="#features" data-t>⟦Features⟧⟦Funcionalidades⟧</a>
+          <a href="#privacy" data-t>⟦Privacy⟧⟦Privacidade⟧</a>
+          <a href="#download" data-t>⟦Download⟧⟦Download⟧</a>
+        </nav>
+        <div class="top-right">
+          <div class="lang-switch" role="group" aria-label="⟦Language⟧⟦Idioma⟧">
+            <button type="button" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
+            <button type="button" data-lang="pt" aria-pressed="false" lang="pt-BR" title="Português">PT</button>
+          </div>
+          <a class="gh" href="https://github.com/jdcarvalho/urutau-ledger-defi" aria-label="GitHub">
+            <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="wrap hero-text">
+          <p class="eyebrow" data-t>⟦Free and open source · macOS · Windows · Linux⟧⟦Gratuito e de código aberto · macOS · Windows · Linux⟧</p>
+          <h1 data-t>⟦Your crypto portfolio and your Aave positions. <span class="grad">On your computer, no one else's.</span>⟧⟦Seu portfólio cripto e suas posições na Aave. <span class="grad">No seu computador, de mais ninguém.</span>⟧</h1>
+          <p class="lead" data-t>⟦Real average cost on every buy, Aave V3 read straight from the chain with own capital, leverage and expenses kept apart, a Bitcoin mission and a cash target that rebalances itself. No account, no server, no telemetry.⟧⟦Custo médio de verdade a cada compra, Aave V3 lida direto da blockchain com capital próprio, alavancagem e gastos separados, Missão Bitcoin e um caixa-alvo que sugere o rebalanceamento. Sem conta, sem servidor, sem telemetria.⟧</p>
+          <div id="primary" class="primary" aria-live="polite">
+            <p class="muted" data-t>⟦Fetching the latest version…⟧⟦Buscando a versão mais recente…⟧</p>
+          </div>
+          <ul class="facts">
+            <li data-t>⟦No sign-up, ever⟧⟦Nunca pede cadastro⟧</li>
+            <li data-t>⟦Aave V3 on 11 networks⟧⟦Aave V3 em 11 redes⟧</li>
+            <li data-t>⟦Never asks for a private key⟧⟦Nunca pede chave privada⟧</li>
+          </ul>
+        </div>
+
+        <div class="wrap shot">
+          <div class="win" role="img" aria-label="⟦Urutau window: wallets in the sidebar, balance tiles and the positions table, with sample data⟧⟦Janela do Urutau: carteiras na barra lateral, caixas de saldo e a tabela de posições, com dados de exemplo⟧">
+            <div class="bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span><b>Urutau</b><span class="sp"></span>
+              <span class="tb" data-t>⟦Updated 2 min ago⟧⟦Atualizado há 2 min⟧</span><span class="bbtn" data-t>⟦Refresh ⌘R⟧⟦Atualizar ⌘R⟧</span>
+            </div>
+            <div class="app">
+              <nav class="side">
+                <a class="on"><i style="background: #3861fb"></i><span data-t>⟦All⟧⟦Todas⟧</span></a>
+                <small data-t>⟦Wallets⟧⟦Carteiras⟧</small>
+                <a><i style="background: #f7931a"></i>HODL</a>
+                <a><i style="background: #16c784"></i><span data-t>⟦Exchange⟧⟦Corretora⟧</span></a>
+                <a><i style="background: #8a94a8"></i>Cold wallet</a>
+                <small>DeFi</small>
+                <a><span class="tag aave">Aave V3</span><span data-t>⟦Main · Arbitrum⟧⟦Principal · Arbitrum⟧</span></a>
+                <a><span class="tag aave">Aave V3</span><span data-t>⟦Main · Base⟧⟦Principal · Base⟧</span></a>
+                <small data-t>⟦Review⟧⟦Revisão⟧</small>
+                <a data-t>⟦New deposits⟧⟦Novos depósitos⟧</a>
+              </nav>
+              <div class="main">
+                <div class="kpis">
+                  <div class="kpi hero-k"><span data-t>⟦Total balance⟧⟦Saldo total⟧</span><b data-t>⟦$84,312.40⟧⟦US$ 84.312,40⟧</b></div>
+                  <div class="kpi"><span data-t>⟦24h change⟧⟦Variação 24h⟧</span><b class="up" data-t>⟦▲ +$1,250.18⟧⟦▲ +US$ 1.250,18⟧</b><span class="pill" data-t>⟦▲ +1.51%⟧⟦▲ +1,51%⟧</span></div>
+                  <div class="kpi"><span data-t>⟦Total P&amp;L⟧⟦P&amp;L total⟧</span><b class="up" data-t>⟦▲ +$21,904.62⟧⟦▲ +US$ 21.904,62⟧</b><span class="pill" data-t>⟦▲ +35.10%⟧⟦▲ +35,10%⟧</span></div>
+                  <div class="kpi hide-s">
+                    <span data-t>⟦Balance in other units⟧⟦Saldo em outras unidades⟧</span>
+                    <ul class="units">
+                      <li><span data-t>⟦0.88712542⟧⟦0,88712542⟧</span> <em>BTC</em></li>
+                      <li><span data-t>⟦463,718.20⟧⟦463.718,20⟧</span> <em>BRL</em></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="tbl">
+                  <table>
+                    <thead>
+                      <tr><th data-t>⟦Asset⟧⟦Ativo⟧</th><th data-t>⟦Price⟧⟦Preço⟧</th><th class="hide-s">24h</th><th class="hide-s" data-t>⟦Amount⟧⟦Quantidade⟧</th><th data-t>⟦Value⟧⟦Valor⟧</th><th class="hide-s" data-t>⟦% wallet⟧⟦% cart.⟧</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><span class="coin"><i style="background: #f7931a"></i><b>BTC</b></span></td><td class="price" data-t>⟦$95,040.00⟧⟦US$ 95.040,00⟧</td><td class="up hide-s" data-t>⟦▲ +2.35%⟧⟦▲ +2,35%⟧</td><td class="hide-s" data-t>⟦0.52 BTC⟧⟦0,52 BTC⟧</td><td data-t>⟦$49,420.80⟧⟦US$ 49.420,80⟧</td><td class="hide-s"><span data-t>⟦58.6%⟧⟦58,6%⟧</span><span class="meter"><s style="width: 59%"></s></span></td></tr>
+                      <tr><td><span class="coin"><i style="background: #f5b300"></i><b>WBTC</b> <span class="tag aave">Aave V3</span></span></td><td class="price" data-t>⟦$95,010.00⟧⟦US$ 95.010,00⟧</td><td class="up hide-s" data-t>⟦▲ +2.31%⟧⟦▲ +2,31%⟧</td><td class="hide-s" data-t>⟦0.25 WBTC⟧⟦0,25 WBTC⟧</td><td data-t>⟦$23,752.50⟧⟦US$ 23.752,50⟧</td><td class="hide-s"><span data-t>⟦28.2%⟧⟦28,2%⟧</span><span class="meter"><s style="width: 28%"></s></span></td></tr>
+                      <tr><td><span class="coin"><i style="background: #627eea"></i><b>ETH</b></span></td><td class="price" data-t>⟦$3,610.00⟧⟦US$ 3.610,00⟧</td><td class="down hide-s" data-t>⟦▼ −1.80%⟧⟦▼ −1,80%⟧</td><td class="hide-s" data-t>⟦4.1 ETH⟧⟦4,1 ETH⟧</td><td data-t>⟦$14,801.00⟧⟦US$ 14.801,00⟧</td><td class="hide-s"><span data-t>⟦17.6%⟧⟦17,6%⟧</span><span class="meter"><s style="width: 18%"></s></span></td></tr>
+                      <tr><td><span class="coin"><i style="background: #26a17b"></i><b>USDT</b> <span class="tag cash" data-t>⟦cash⟧⟦caixa⟧</span></span></td><td class="price" data-t>⟦$1.00⟧⟦US$ 1,00⟧</td><td class="hide-s" data-t>⟦0.00%⟧⟦0,00%⟧</td><td class="hide-s" data-t>⟦6,000 USDT⟧⟦6.000 USDT⟧</td><td data-t>⟦$6,000.00⟧⟦US$ 6.000,00⟧</td><td class="hide-s"><span data-t>⟦7.1%⟧⟦7,1%⟧</span><span class="meter"><s style="width: 7%"></s></span></td></tr>
+                      <tr class="debt"><td><span class="coin"><i style="background: #2775ca"></i><b>USDC</b> <span class="tag debt" data-t>⟦debt⟧⟦dívida⟧</span></span></td><td class="price" data-t>⟦$1.00⟧⟦US$ 1,00⟧</td><td class="hide-s" data-t>⟦0.00%⟧⟦0,00%⟧</td><td class="hide-s" data-t>⟦−9,661.90 USDC⟧⟦−9.661,90 USDC⟧</td><td class="down" data-t>⟦−$9,661.90⟧⟦−US$ 9.661,90⟧</td><td class="hide-s" data-t>⟦−11.5%⟧⟦−11,5%⟧</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="shot-note" data-t>⟦Sample data. Same layout, labels and badges as the app.⟧⟦Dados de exemplo. Mesmo layout, rótulos e selos do app.⟧</p>
+        </div>
+      </section>
+
+      <section class="strip" aria-label="⟦Principles⟧⟦Princípios⟧">
+        <div class="wrap strip-row">
+          <div><b data-t>⟦Local first⟧⟦Local primeiro⟧</b><span data-t>⟦One SQLite file on your computer⟧⟦Um arquivo SQLite no seu computador⟧</span></div>
+          <div><b data-t>⟦Read-only on-chain⟧⟦Só leitura on-chain⟧</b><span data-t>⟦Public address only, no wallet connection⟧⟦Só o endereço público, sem conectar carteira⟧</span></div>
+          <div><b data-t>⟦Exact math⟧⟦Contas exatas⟧</b><span data-t>⟦Decimal money, tested Rust core⟧⟦Dinheiro em decimal, núcleo em Rust testado⟧</span></div>
+          <div><b data-t>⟦Yours to keep⟧⟦Seu para sempre⟧</b><span data-t>⟦Open JSON export, AGPL source⟧⟦Exportação em JSON aberto, código AGPL⟧</span></div>
+        </div>
+      </section>
+
+      <section class="band pillars">
+        <div class="wrap">
+          <p class="kicker" data-t>⟦What makes it different⟧⟦O que faz a diferença⟧</p>
+          <h2 data-t>⟦Three things your exchange app will never tell you⟧⟦Três coisas que o app da corretora nunca vai te contar⟧</h2>
+
+          <div class="pillar">
+            <div class="txt">
+              <span class="badge aave-b">Aave V3</span>
+              <h3 data-t>⟦Is your Aave position really paying off?⟧⟦Sua posição na Aave está mesmo valendo a pena?⟧</h3>
+              <p data-t>⟦The Aave balance mixes your money, borrowed money and what you already spent. Urutau reads every event on-chain and lets you classify each one, so the result is measured against the capital that actually left your pocket.⟧⟦O saldo na Aave mistura o seu dinheiro, o dinheiro emprestado e o que você já gastou. O Urutau lê cada evento on-chain e deixa você classificar um por um, para medir o resultado sobre o capital que realmente saiu do seu bolso.⟧</p>
+              <ul class="checks">
+                <li data-t>⟦<span class="chip c-own">Own capital</span> supply that came from one of your wallets, taken out at average cost.⟧⟦<span class="chip c-own">Capital próprio</span> supply que veio de uma carteira sua, retirado pelo custo médio.⟧</li>
+                <li data-t>⟦<span class="chip c-lev">Leverage</span> what was borrowed and went back into the position.⟧⟦<span class="chip c-lev">Alavancagem</span> o que foi emprestado e voltou para a posição.⟧</li>
+                <li data-t>⟦<span class="chip c-exp">Expense</span> borrowing that left for real life, with the reason.⟧⟦<span class="chip c-exp">Gasto</span> empréstimo que saiu para a vida real, com o motivo.⟧</li>
+                <li data-t>⟦Withdrawals split into recovered capital and realized profit; simulate one and see the health factor before you act.⟧⟦Saques divididos em capital recuperado e lucro realizado; simule um e veja o health factor antes de agir.⟧</li>
+              </ul>
+            </div>
+            <div class="panel" role="img" aria-label="⟦Classified Aave events and the result on own capital, with sample data⟧⟦Eventos da Aave classificados e o resultado sobre o capital próprio, com dados de exemplo⟧">
+              <h4 data-t>⟦Aave V3 · Main · Arbitrum⟧⟦Aave V3 · Principal · Arbitrum⟧</h4>
+              <div class="hf">
+                <span data-t>⟦Health factor⟧⟦Health factor⟧</span><b data-t>⟦1.82⟧⟦1,82⟧</b><span data-t>⟦alert below 1.50⟧⟦alerta abaixo de 1,50⟧</span>
+              </div>
+              <div class="hfbar"><s></s></div>
+              <div>
+                <div class="ev"><time data-t>⟦Mar 12, 2025⟧⟦12/03/2025⟧</time><span data-t>⟦Supply <b>0.12 WBTC</b>⟧⟦Supply <b>0,12 WBTC</b>⟧</span><span class="chip c-own" data-t>⟦Own capital⟧⟦Capital próprio⟧</span><small data-t>⟦Came from the HODL wallet⟧⟦Veio da carteira HODL⟧</small></div>
+                <div class="ev"><time data-t>⟦Mar 12, 2025⟧⟦12/03/2025⟧</time><span data-t>⟦Borrow <b>7,000 USDC</b>⟧⟦Empréstimo <b>7.000 USDC</b>⟧</span><span class="chip c-lev" data-t>⟦Leverage⟧⟦Alavancagem⟧</span><small data-t>⟦Used to buy more WBTC⟧⟦Usado para comprar mais WBTC⟧</small></div>
+                <div class="ev"><time data-t>⟦Mar 13, 2025⟧⟦13/03/2025⟧</time><span data-t>⟦Supply <b>0.13 WBTC</b>⟧⟦Supply <b>0,13 WBTC</b>⟧</span><span class="chip c-lev" data-t>⟦Leverage⟧⟦Alavancagem⟧</span><small data-t>⟦Bought with the loan⟧⟦Comprado com o empréstimo⟧</small></div>
+                <div class="ev"><time data-t>⟦Jun 2, 2025⟧⟦02/06/2025⟧</time><span data-t>⟦Borrow <b>2,500 USDC</b>⟧⟦Empréstimo <b>2.500 USDC</b>⟧</span><span class="chip c-exp" data-t>⟦Expense⟧⟦Gasto⟧</span><small data-t>⟦Reason: emergency fund⟧⟦Motivo: reserva de emergência⟧</small></div>
+              </div>
+              <div class="res">
+                <div><span data-t>⟦Own capital in⟧⟦Capital próprio aportado⟧</span><b data-t>⟦0.12 BTC⟧⟦0,12 BTC⟧</b></div>
+                <div><span data-t>⟦Net worth⟧⟦Patrimônio líquido⟧</span><b data-t>⟦0.15 BTC⟧⟦0,15 BTC⟧</b></div>
+                <div class="gain"><span data-t>⟦Result⟧⟦Resultado⟧</span><b class="up" data-t>⟦+0.03 BTC · +25%⟧⟦+0,03 BTC · +25%⟧</b></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pillar flip">
+            <div class="txt">
+              <span class="badge btc-b">₿</span>
+              <h3 data-t>⟦Stack sats, milestone by milestone⟧⟦Acumule sats, marco a marco⟧</h3>
+              <p data-t>⟦Give a wallet a Bitcoin Mission: a target such as 1 BTC and the size of each milestone. BTC and wrapped BTC (WBTC, cbBTC, tBTC) count 1:1.⟧⟦Dê a uma carteira uma Missão Bitcoin: um alvo como 1 BTC e o tamanho de cada marco. BTC e BTC embrulhado (WBTC, cbBTC, tBTC) contam 1:1.⟧</p>
+              <ul class="checks">
+                <li data-t>⟦A progress bar with every milestone reached highlighted.⟧⟦Barra de progresso com cada marco alcançado em destaque.⟧</li>
+                <li data-t>⟦How much is left to the next milestone and to the target, always in BTC.⟧⟦Quanto falta para o próximo marco e para o alvo, sempre em BTC.⟧</li>
+                <li data-t>⟦On only where it makes sense, like your long-term wallet.⟧⟦Ligada só onde faz sentido, como a carteira de longo prazo.⟧</li>
+              </ul>
+            </div>
+            <div class="panel" role="img" aria-label="⟦Bitcoin Mission at 0.52 of 1 BTC, 5 of 10 milestones, with sample data⟧⟦Missão Bitcoin em 0,52 de 1 BTC, 5 de 10 marcos, com dados de exemplo⟧">
+              <div class="mis-head"><b data-t>⟦₿ Bitcoin Mission⟧⟦₿ Missão Bitcoin⟧</b><span>HODL</span><span class="up push">52%</span></div>
+              <div class="big" data-t>⟦0.52 <span>/ 1 BTC</span>⟧⟦0,52 <span>/ 1 BTC</span>⟧</div>
+              <div class="track"><s style="width: 52%"></s><i class="hit" style="left: 10%"></i><i class="hit" style="left: 20%"></i><i class="hit" style="left: 30%"></i><i class="hit" style="left: 40%"></i><i class="hit" style="left: 50%"></i><i style="left: 60%"></i><i style="left: 70%"></i><i style="left: 80%"></i><i style="left: 90%"></i></div>
+              <p class="muted small" data-t>⟦5 of 10 milestones · 0.08 BTC to 0.6 BTC · 0.48 BTC to the target⟧⟦5 de 10 marcos · faltam 0,08 BTC para 0,6 BTC · 0,48 BTC até o alvo⟧</p>
+            </div>
+          </div>
+
+          <div class="pillar">
+            <div class="txt">
+              <span class="badge cash-b">%</span>
+              <h3 data-t>⟦A cash target that keeps you disciplined⟧⟦Um caixa-alvo que mantém a disciplina⟧</h3>
+              <p data-t>⟦Each wallet can have a cash target with a tolerance, like 10% ± 2 points. Stablecoins and fiat count as cash, and the percentage is recalculated on every quote refresh.⟧⟦Cada carteira pode ter um caixa-alvo com tolerância, como 10% ± 2 pontos. Stablecoins e moeda fiduciária contam como caixa, e o percentual é recalculado a cada atualização de cotações.⟧</p>
+              <ul class="checks">
+                <li data-t>⟦Out of range? A buy or sell suggestion to get back on target.⟧⟦Saiu da faixa? Uma sugestão de compra ou venda para voltar ao alvo.⟧</li>
+                <li data-t>⟦Split across the wallet's assets by their current weight, with the new average cost.⟧⟦Dividida entre os ativos da carteira pelo peso atual, com o novo custo médio.⟧</li>
+                <li data-t>⟦Record it in one click, snooze or dismiss; a system notification lets you know.⟧⟦Registre com um clique, adie ou ignore; uma notificação do sistema avisa.⟧</li>
+              </ul>
+            </div>
+            <div class="panel" role="img" aria-label="⟦Cash at 13.4%, above the 8% to 12% range, with a buy suggestion, sample data⟧⟦Caixa em 13,4%, acima da faixa de 8% a 12%, com sugestão de compra, dados de exemplo⟧">
+              <h4 data-t>⟦Exchange · cash⟧⟦Corretora · caixa⟧</h4>
+              <div class="cash-row"><b data-t>⟦13.4%⟧⟦13,4%⟧</b><span data-t>⟦Target 10% ± 2 pts⟧⟦Alvo 10% ± 2 p.p.⟧</span><span class="chip c-exp" data-t>⟦Out of range⟧⟦Fora da faixa⟧</span></div>
+              <div class="meter2"><div class="bandz" style="left: 32%; width: 16%"></div><span class="now" style="left: 53.6%" data-t>⟦13.4%⟧⟦13,4%⟧</span></div>
+              <div class="ticks"><span style="left: 3%">0%</span><span style="left: 32%">8%</span><span style="left: 48%">12%</span><span style="left: 96%">25%</span></div>
+              <h4 data-t>⟦Suggestion: buy $680.00⟧⟦Sugestão: comprar US$ 680,00⟧</h4>
+              <div class="sug">
+                <div><span>BTC<i class="w" style="width: 60%"></i></span><b data-t>⟦$408.00⟧⟦US$ 408,00⟧</b></div>
+                <div><span>ETH<i class="w" style="width: 30%"></i></span><b data-t>⟦$204.00⟧⟦US$ 204,00⟧</b></div>
+                <div><span>SOL<i class="w" style="width: 10%"></i></span><b data-t>⟦$68.00⟧⟦US$ 68,00⟧</b></div>
+              </div>
+              <div class="btns"><span data-t>⟦Record⟧⟦Registrar⟧</span><span data-t>⟦Snooze⟧⟦Adiar⟧</span><span data-t>⟦Dismiss⟧⟦Ignorar⟧</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band soft" id="features">
+        <div class="wrap">
+          <p class="kicker" data-t>⟦Everything it does⟧⟦Tudo o que ele faz⟧</p>
+          <h2 data-t>⟦A complete ledger, not just a price ticker⟧⟦Um livro-razão completo, não só uma lista de preços⟧</h2>
+          <div class="grid">
+            <article class="card">
+              <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2" /><path d="M16 12h5v4h-5a2 2 0 0 1 0-4z" /><path d="M5 6l11-3 1 3" /></svg></span>
+              <h3 data-t>⟦Wallets and average cost⟧⟦Carteiras e custo médio⟧</h3>
+              <ul>
+                <li data-t>⟦Wallets with name, color and icon, reordered by dragging, and an “All” view that adds everything up⟧⟦Carteiras com nome, cor e ícone, reordenadas arrastando, e uma visão “Todas” que soma tudo⟧</li>
+                <li data-t>⟦Buys, sells and transfers between wallets, with price or total paid, fee and note⟧⟦Compras, vendas e transferências entre carteiras, com preço ou total pago, taxa e nota⟧</li>
+                <li data-t>⟦Average cost and realized and unrealized P&amp;L; the buy form shows the new average cost live⟧⟦Custo médio e P&amp;L realizado e não realizado; o formulário de compra mostra o novo custo médio na hora⟧</li>
+                <li data-t>⟦Manual assets for anything without a quote; BTC in BTC or sats⟧⟦Ativos manuais para o que não tem cotação; BTC em BTC ou sats⟧</li>
+              </ul>
+            </article>
+            <article class="card a">
+              <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 13l9 5 9-5" /></svg></span>
+              <h3 data-t>⟦Aave V3, read-only⟧⟦Aave V3, só leitura⟧</h3>
+              <ul>
+                <li data-t>⟦By public address or ENS on Ethereum, Arbitrum, Base, Polygon, Optimism, Avalanche, Gnosis, Scroll, BNB Chain, Linea and zkSync⟧⟦Por endereço público ou ENS em Ethereum, Arbitrum, Base, Polygon, Optimism, Avalanche, Gnosis, Scroll, BNB Chain, Linea e zkSync⟧</li>
+                <li data-t>⟦Supply, debt, health factor, LTV and APYs, with an on-chain RPC fallback⟧⟦Supply, dívida, health factor, LTV e APYs, com RPC on-chain de reserva⟧</li>
+                <li data-t>⟦Full event history valued in USD on the day, with a “New deposits” review queue⟧⟦Histórico completo de eventos com valor em USD na data, e uma fila de “Novos depósitos” para revisar⟧</li>
+                <li data-t>⟦Health factor alert, withdrawal simulator and one-click reconciliation of interest⟧⟦Alerta de health factor, simulador de saque e reconciliação de juros com um clique⟧</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></svg></span>
+              <h3 data-t>⟦Quotes that respect free tiers⟧⟦Cotações que respeitam a cota grátis⟧</h3>
+              <ul>
+                <li data-t>⟦1h, 24h and 7d change for the whole portfolio in a single request⟧⟦Variação de 1h, 24h e 7d de todo o portfólio numa só consulta⟧</li>
+                <li data-t>⟦CoinGecko or CoinMarketCap, with Binance as a fallback⟧⟦CoinGecko ou CoinMarketCap, com a Binance como reserva⟧</li>
+                <li data-t>⟦Refresh with <kbd>⌘R</kbd> or automatically every 5, 15 or 60 minutes⟧⟦Atualização com <kbd>⌘R</kbd> ou automática a cada 5, 15 ou 60 minutos⟧</li>
+                <li data-t>⟦Local cache so the app opens instantly; charts for 7 days, 30 days and 1 year⟧⟦Cache local para o app abrir na hora; gráficos de 7 dias, 30 dias e 1 ano⟧</li>
+              </ul>
+            </article>
+            <article class="card g">
+              <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z" /><path d="M15 3.5A9 9 0 0 1 20.5 9H15z" /></svg></span>
+              <h3 data-t>⟦Portfolio at a glance⟧⟦Portfólio num relance⟧</h3>
+              <ul>
+                <li data-t>⟦Total, 24h change, P&amp;L over cost and the total in other units (USD, BTC, ETH, BRL…)⟧⟦Total, variação 24h, P&amp;L sobre o custo e o total em outras unidades (USD, BTC, ETH, BRL…)⟧</li>
+                <li data-t>⟦Positions table sortable by any column, with small balances hidden if you like⟧⟦Tabela de posições ordenável por qualquer coluna, com saldos pequenos escondidos se quiser⟧</li>
+                <li data-t>⟦Allocation chart, assets under 2% grouped⟧⟦Gráfico de alocação, ativos abaixo de 2% agrupados⟧</li>
+                <li data-t>⟦Privacy mode hides every amount (<kbd>⇧⌘H</kbd>)⟧⟦Modo privacidade esconde todos os valores (<kbd>⇧⌘H</kbd>)⟧</li>
+              </ul>
+            </article>
+            <article class="card o">
+              <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" /></svg></span>
+              <h3 data-t>⟦Cash target and Bitcoin Mission⟧⟦Caixa-alvo e Missão Bitcoin⟧</h3>
+              <ul>
+                <li data-t>⟦Cash target and tolerance per wallet⟧⟦Caixa-alvo e tolerância por carteira⟧</li>
+                <li data-t>⟦Rebalancing suggestions split across the wallet's assets, recorded in one click⟧⟦Sugestões de rebalanceamento divididas entre os ativos da carteira, registradas com um clique⟧</li>
+                <li data-t>⟦A BTC accumulation target per wallet with milestones on a progress bar⟧⟦Uma meta de acumulação de BTC por carteira, com marcos numa barra de progresso⟧</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg></span>
+              <h3 data-t>⟦Locked when you're away⟧⟦Trancado quando você sai⟧</h3>
+              <ul>
+                <li data-t>⟦Unlock with Touch ID, Windows Hello or your Linux password⟧⟦Desbloqueio com Touch ID, Windows Hello ou a senha do Linux⟧</li>
+                <li data-t>⟦Lock instantly with <kbd>⌘L</kbd>; the menu bar widget hides balances while locked⟧⟦Bloqueio na hora com <kbd>⌘L</kbd>; o widget da barra de menus esconde os saldos enquanto bloqueado⟧</li>
+                <li data-t>⟦API keys in the system vault (Keychain, Credential Manager, Secret Service)⟧⟦Chaves de API no cofre do sistema (Keychain, Credential Manager, Secret Service)⟧</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" /><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg></span>
+              <h3 data-t>⟦Your data, portable⟧⟦Seus dados, portáveis⟧</h3>
+              <ul>
+                <li data-t>⟦Full export to a documented JSON schema, or a single wallet⟧⟦Exportação completa num esquema JSON documentado, ou de uma carteira só⟧</li>
+                <li data-t>⟦Import with validation and preview, replace or merge; double-click or drag the file⟧⟦Importação com validação e pré-visualização, substituindo ou mesclando; dê dois cliques ou arraste o arquivo⟧</li>
+                <li data-t>⟦Ten automatic backups; move the database to any folder⟧⟦Dez backups automáticos; mova o banco para qualquer pasta⟧</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg></span>
+              <h3 data-t>⟦A real desktop app⟧⟦Um app desktop de verdade⟧</h3>
+              <ul>
+                <li data-t>⟦Balance, change and lowest health factor in the menu bar or tray⟧⟦Saldo, variação e menor health factor na barra de menus ou na bandeja⟧</li>
+                <li data-t>⟦Light, dark or system theme; keyboard shortcuts everywhere⟧⟦Tema claro, escuro ou do sistema; atalhos de teclado por toda parte⟧</li>
+                <li data-t>⟦English and Portuguese, guided first-run setup⟧⟦Inglês e português, com configuração inicial guiada⟧</li>
+                <li data-t>⟦Tells you when a new version is out⟧⟦Avisa quando sai uma versão nova⟧</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="privacy">
+        <div class="wrap privacy">
+          <div>
+            <p class="kicker" data-t>⟦Private by design⟧⟦Privado por princípio⟧</p>
+            <h2 data-t>⟦Nothing to sign up for. Nothing to leak.⟧⟦Nada para cadastrar. Nada para vazar.⟧</h2>
+            <p class="lead-dark" data-t>⟦Urutau has no servers of its own. Your balances, transactions and notes never leave your computer.⟧⟦O Urutau não tem servidores próprios. Seus saldos, transações e notas nunca saem do seu computador.⟧</p>
+          </div>
+          <dl class="flows">
+            <div><dt data-t>⟦Quote APIs receive⟧⟦As APIs de cotação recebem⟧</dt><dd data-t>⟦Coin IDs. Not your amounts.⟧⟦IDs de moedas. Não as suas quantidades.⟧</dd></div>
+            <div><dt data-t>⟦Aave and RPC nodes receive⟧⟦A Aave e os nós RPC recebem⟧</dt><dd data-t>⟦The public address you look up. Never a key or a signature.⟧⟦O endereço público consultado. Nunca uma chave ou assinatura.⟧</dd></div>
+            <div><dt data-t>⟦The update check sends⟧⟦A verificação de versões envia⟧</dt><dd data-t>⟦The app version, and you can turn it off.⟧⟦A versão do app, e dá para desligar.⟧</dd></div>
+            <div><dt data-t>⟦Telemetry⟧⟦Telemetria⟧</dt><dd data-t>⟦None. Check the source code.⟧⟦Nenhuma. Confira no código-fonte.⟧</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="band soft name">
+        <div class="wrap name-row">
+          <img src="icon.png" alt="" width="128" height="128" />
+          <div>
+            <h2 data-t>⟦Why an urutau?⟧⟦Por que um urutau?⟧</h2>
+            <p data-t>⟦The urutau, or common potoo, is a Brazilian bird that spends the whole day perfectly still on a branch, camouflaged as bark, eyes half-closed and always watching. That is the job: keep an eye on your portfolio without ever exposing it.⟧⟦O urutau é uma ave brasileira que passa o dia inteiro imóvel num galho, camuflada de casca de árvore, de olhos semicerrados e sempre vigiando. É esse o trabalho: ficar de olho no seu portfólio sem nunca expô-lo.⟧</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band end" id="download">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="wrap">
+          <h2 data-t>⟦Get Urutau. It's free.⟧⟦Baixe o Urutau. É de graça.⟧</h2>
+          <p class="lead" data-t>⟦One installer for your system, a minute to set up, and your portfolio stays yours.⟧⟦Um instalador para o seu sistema, um minuto de configuração, e o seu portfólio continua seu.⟧</p>
+          <div id="primary-end" class="primary" aria-live="polite"></div>
+
+          <div class="first-run">
+            <h3 data-t>⟦First launch⟧⟦Primeira abertura⟧</h3>
+            <dl class="notes">
+              <div><dt>macOS</dt><dd data-t>⟦If macOS blocks the app, open System Settings › Privacy &amp; Security and click “Open Anyway”. Requires macOS 12 or later; one file for Intel and Apple Silicon.⟧⟦Se o macOS bloquear, vá em Ajustes do Sistema › Privacidade e Segurança e clique em “Abrir Mesmo Assim”. Requer macOS 12 ou mais recente; um arquivo para Intel e Apple Silicon.⟧</dd></div>
+              <div><dt>Windows</dt><dd data-t>⟦If SmartScreen warns you, click “More info” and then “Run anyway”. Prefer the .exe installer; the .msi is for managed installs.⟧⟦Se o SmartScreen avisar, clique em “Mais informações” e depois em “Executar assim mesmo”. Prefira o instalador .exe; o .msi é para instalações gerenciadas.⟧</dd></div>
+              <div><dt>Linux</dt><dd data-t>⟦The AppImage runs on any distribution: make it executable (chmod +x) and open it. The .deb installs on Debian, Ubuntu and derivatives.⟧⟦O AppImage roda em qualquer distribuição: dê permissão de execução (chmod +x) e abra. O .deb instala no Debian, Ubuntu e derivados.⟧</dd></div>
+            </dl>
+          </div>
+
+          <div class="history">
+            <div class="history-head">
+              <h3 data-t>⟦All versions⟧⟦Todas as versões⟧</h3>
+              <div class="filters" role="group" aria-label="⟦System⟧⟦Sistema⟧">
+                <button type="button" data-os="all" aria-pressed="true" data-t>⟦All⟧⟦Todos⟧</button>
+                <button type="button" data-os="mac" aria-pressed="false">macOS</button>
+                <button type="button" data-os="windows" aria-pressed="false">Windows</button>
+                <button type="button" data-os="linux" aria-pressed="false">Linux</button>
+              </div>
+            </div>
+            <div id="releases"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-row">
+        <span data-t>⟦Free software under the AGPL-3.0-or-later license.⟧⟦Software livre sob a licença AGPL-3.0-or-later.⟧</span>
+        <a href="https://github.com/jdcarvalho/urutau-ledger-defi" data-t>⟦Source code⟧⟦Código-fonte⟧</a>
+        <a href="https://github.com/jdcarvalho/urutau-ledger-defi/blob/main/CONTRIBUTING.md" data-t>⟦Contribute⟧⟦Contribua⟧</a>
+        <a href="https://github.com/jdcarvalho/urutau-ledger-defi#support-the-project" data-t>⟦Support the project⟧⟦Apoie o projeto⟧</a>
+        <a href="https://github.com/jdcarvalho/urutau-ledger-defi/releases" data-t>⟦Releases on GitHub⟧⟦Releases no GitHub⟧</a>
+      </div>
+    </footer>
+
+    <script src="i18n-pt.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

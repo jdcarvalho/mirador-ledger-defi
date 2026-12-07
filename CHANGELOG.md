@@ -6,6 +6,13 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
 
 ## [Unreleased]
 
+### Changed
+- The download page is now a landing page: a hero with the download button for the visitor's
+  system, a reproduction of the app window, the three highlights (own capital on Aave V3, Bitcoin
+  Mission and cash target), every feature, what leaves your computer and what doesn't, and the
+  download section with first-launch notes and every version. Still in English and Portuguese,
+  light and dark, with no third-party requests besides the GitHub API.
+
 ## [1.15.0] — 2026-12-07
 
 ### Changed
