@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- Source of site/og.png (1200×630, the link preview image). Render it with a headless browser
+     at 1200×630, e.g.: brave --headless --window-size=1200,630 --screenshot=site/og.png og.html -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        background: #0b111c;
+        color: #e8ebf2;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+        position: relative;
+      }
+      .glow {
+        position: absolute; inset: 0;
+        background:
+          radial-gradient(40% 55% at 12% 20%, rgb(56 97 251 / 45%), transparent 70%),
+          radial-gradient(35% 50% at 78% 0%, rgb(182 80 158 / 35%), transparent 70%),
+          radial-gradient(30% 40% at 60% 100%, rgb(247 147 26 / 22%), transparent 70%);
+      }
+      .text { position: absolute; left: 72px; top: 64px; width: 600px; }
+      .brand { display: flex; align-items: center; gap: 18px; font-size: 30px; font-weight: 700; }
+      .brand img { width: 76px; height: 76px; border-radius: 50%; }
+      .brand span { color: #93a0b6; font-weight: 500; }
+      h1 { font-size: 58px; line-height: 1.04; letter-spacing: -0.035em; margin: 34px 0 0; font-weight: 800; }
+      .grad { background: linear-gradient(90deg, #8aa2ff, #e29bd0 55%, #ffc27a); -webkit-background-clip: text; color: transparent; }
+      ul { list-style: none; padding: 0; margin: 30px 0 0; display: flex; flex-direction: column; gap: 10px; font-size: 22px; font-weight: 600; color: #c8d0de; }
+      li::before { content: "✓"; color: #16c784; margin-right: 12px; }
+      .shot {
+        position: absolute; left: 690px; top: 120px; width: 900px;
+        border-radius: 14px; border: 1px solid #2b2f3d;
+        box-shadow: 0 30px 90px rgb(56 97 251 / 35%), 0 20px 50px rgb(0 0 0 / 60%);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <img class="shot" src="og-window.png" alt="" />
+    <div class="text">
+      <div class="brand"><img src="../site/icon.png" alt="" />Urutau <span>Ledger &amp; DeFi</span></div>
+      <h1>Your crypto portfolio and Aave positions. <span class="grad">On your computer.</span></h1>
+      <ul>
+        <li>Free and open source</li>
+        <li>macOS · Windows · Linux</li>
+        <li>No account, no server, no telemetry</li>
+      </ul>
+    </div>
+  </body>
+</html>

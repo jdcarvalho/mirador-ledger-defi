@@ -1,26 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{LANG}}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Urutau Ledger &amp; DeFi — your crypto portfolio, on your computer</title>
+    <title data-t>⟦Urutau Ledger &amp; DeFi — your crypto portfolio, on your computer⟧⟦Urutau Ledger &amp; DeFi — seu portfólio cripto, no seu computador⟧</title>
     <meta name="description" content="⟦Free desktop app for macOS, Windows and Linux: average cost, Aave V3 positions with own capital, leverage and expenses kept apart, a Bitcoin mission and a cash target. No account, no server, no telemetry.⟧⟦App desktop gratuito para macOS, Windows e Linux: custo médio, posições na Aave V3 com capital próprio, alavancagem e gastos separados, Missão Bitcoin e percentual de caixa. Sem conta, sem servidor, sem telemetria.⟧" />
-    <meta property="og:title" content="Urutau Ledger &amp; DeFi" />
-    <meta property="og:description" content="⟦Your crypto portfolio and your Aave V3 positions, on your own computer.⟧⟦Seu portfólio cripto e suas posições na Aave V3, no seu próprio computador.⟧" />
-    <meta property="og:image" content="https://jdcarvalho.github.io/urutau-ledger-defi/icon.png" />
-    <link rel="icon" href="icon.png" />
-    <link rel="alternate" hreflang="en" href="https://jdcarvalho.github.io/urutau-ledger-defi/?lang=en" />
-    <link rel="alternate" hreflang="pt-BR" href="https://jdcarvalho.github.io/urutau-ledger-defi/?lang=pt" />
-    <link rel="alternate" hreflang="x-default" href="https://jdcarvalho.github.io/urutau-ledger-defi/" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="canonical" href="{{CANONICAL}}" />
+    <link rel="alternate" hreflang="en" href="{{SITE}}" />
+    <link rel="alternate" hreflang="pt-BR" href="{{SITE}}pt/" />
+    <link rel="alternate" hreflang="x-default" href="{{SITE}}" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="{{SITE}}llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Urutau Ledger &amp; DeFi" />
+    <meta property="og:url" content="{{CANONICAL}}" />
+    <meta property="og:locale" content="{{OG_LOCALE}}" />
+    <meta property="og:title" content="⟦Urutau — your crypto portfolio, on your computer⟧⟦Urutau — seu portfólio cripto, no seu computador⟧" />
+    <meta property="og:description" content="⟦Your crypto portfolio and your Aave V3 positions, on your own computer. Free and open source.⟧⟦Seu portfólio cripto e suas posições na Aave V3, no seu próprio computador. Gratuito e de código aberto.⟧" />
+    <meta property="og:image" content="{{SITE}}og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="⟦Urutau Ledger &amp; DeFi: the urutau icon and the app window⟧⟦Urutau Ledger &amp; DeFi: o ícone do urutau e a janela do app⟧" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="{{ROOT}}icon.png" />
+    <link rel="apple-touch-icon" href="{{ROOT}}icon.png" />
+    <link rel="stylesheet" href="{{ROOT}}style.css" />
+    {{JSONLD}}
   </head>
   <body>
     <a class="skip" href="#main" data-t>⟦Skip to content⟧⟦Pular para o conteúdo⟧</a>
     <header class="top">
       <div class="wrap nav">
         <a class="brand" href="#top" aria-label="Urutau Ledger &amp; DeFi">
-          <img src="icon.png" alt="" width="36" height="36" />
+          <img src="{{ROOT}}icon.png" alt="" width="36" height="36" />
           <span><strong>Urutau</strong> <span class="brand-sub">Ledger &amp; DeFi</span></span>
         </a>
         <nav class="links" aria-label="⟦Sections⟧⟦Seções⟧">
@@ -307,7 +319,7 @@
 
       <section class="band soft name">
         <div class="wrap name-row">
-          <img src="icon.png" alt="" width="128" height="128" />
+          <img src="{{ROOT}}icon.png" alt="" width="128" height="128" />
           <div>
             <h2 data-t>⟦Why an urutau?⟧⟦Por que um urutau?⟧</h2>
             <p data-t>⟦The urutau, or common potoo, is a Brazilian bird that spends the whole day perfectly still on a branch, camouflaged as bark, eyes half-closed and always watching. That is the job: keep an eye on your portfolio without ever exposing it.⟧⟦O urutau é uma ave brasileira que passa o dia inteiro imóvel num galho, camuflada de casca de árvore, de olhos semicerrados e sempre vigiando. É esse o trabalho: ficar de olho no seu portfólio sem nunca expô-lo.⟧</p>
@@ -357,7 +369,7 @@
       </div>
     </footer>
 
-    <script src="i18n-pt.js"></script>
-    <script src="app.js"></script>
+    <script src="{{ROOT}}i18n.js"></script>
+    <script src="{{ROOT}}app.js"></script>
   </body>
 </html>

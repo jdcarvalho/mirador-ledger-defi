@@ -129,8 +129,12 @@ Releases are manual, done by the maintainers:
 The [download page](https://jdcarvalho.github.io/urutau-ledger-defi/) (`site/`) reads the releases
 from the GitHub API and is published by the "Download page" workflow when `site/` changes.
 Edit its texts in `site-src/index.template.html`, where each one is written as
-`⟦English⟧⟦Português⟧`, then run `npm run site:build` to regenerate `site/index.html` and
-`site/i18n-pt.js`; `npm run check` fails if they are out of date.
+`⟦English⟧⟦Português⟧`, then run `npm run site:build`. It generates the English page
+(`site/index.html`), the Portuguese one (`site/pt/index.html`), both already rendered so search
+engines and agents read them without JavaScript, plus `site/i18n.js`, `robots.txt`, `sitemap.xml`
+and `llms.txt` from their templates in `site-src/`. The public address lives in one constant,
+`SITE`, in `scripts/build-site.mjs`. `npm run check` fails if the generated files are out of date.
+The link preview image `site/og.png` comes from `site-src/og.html` (see the comment there).
 
 Optional secrets for the release workflow (without them, the release still ships):
 

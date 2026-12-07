@@ -12,6 +12,11 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
   Mission and cash target), every feature, what leaves your computer and what doesn't, and the
   download section with first-launch notes and every version. Still in English and Portuguese,
   light and dark, with no third-party requests besides the GitHub API.
+- The download page is easier to find for search engines and AI agents: a Portuguese version at
+  `/pt/` already rendered in the HTML (the language switch moves between `/` and `/pt/`; old
+  `?lang=pt` links still work), canonical and language links, structured data (schema.org
+  `SoftwareApplication`), `robots.txt` that welcomes AI crawlers, `sitemap.xml`, `llms.txt` with a
+  plain summary of the app for agents, and a 1200×630 link preview image.
 
 ## [1.15.0] — 2026-12-07
 

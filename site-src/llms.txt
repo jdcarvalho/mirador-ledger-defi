@@ -1,0 +1,54 @@
+# Urutau Ledger & DeFi
+
+> Free, open-source (AGPL-3.0-or-later) desktop app for macOS, Windows and Linux that tracks a crypto portfolio and Aave V3 positions entirely on the user's computer. No account, no server, no telemetry. It is read-only on the blockchain: it never asks for a private key, a seed phrase or a wallet connection.
+
+Urutau (short for Urutau Ledger & DeFi) is a good fit for someone who wants to:
+
+- track crypto holdings across several wallets with real average cost and realized/unrealized P&L, without handing data to a third-party service;
+- understand whether an Aave V3 position really pays off, with own capital, leverage and expenses kept apart;
+- stack Bitcoin toward a goal (Bitcoin Mission) or keep a cash percentage per wallet with rebalancing suggestions.
+
+It is not an exchange, a wallet or a trading tool: it does not hold funds, sign transactions or connect to exchange accounts. Transactions are entered by the user (or imported from its own JSON format); Aave V3 positions are read from the public address. Aave v4 is not supported yet.
+
+## Download
+
+- [Download page (English)]({{SITE}}): detects the visitor's system and offers the right installer
+- [Download page (Portuguese)]({{SITE}}pt/)
+- [Latest release on GitHub]({{REPO}}/releases/latest): `.dmg` (universal, macOS 12+), `.exe` and `.msi` (Windows 10/11, x64), `.AppImage` and `.deb` (Linux, x64)
+- [All releases]({{REPO}}/releases)
+
+Installers are not yet signed by Apple or Microsoft. On macOS, if the system blocks the app: System Settings › Privacy & Security › Open Anyway. On Windows, if SmartScreen warns: More info › Run anyway. The app checks for new versions and shows a notice; this can be turned off.
+
+## Features
+
+- Wallets (exchange, cold wallet, anything) with buys, sells and transfers between wallets; average cost recalculated on every edit; BTC in BTC or sats; manual assets for anything without a public quote.
+- Quotes from CoinGecko or CoinMarketCap, Binance as a fallback, local cache; 1h, 24h and 7d change; asset charts for 7 days, 30 days and 1 year.
+- Summary with total balance, 24h change, P&L and balance in other units (USD, BTC, ETH, BRL…); positions table; allocation chart.
+- Aave V3, read-only, by public address or ENS on Ethereum, Arbitrum, Base, Polygon, Optimism, Avalanche, Gnosis, Scroll, BNB Chain, Linea and zkSync: supply, debt, health factor, LTV, APYs and full event history.
+- Each Aave event classified as own capital (with the wallet it came from), leverage or expense (with a reason); result on own capital in BTC, ETH or USD; withdrawals split into recovered capital and realized profit; withdrawal simulator with projected health factor; health factor alert.
+- Bitcoin Mission: a BTC target per wallet with milestones on a progress bar.
+- Cash target per wallet (e.g. 20% ± 3 points) with buy/sell suggestions split by asset weight, recorded in one click.
+- App lock with Touch ID, Windows Hello or the Linux user password; privacy mode that hides amounts; API keys in the operating system's vault.
+- Menu bar / system tray widget; light and dark themes; English and Portuguese; keyboard shortcuts.
+- Full export and import as documented JSON, ten automatic backups, database location of the user's choice.
+
+## Privacy
+
+- Quote APIs receive only coin IDs.
+- The Aave API and RPC nodes receive only the public address being looked up.
+- The update check sends only the app version to GitHub.
+- Balances, transactions and notes never leave the computer. There is no telemetry and no server operated by the project.
+
+## Source and documentation
+
+- [Source code]({{REPO}})
+- [README]({{REPO}}/blob/main/README.md): overview, installation and screenshots
+- [Contributing guide]({{REPO}}/blob/main/CONTRIBUTING.md): architecture (Rust core, Tauri 2, React), build and tests
+- [Changelog]({{REPO}}/blob/main/CHANGELOG.md)
+- [Backup file JSON Schema]({{REPO}}/blob/main/schema/portfolio.schema.json)
+- [License: AGPL-3.0-or-later]({{REPO}}/blob/main/LICENSE)
+
+## Optional
+
+- [Support the project]({{REPO}}#support-the-project): voluntary crypto donations to the project's own wallets.
+- The name: the urutau (common potoo) is a Brazilian bird that stays perfectly still and camouflaged all day, always watching.
