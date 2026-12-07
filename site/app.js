@@ -8,20 +8,11 @@ const RELEASES_URL = `https://github.com/${REPO}/releases`;
 const CACHE_KEY = "urutau-releases";
 const CACHE_MS = 10 * 60 * 1000;
 
-// Static texts: English comes from the HTML itself (read once, before any change); Portuguese from
-// i18n-pt.js. Both are generated from site-src/index.template.html by scripts/build-site.mjs.
-const STATIC = { en: {}, pt: window.URUTAU_PT || {} };
-const ATTRS = { en: {}, pt: STATIC.pt };
-for (const el of document.querySelectorAll("[data-i18n]")) STATIC.en[el.dataset.i18n] = el.innerHTML.trim();
-for (const el of document.querySelectorAll("[data-i18n-attr]")) {
-  const [attr, key] = el.dataset.i18nAttr.split(":");
-  ATTRS.en[key] = el.getAttribute(attr);
-}
-
-const TITLE = {
-  en: "Urutau Ledger & DeFi — your crypto portfolio, on your computer",
-  pt: "Urutau Ledger & DeFi — seu portfólio cripto, no seu computador",
-};
+// Static texts in both languages, generated from site-src/index.template.html by
+// scripts/build-site.mjs. The page itself is already rendered in one of them: / in English and
+// /pt/ in Portuguese, so search engines and agents read it without running this script.
+const STATIC = window.URUTAU_I18N || { en: {}, pt: {} };
+const PAGE_LANG = document.documentElement.lang.startsWith("pt") ? "pt" : "en";
 
 const DYN = {
   pt: {
@@ -55,10 +46,12 @@ const DYN = {
 };
 
 const LANG_KEY = "urutau-lang";
-// Order: ?lang= in the link, then the visitor's last choice; English otherwise.
+// /pt/ is Portuguese and / English, unless the link says ?lang=. On /, the visitor's last choice
+// wins (old ?lang=pt links keep working).
 function initialLang() {
   const q = new URLSearchParams(location.search).get("lang");
   if (q === "pt" || q === "en") return q;
+  if (PAGE_LANG === "pt") return "pt";
   try {
     const saved = localStorage.getItem(LANG_KEY);
     if (saved === "pt" || saved === "en") return saved;
@@ -68,19 +61,21 @@ function initialLang() {
   return "en";
 }
 
+// Site root, from either page: ".../" or ".../pt/".
+const BASE = location.pathname.replace(/pt\/(index\.html)?$/, "").replace(/index\.html$/, "");
+
 let lang = initialLang();
 let T = DYN[lang];
 
 function applyStatic() {
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-  document.title = TITLE[lang];
   for (const el of document.querySelectorAll("[data-i18n]")) {
     const s = STATIC[lang][el.dataset.i18n];
     if (s != null) el.innerHTML = s;
   }
   for (const el of document.querySelectorAll("[data-i18n-attr]")) {
     const [attr, key] = el.dataset.i18nAttr.split(":");
-    const s = ATTRS[lang][key];
+    const s = STATIC[lang][key];
     if (s != null) el.setAttribute(attr, s);
   }
   for (const b of document.querySelectorAll(".lang-switch button")) {
@@ -302,8 +297,10 @@ function setLang(next) {
   } catch {
     /* storage disabled */
   }
+  // Same address as the static page for this language, so a reload or a shared link keeps it.
   const url = new URL(location.href);
-  url.searchParams.set("lang", lang);
+  url.pathname = BASE + (lang === "pt" ? "pt/" : "");
+  url.searchParams.delete("lang");
   history.replaceState(null, "", url);
   applyStatic();
   render();
