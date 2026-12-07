@@ -6,6 +6,13 @@ e é atualizada com `npm run version:bump -- patch|minor|major`. O release roda 
 
 ## [Não lançado]
 
+## [1.13.1] — 2026-12-07
+
+### Corrigido
+- O instalador `.msi` do Windows não era gerado: o `&` na descrição do tipo de arquivo de backup
+  quebrava o WiX. A descrição passa a ser "Backup do Mirador".
+- Builds do release não aparecem mais como "-dirty" em Preferências › Sobre.
+
 ## [1.13.0] — 2026-12-07
 
 ### Adicionado
