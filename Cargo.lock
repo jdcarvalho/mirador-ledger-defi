@@ -4224,7 +4224,7 @@ dependencies = [
 
 [[package]]
 name = "portfolio-core"
-version = "1.12.1"
+version = "1.13.0"
 dependencies = [
  "chrono",
  "proptest",
@@ -4239,7 +4239,7 @@ dependencies = [
 
 [[package]]
 name = "portfolio-crypto"
-version = "1.12.1"
+version = "1.13.0"
 dependencies = [
  "chrono",
  "keyring",
@@ -4269,7 +4269,7 @@ dependencies = [
 
 [[package]]
 name = "portfolio-defi"
-version = "1.12.1"
+version = "1.13.0"
 dependencies = [
  "alloy-primitives",
  "alloy-sol-types",
@@ -4289,7 +4289,7 @@ dependencies = [
 
 [[package]]
 name = "portfolio-io"
-version = "1.12.1"
+version = "1.13.0"
 dependencies = [
  "chrono",
  "jsonschema",
@@ -4306,7 +4306,7 @@ dependencies = [
 
 [[package]]
 name = "portfolio-quotes"
-version = "1.12.1"
+version = "1.13.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -4324,7 +4324,7 @@ dependencies = [
 
 [[package]]
 name = "portfolio-store"
-version = "1.12.1"
+version = "1.13.0"
 dependencies = [
  "chrono",
  "portfolio-core",

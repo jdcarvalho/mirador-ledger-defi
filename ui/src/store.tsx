@@ -50,6 +50,7 @@ export type Dialog =
   | { kind: "import"; path: string | null }
   | { kind: "export" }
   | { kind: "defi"; account: DefiAccount | null }
+  | { kind: "donate" }
   | null;
 
 export interface Toast {
@@ -258,6 +259,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         else if (m === "import") setDialog({ kind: "import", path: null });
         else if (m === "preferences") setRoute({ kind: "preferences" });
         else if (m === "privacy") latest.current.togglePrivacy();
+        else if (m === "donate") setDialog({ kind: "donate" });
       }),
       onBackendEvent<string>("open-file", (path) => setDialog({ kind: "import", path })),
     ];

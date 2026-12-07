@@ -64,6 +64,8 @@ fn app_menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
             &PredefinedMenuItem::separator(app)?,
             &item("preferences", t("Preferências…", "Preferences…"))?,
             #[cfg(not(target_os = "macos"))]
+            &item("donate", t("Apoiar o Mirador…", "Support Mirador…"))?,
+            #[cfg(not(target_os = "macos"))]
             &PredefinedMenuItem::quit(app, None)?,
         ],
     )?;
@@ -120,6 +122,7 @@ fn app_menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
                 )?,
                 &PredefinedMenuItem::separator(app)?,
                 &item("preferences", t("Preferências…", "Preferences…"))?,
+                &item("donate", t("Apoiar o Mirador…", "Support Mirador…"))?,
                 &PredefinedMenuItem::separator(app)?,
                 &PredefinedMenuItem::hide(app, None)?,
                 &PredefinedMenuItem::hide_others(app, None)?,
@@ -197,6 +200,7 @@ pub fn run() {
                     "import",
                     "preferences",
                     "privacy",
+                    "donate",
                 ]
                 .contains(&id.as_str())
                 {

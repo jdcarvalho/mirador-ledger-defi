@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api } from "../api";
+import { donationAddresses } from "../donations";
 import type { BackupInfo } from "../bindings/BackupInfo";
 import type { DatabaseInfo } from "../bindings/DatabaseInfo";
 import type { Settings } from "../bindings/Settings";
@@ -433,6 +434,16 @@ export function Preferences() {
               {SOURCE_URL.replace("https://", "")} ↗
             </a>
           </dd>
+          {donationAddresses().length > 0 && (
+            <>
+              <dt>{t("prefs.support")}</dt>
+              <dd>
+                <button className="link" onClick={() => openDialog({ kind: "donate" })}>
+                  ♥ {t("donate.menu")}
+                </button>
+              </dd>
+            </>
+          )}
         </dl>
         <p className="muted small">{t("prefs.licenseNote")}</p>
       </section>
