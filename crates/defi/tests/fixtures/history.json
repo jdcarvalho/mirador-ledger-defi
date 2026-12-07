@@ -1,0 +1,466 @@
+{
+ "data": {
+  "userTransactionHistory": {
+   "items": [
+    {
+     "__typename": "UserUsageAsCollateralTransaction",
+     "txHash": "0x897d2d56196c7bdb23331653e00e6f04392ac9307d8299ffbd138b5bb08cec66",
+     "timestamp": "2026-06-08T12:53:28+00:00",
+     "enabled": true,
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "WBTC",
+       "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+       "decimals": 8
+      }
+     }
+    },
+    {
+     "__typename": "UserSupplyTransaction",
+     "txHash": "0x897d2d56196c7bdb23331653e00e6f04392ac9307d8299ffbd138b5bb08cec66",
+     "timestamp": "2026-06-08T12:53:28+00:00",
+     "amount": {
+      "usdPerToken": "0",
+      "usd": "0",
+      "amount": {
+       "value": "0.71117780",
+       "decimals": 8,
+       "raw": "71117780"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "WBTC",
+       "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+       "decimals": 8
+      }
+     }
+    },
+    {
+     "__typename": "UserBorrowTransaction",
+     "txHash": "0x3a20e5a059c42cece5c3625595a8bab07b16fcf1f8ccaa4af9405cbd94ec2b41",
+     "timestamp": "2026-06-11T08:20:52+00:00",
+     "amount": {
+      "usdPerToken": "0.99993257",
+      "usd": "10949.26164150",
+      "amount": {
+       "value": "10950",
+       "decimals": 6,
+       "raw": "10950000000"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "USDC",
+       "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+       "decimals": 6
+      }
+     }
+    },
+    {
+     "__typename": "UserSupplyTransaction",
+     "txHash": "0xa0033d6db718b130a6889adc301c91764a30da9027f75a6dc3901f529d3a9445",
+     "timestamp": "2026-06-11T08:24:04+00:00",
+     "amount": {
+      "usdPerToken": "0",
+      "usd": "0",
+      "amount": {
+       "value": "0.14487412",
+       "decimals": 8,
+       "raw": "14487412"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "WBTC",
+       "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+       "decimals": 8
+      }
+     }
+    },
+    {
+     "__typename": "UserBorrowTransaction",
+     "txHash": "0xa684d8f303bb6bffe890eb0f759707a57c0a28fa026ce2e929a80711508e41ac",
+     "timestamp": "2026-06-11T08:25:28+00:00",
+     "amount": {
+      "usdPerToken": "0.99993257",
+      "usd": "4379.70465660",
+      "amount": {
+       "value": "4380",
+       "decimals": 6,
+       "raw": "4380000000"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "USDC",
+       "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+       "decimals": 6
+      }
+     }
+    },
+    {
+     "__typename": "UserSupplyTransaction",
+     "txHash": "0x235180535a8009623dfe9aa16da175377e02b8bd97adbb2b8648931cf685fc7e",
+     "timestamp": "2026-06-11T08:27:40+00:00",
+     "amount": {
+      "usdPerToken": "0",
+      "usd": "0",
+      "amount": {
+       "value": "0.05789478",
+       "decimals": 8,
+       "raw": "5789478"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "WBTC",
+       "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+       "decimals": 8
+      }
+     }
+    },
+    {
+     "__typename": "UserBorrowTransaction",
+     "txHash": "0xbf2268493706ef9d1862cdb38d535fd7170f095ded9ef50ee6cd379adf5e0cd8",
+     "timestamp": "2026-06-17T03:58:52+00:00",
+     "amount": {
+      "usdPerToken": "0.99993257",
+      "usd": "14599.01552200",
+      "amount": {
+       "value": "14600",
+       "decimals": 6,
+       "raw": "14600000000"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "USDC",
+       "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+       "decimals": 6
+      }
+     }
+    },
+    {
+     "__typename": "UserSupplyTransaction",
+     "txHash": "0x6babb7809d5ba36f161e6bfafd109b0e2365e81c51bd4aeb16635d6eea4ed0cb",
+     "timestamp": "2026-06-17T04:01:40+00:00",
+     "amount": {
+      "usdPerToken": "0",
+      "usd": "0",
+      "amount": {
+       "value": "0.16986093",
+       "decimals": 8,
+       "raw": "16986093"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "WBTC",
+       "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+       "decimals": 8
+      }
+     }
+    },
+    {
+     "__typename": "UserBorrowTransaction",
+     "txHash": "0x3dd8877646963c27e0c6d8239a35d4e02e1f31b36266a7e09c39305f0cd5ce7b",
+     "timestamp": "2026-06-17T04:06:16+00:00",
+     "amount": {
+      "usdPerToken": "0.99993257",
+      "usd": "6058.59144163",
+      "amount": {
+       "value": "6059",
+       "decimals": 6,
+       "raw": "6059000000"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "USDC",
+       "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+       "decimals": 6
+      }
+     }
+    },
+    {
+     "__typename": "UserSupplyTransaction",
+     "txHash": "0x268792dc471f8dc9c463c5b56b279de654e63745ef0cb31784e2e5c97e4d1741",
+     "timestamp": "2026-06-17T04:09:16+00:00",
+     "amount": {
+      "usdPerToken": "0",
+      "usd": "0",
+      "amount": {
+       "value": "0.07049186",
+       "decimals": 8,
+       "raw": "7049186"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "WBTC",
+       "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+       "decimals": 8
+      }
+     }
+    },
+    {
+     "__typename": "UserWithdrawTransaction",
+     "txHash": "0x3ff32325d7419a7d30d2ba5df347e5deadfe25e34abfb1d8ef5b39d71640890f",
+     "timestamp": "2026-06-18T11:01:04+00:00",
+     "amount": {
+      "usdPerToken": "0",
+      "usd": "0",
+      "amount": {
+       "value": "0.20792551",
+       "decimals": 8,
+       "raw": "20792551"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "WBTC",
+       "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+       "decimals": 8
+      }
+     }
+    },
+    {
+     "__typename": "UserRepayTransaction",
+     "txHash": "0x3ff32325d7419a7d30d2ba5df347e5deadfe25e34abfb1d8ef5b39d71640890f",
+     "timestamp": "2026-06-18T11:01:04+00:00",
+     "amount": {
+      "usdPerToken": "0.99993257",
+      "usd": "17478.78602066063773",
+      "amount": {
+       "value": "17479.964695",
+       "decimals": 6,
+       "raw": "17479964695"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "USDC",
+       "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+       "decimals": 6
+      }
+     }
+    },
+    {
+     "__typename": "UserBorrowTransaction",
+     "txHash": "0x611c6a50dbc650eb81df4f488c8f59aea97aff66db412af0c6193352c92f7e9d",
+     "timestamp": "2026-07-25T08:27:04+00:00",
+     "amount": {
+      "usdPerToken": "0.99993257",
+      "usd": "12861.12077612511555",
+      "amount": {
+       "value": "12861.988060",
+       "decimals": 6,
+       "raw": "12861988060"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "USDC",
+       "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+       "decimals": 6
+      }
+     }
+    },
+    {
+     "__typename": "UserSupplyTransaction",
+     "txHash": "0x611c6a50dbc650eb81df4f488c8f59aea97aff66db412af0c6193352c92f7e9d",
+     "timestamp": "2026-07-25T08:27:04+00:00",
+     "amount": {
+      "usdPerToken": "0",
+      "usd": "0",
+      "amount": {
+       "value": "0.16680259",
+       "decimals": 8,
+       "raw": "16680259"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "WBTC",
+       "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+       "decimals": 8
+      }
+     }
+    },
+    {
+     "__typename": "UserBorrowTransaction",
+     "txHash": "0xc79e868e013d73dd8935078af7d0e4501dbb26fe801af1e39291b4d5f2ee90ea",
+     "timestamp": "2026-07-31T10:04:40+00:00",
+     "amount": {
+      "usdPerToken": "0.99993257",
+      "usd": "10949.26164150",
+      "amount": {
+       "value": "10950",
+       "decimals": 6,
+       "raw": "10950000000"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "USDC",
+       "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+       "decimals": 6
+      }
+     }
+    },
+    {
+     "__typename": "UserSupplyTransaction",
+     "txHash": "0x75cbe4526a4765b0ace02a6500cdd308507e4f9f040be263a2deee8984fb14a8",
+     "timestamp": "2026-08-05T14:05:16+00:00",
+     "amount": {
+      "usdPerToken": "0",
+      "usd": "0",
+      "amount": {
+       "value": "0.14952250",
+       "decimals": 8,
+       "raw": "14952250"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "WBTC",
+       "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+       "decimals": 8
+      }
+     }
+    },
+    {
+     "__typename": "UserSupplyTransaction",
+     "txHash": "0xf87d9130f60ad5afb65bd8818d0cdb95333c3b1a9959c9c047f683805743adbc",
+     "timestamp": "2026-08-18T09:05:52+00:00",
+     "amount": {
+      "usdPerToken": "0",
+      "usd": "0",
+      "amount": {
+       "value": "0.16530667",
+       "decimals": 8,
+       "raw": "16530667"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "WBTC",
+       "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+       "decimals": 8
+      }
+     }
+    },
+    {
+     "__typename": "UserWithdrawTransaction",
+     "txHash": "0x6962b3981b897f383883bb10e70104adfeb5393ca68197d66a25aec4e581a21d",
+     "timestamp": "2026-08-29T16:16:28+00:00",
+     "amount": {
+      "usdPerToken": "0",
+      "usd": "0",
+      "amount": {
+       "value": "0.292",
+       "decimals": 8,
+       "raw": "29200000"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "WBTC",
+       "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+       "decimals": 8
+      }
+     }
+    },
+    {
+     "__typename": "UserRepayTransaction",
+     "txHash": "0x6962b3981b897f383883bb10e70104adfeb5393ca68197d66a25aec4e581a21d",
+     "timestamp": "2026-08-29T16:16:28+00:00",
+     "amount": {
+      "usdPerToken": "0.99993257",
+      "usd": "13937.31970638765140",
+      "amount": {
+       "value": "13938.259563",
+       "decimals": 6,
+       "raw": "13938259563"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "USDC",
+       "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+       "decimals": 6
+      }
+     }
+    },
+    {
+     "__typename": "UserRepayTransaction",
+     "txHash": "0x488d4a1b47e597df664d4a789de7a4dd009e9cfc288d4256ae4a172b06f2d6a2",
+     "timestamp": "2026-08-29T16:16:28+00:00",
+     "amount": {
+      "usdPerToken": "0.99993257",
+      "usd": "13994.04951421875259",
+      "amount": {
+       "value": "13994.993197",
+       "decimals": 6,
+       "raw": "13994993197"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "USDC",
+       "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+       "decimals": 6
+      }
+     }
+    },
+    {
+     "__typename": "UserWithdrawTransaction",
+     "txHash": "0x488d4a1b47e597df664d4a789de7a4dd009e9cfc288d4256ae4a172b06f2d6a2",
+     "timestamp": "2026-08-29T16:16:28+00:00",
+     "amount": {
+      "usdPerToken": "0",
+      "usd": "0",
+      "amount": {
+       "value": "0.292",
+       "decimals": 8,
+       "raw": "29200000"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "WBTC",
+       "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+       "decimals": 8
+      }
+     }
+    },
+    {
+     "__typename": "UserBorrowTransaction",
+     "txHash": "0x34db05d7bff8168a7c6a50bb84ee147bc1985dfc77d5158d5fef94d37c1b22a9",
+     "timestamp": "2026-08-30T04:01:28+00:00",
+     "amount": {
+      "usdPerToken": "0.99993257",
+      "usd": "2189.85232830",
+      "amount": {
+       "value": "2190",
+       "decimals": 6,
+       "raw": "2190000000"
+      }
+     },
+     "reserve": {
+      "underlyingToken": {
+       "symbol": "USDC",
+       "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+       "decimals": 6
+      }
+     }
+    }
+   ],
+   "pageInfo": {
+    "next": null,
+    "prev": null
+   }
+  }
+ }
+}

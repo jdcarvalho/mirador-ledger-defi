@@ -1,0 +1,384 @@
+//! DTOs exchanged between the UI and the Tauri commands (exported to TypeScript).
+
+use chrono::{DateTime, Utc};
+use rust_decimal::Decimal;
+use serde::{Deserialize, Serialize};
+use ts_rs::TS;
+
+use crate::defi::{
+    BorrowRound, CapitalReport, Classification, DefiAccount, DefiEvent, ReconciliationLine,
+};
+use crate::model::{Asset, AssetKind, FundingSource, Id, PriceSource, TxType, Wallet};
+use crate::rebalance::{CashStatus, RebalanceSuggestion};
+use crate::settings::Settings;
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct AppState {
+    pub settings: Settings,
+    pub wallets: Vec<Wallet>,
+    pub assets: Vec<Asset>,
+    pub defi_accounts: Vec<DefiAccount>,
+    pub last_quote_at: Option<DateTime<Utc>>,
+    pub catalog_size: u32,
+    /// Supplies/borrows synced but not reviewed yet ("Novos depósitos").
+    pub new_deposits: u32,
+    pub app_version: String,
+    /// Git commit of the build (`abc1234`, `abc1234-dirty`), empty when unknown.
+    pub app_commit: String,
+    /// Build date, ISO 8601 UTC.
+    pub app_build_date: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct WalletInput {
+    pub name: String,
+    pub color: String,
+    pub icon: Option<String>,
+    pub description: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct AssetInput {
+    pub wallet_id: Id,
+    pub kind: AssetKind,
+    pub coin_id: Option<String>,
+    pub symbol: String,
+    pub name: String,
+    pub image: Option<String>,
+    #[ts(type = "string | null")]
+    pub manual_price: Option<Decimal>,
+    pub manual_price_currency: Option<String>,
+}
+
+/// Create (id = null) or update a transaction. A blank `unit_price` on a buy/sell is filled
+/// with the market quote and marked `market_estimate` (RF2.6).
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct TransactionInput {
+    pub id: Option<Id>,
+    pub asset_id: Id,
+    #[serde(rename = "type")]
+    pub tx_type: TxType,
+    #[ts(type = "string")]
+    pub quantity: Decimal,
+    #[ts(type = "string | null")]
+    pub unit_price: Option<Decimal>,
+    /// Alternative to unit price: total paid (unit = total / quantity).
+    #[ts(type = "string | null")]
+    pub total_paid: Option<Decimal>,
+    /// Keep `market_estimate` when editing an estimated buy without changing its price.
+    #[serde(default)]
+    pub price_source: Option<PriceSource>,
+    pub price_currency: String,
+    #[ts(type = "string")]
+    pub fee: Decimal,
+    pub fee_currency: Option<String>,
+    pub funding_source: FundingSource,
+    pub borrow_round_id: Option<Id>,
+    pub date: DateTime<Utc>,
+    pub note: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct TransferInput {
+    pub from_asset_id: Id,
+    pub to_wallet_id: Id,
+    #[ts(type = "string")]
+    pub quantity: Decimal,
+    #[ts(type = "string")]
+    pub fee: Decimal,
+    pub date: DateTime<Utc>,
+    pub note: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct SimulateBuyInput {
+    /// Existing asset (null for a new position).
+    pub asset_id: Option<Id>,
+    pub coin_id: Option<String>,
+    #[ts(type = "string")]
+    pub quantity: Decimal,
+    #[ts(type = "string | null")]
+    pub unit_price: Option<Decimal>,
+    #[ts(type = "string")]
+    pub fee: Decimal,
+    pub currency: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct RefreshResult {
+    pub updated: u32,
+    /// Symbols left without a fresh price.
+    pub failed: Vec<String>,
+    /// Quotes reused because the last refresh was less than 60 s ago.
+    pub from_cache: bool,
+    pub fetched_at: Option<DateTime<Utc>>,
+    /// i18n key of the error shown to the user, e.g. `quotes.rate_limited`.
+    pub error_code: Option<String>,
+    #[ts(type = "number | null")]
+    pub retry_after_secs: Option<u64>,
+    pub used_fallback: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct ChartPoint {
+    pub t: DateTime<Utc>,
+    #[ts(type = "string")]
+    pub p: Decimal,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum RebalanceDismissal {
+    /// Ignore this suggestion (until the numbers change).
+    Ignore,
+    /// Postpone until the next time cash leaves the band.
+    Postpone,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct RebalanceView {
+    pub wallet_id: Id,
+    pub status: Option<CashStatus>,
+    pub suggestion: Option<RebalanceSuggestion>,
+    pub dismissed: bool,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum ImportMode {
+    Replace,
+    Merge,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct ImportIssue {
+    /// e.g. `wallets[0].assets[2].transactions[5].quantity`
+    pub path: String,
+    pub message: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct ImportPreview {
+    pub valid: bool,
+    pub errors: Vec<ImportIssue>,
+    pub schema_version: Option<u32>,
+    pub exported_at: Option<DateTime<Utc>>,
+    pub app_version: Option<String>,
+    pub wallets: u32,
+    pub assets: u32,
+    pub transactions: u32,
+    pub defi_accounts: u32,
+    pub defi_events: u32,
+    pub wallet_names: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct ImportResult {
+    pub backup_path: String,
+    pub wallets: u32,
+    pub transactions: u32,
+    pub defi_events: u32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct BackupInfo {
+    pub path: String,
+    pub created_at: DateTime<Utc>,
+    #[ts(type = "number")]
+    pub size_bytes: u64,
+}
+
+// ---------- DeFi ----------
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct DefiAccountInput {
+    pub id: Option<Id>,
+    /// 0x… address or ENS name.
+    pub address: String,
+    pub label: String,
+    pub chains: Vec<String>,
+    pub display_units: Vec<String>,
+}
+
+/// One supplied or borrowed reserve, read on-chain.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct ReservePosition {
+    pub chain: String,
+    pub market: String,
+    pub market_name: String,
+    pub asset: String,
+    pub asset_address: String,
+    pub asset_name: String,
+    pub image: Option<String>,
+    #[ts(type = "string")]
+    pub amount: Decimal,
+    #[ts(type = "string")]
+    pub usd: Decimal,
+    #[ts(type = "string")]
+    pub usd_per_token: Decimal,
+    /// Fraction, e.g. "0.0418" = 4.18%.
+    #[ts(type = "string")]
+    pub apy: Decimal,
+    pub is_collateral: bool,
+}
+
+/// Account state on one market.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct MarketState {
+    pub chain: String,
+    pub market: String,
+    pub market_name: String,
+    #[ts(type = "string | null")]
+    pub health_factor: Option<Decimal>,
+    #[ts(type = "string")]
+    pub total_collateral_usd: Decimal,
+    #[ts(type = "string")]
+    pub total_debt_usd: Decimal,
+    #[ts(type = "string")]
+    pub net_worth_usd: Decimal,
+    #[ts(type = "string")]
+    pub ltv: Decimal,
+    #[ts(type = "string")]
+    pub liquidation_threshold: Decimal,
+    #[ts(type = "string")]
+    pub net_apy: Decimal,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct DefiSnapshot {
+    pub account_id: Id,
+    pub supplies: Vec<ReservePosition>,
+    pub borrows: Vec<ReservePosition>,
+    pub markets: Vec<MarketState>,
+    /// Last block read per chain.
+    #[ts(type = "Record<string, number>")]
+    pub blocks: std::collections::BTreeMap<String, u64>,
+    pub fetched_at: DateTime<Utc>,
+    /// "api" or "rpc".
+    pub source: String,
+}
+
+impl DefiSnapshot {
+    pub fn total_collateral_usd(&self) -> Decimal {
+        self.supplies.iter().map(|s| s.usd).sum()
+    }
+    pub fn total_debt_usd(&self) -> Decimal {
+        self.borrows.iter().map(|s| s.usd).sum()
+    }
+    /// Lowest health factor across markets with debt.
+    pub fn min_health_factor(&self) -> Option<Decimal> {
+        self.markets.iter().filter_map(|m| m.health_factor).min()
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct DefiPositionView {
+    pub account: DefiAccount,
+    pub snapshot: Option<DefiSnapshot>,
+    pub report: CapitalReport,
+    pub events: Vec<DefiEvent>,
+    pub rounds: Vec<BorrowRound>,
+    pub reconciliation: Vec<ReconciliationLine>,
+    #[ts(type = "string | null")]
+    pub min_health_factor: Option<Decimal>,
+    pub health_factor_alert: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct SyncResult {
+    pub new_events: u32,
+    pub snapshot_at: Option<DateTime<Utc>>,
+    pub source: Option<String>,
+    #[ts(type = "Record<string, number>")]
+    pub blocks: std::collections::BTreeMap<String, u64>,
+    pub error_code: Option<String>,
+    pub error_message: Option<String>,
+}
+
+/// Where the SQLite database is (Preferences).
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct DatabaseInfo {
+    pub path: String,
+    pub default_path: String,
+    pub is_default: bool,
+    /// Moved database not found at startup: the default one was opened instead.
+    pub missing_path: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct ClassifyInput {
+    pub event_id: Id,
+    pub classification: Classification,
+    pub reason: Option<String>,
+    pub note: Option<String>,
+    pub destination_wallet_id: Option<Id>,
+    /// Supply marked as own capital: wallet the deposited amount came from.
+    #[serde(default)]
+    pub source_wallet_id: Option<Id>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct ProjectWithdrawInput {
+    pub account_id: Id,
+    pub chain: String,
+    pub asset: String,
+    #[ts(type = "string")]
+    pub amount: Decimal,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct ProjectWithdrawResult {
+    #[ts(type = "string | null")]
+    pub current: Option<Decimal>,
+    #[ts(type = "string | null")]
+    pub projected: Option<Decimal>,
+    pub below_alert: bool,
+}

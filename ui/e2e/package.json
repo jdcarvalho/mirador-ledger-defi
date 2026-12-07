@@ -1,0 +1,19 @@
+{
+  "license": "AGPL-3.0-or-later",
+  "name": "portfolio-crypto-e2e",
+  "private": true,
+  "type": "module",
+  "description": "WebDriver E2E tests through tauri-driver (Linux/Windows; macOS has no WKWebView driver).",
+  "scripts": {
+    "test": "wdio run wdio.conf.ts"
+  },
+  "devDependencies": {
+    "@wdio/cli": "^9",
+    "@wdio/local-runner": "^9",
+    "@wdio/mocha-framework": "^9",
+    "@wdio/spec-reporter": "^9",
+    "@types/mocha": "^10",
+    "typescript": "^5",
+    "tsx": "^4"
+  }
+}

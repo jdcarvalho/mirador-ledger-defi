@@ -1,0 +1,35 @@
+{
+ "data": {
+  "userBorrows": [
+   {
+    "market": {
+     "name": "AaveV3Ethereum",
+     "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+     "chain": {
+      "chainId": 1,
+      "name": "Ethereum"
+     }
+    },
+    "currency": {
+     "symbol": "USDC",
+     "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+     "decimals": 6,
+     "name": "USD Coin",
+     "chainId": 1
+    },
+    "debt": {
+     "usdPerToken": "0.99979077",
+     "usd": "16872.19365207032794",
+     "amount": {
+      "value": "16875.724560",
+      "decimals": 6,
+      "raw": "16875724560"
+     }
+    },
+    "apy": {
+     "value": "0.041878148792100115893063533"
+    }
+   }
+  ]
+ }
+}

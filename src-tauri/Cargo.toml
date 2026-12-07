@@ -1,0 +1,43 @@
+[package]
+name = "portfolio-crypto"
+description = "Mirador Ledger & DeFi — acompanhe portfólios de criptomoedas e posições DeFi localmente"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+default-run = "portfolio-crypto"
+
+[lib]
+name = "portfolio_crypto_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+portfolio-core.workspace = true
+portfolio-store.workspace = true
+portfolio-quotes.workspace = true
+portfolio-defi.workspace = true
+portfolio-io.workspace = true
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+rust_decimal.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service", "crypto-rust"] }
+robius-authentication = "0.3.1"
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-single-instance = "2"
+
+[dev-dependencies]
+tempfile = "3"
+rust_decimal_macros.workspace = true

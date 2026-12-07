@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mirador</title>
+    <script>
+      // Fatal startup errors are shown in the window instead of a blank screen.
+      (function () {
+        function show(msg) {
+          var root = document.getElementById("root");
+          if (!root || root.childElementCount > 0) return;
+          root.innerHTML = '<pre style="color:#f87171;padding:24px;white-space:pre-wrap;font:13px ui-monospace,monospace"></pre>';
+          root.firstChild.textContent = "Erro ao iniciar a interface:\n\n" + msg;
+          try { window.__TAURI_INTERNALS__.invoke("log_ui_error", { message: msg }); } catch (_) {}
+        }
+        window.addEventListener("error", function (e) { show(String((e.error && e.error.stack) || e.message)); });
+        window.addEventListener("unhandledrejection", function (e) { var r = e.reason; show(String((r && (r.stack || r.message)) || JSON.stringify(r))); });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+// Contract between the UI and the Tauri commands (src-tauri/src/commands.rs).
+// Every command name below is implemented in Rust with the same snake_case name;
+// arguments are passed as camelCase keys (Tauri converts them).
+import { invoke } from "./invoke";
+import type { AppState } from "./bindings/AppState";
+import type { Asset } from "./bindings/Asset";
+import type { AssetInput } from "./bindings/AssetInput";
+import type { DatabaseInfo } from "./bindings/DatabaseInfo";
+import type { BackupInfo } from "./bindings/BackupInfo";
+import type { BuySimulation } from "./bindings/BuySimulation";
+import type { CatalogCoin } from "./bindings/CatalogCoin";
+import type { ChartPoint } from "./bindings/ChartPoint";
+import type { ClassifyInput } from "./bindings/ClassifyInput";
+import type { DefiAccount } from "./bindings/DefiAccount";
+import type { DefiAccountInput } from "./bindings/DefiAccountInput";
+import type { DefiEvent } from "./bindings/DefiEvent";
+import type { DefiPositionView } from "./bindings/DefiPositionView";
+import type { ImportMode } from "./bindings/ImportMode";
+import type { ImportPreview } from "./bindings/ImportPreview";
+import type { ImportResult } from "./bindings/ImportResult";
+import type { PortfolioView } from "./bindings/PortfolioView";
+import type { PositionStats } from "./bindings/PositionStats";
+import type { ProjectWithdrawInput } from "./bindings/ProjectWithdrawInput";
+import type { ProjectWithdrawResult } from "./bindings/ProjectWithdrawResult";
+import type { RebalanceDismissal } from "./bindings/RebalanceDismissal";
+import type { RebalanceView } from "./bindings/RebalanceView";
+import type { ReconciliationLine } from "./bindings/ReconciliationLine";
+import type { RefreshResult } from "./bindings/RefreshResult";
+import type { Settings } from "./bindings/Settings";
+import type { SimulateBuyInput } from "./bindings/SimulateBuyInput";
+import type { SyncResult } from "./bindings/SyncResult";
+import type { Transaction } from "./bindings/Transaction";
+import type { TransactionInput } from "./bindings/TransactionInput";
+import type { TransferInput } from "./bindings/TransferInput";
+import type { Wallet } from "./bindings/Wallet";
+import type { WalletInput } from "./bindings/WalletInput";
+
+export const api = {
+  // State
+  getState: () => invoke<AppState>("get_state"),
+  getPortfolioView: (walletId: string | null) => invoke<PortfolioView>("get_portfolio_view", { walletId }),
+
+  // Wallets (RF1)
+  createWallet: (input: WalletInput) => invoke<Wallet>("create_wallet", { input }),
+  updateWallet: (wallet: Wallet) => invoke<Wallet>("update_wallet", { wallet }),
+  deleteWallet: (id: string) => invoke<void>("delete_wallet", { id }),
+  reorderWallets: (ids: string[]) => invoke<void>("reorder_wallets", { ids }),
+
+  // Assets & transactions (RF2)
+  addAsset: (input: AssetInput) => invoke<Asset>("add_asset", { input }),
+  updateAsset: (asset: Asset) => invoke<Asset>("update_asset", { asset }),
+  deleteAsset: (id: string) => invoke<void>("delete_asset", { id }),
+  listTransactions: (assetIds: string[]) => invoke<Transaction[]>("list_transactions", { assetIds }),
+  saveTransaction: (input: TransactionInput) => invoke<Transaction>("save_transaction", { input }),
+  deleteTransaction: (id: string) => invoke<void>("delete_transaction", { id }),
+  transfer: (input: TransferInput) => invoke<Transaction[]>("transfer", { input }),
+  simulateBuy: (input: SimulateBuyInput) => invoke<BuySimulation | null>("simulate_buy", { input }),
+  getPosition: (assetId: string) => invoke<PositionStats>("get_position", { assetId }),
+
+  // Quotes (RF3)
+  refreshQuotes: (force: boolean) => invoke<RefreshResult>("refresh_quotes", { force }),
+  searchCatalog: (query: string) => invoke<CatalogCoin[]>("search_catalog", { query }),
+  fetchQuote: (coinId: string, symbol: string) => invoke<boolean>("fetch_quote", { coinId, symbol }),
+  getChart: (coinId: string, symbol: string, days: number) =>
+    invoke<ChartPoint[]>("get_chart", { coinId, symbol, days }),
+
+  // Rebalancing (RF8)
+  getRebalance: (walletId: string) => invoke<RebalanceView>("get_rebalance", { walletId }),
+  applyRebalance: (walletId: string) => invoke<Transaction[]>("apply_rebalance", { walletId }),
+  dismissRebalance: (walletId: string, mode: RebalanceDismissal) =>
+    invoke<void>("dismiss_rebalance", { walletId, mode }),
+
+  // JSON (RF5) — paths come from the system file dialog (@tauri-apps/plugin-dialog)
+  exportJson: (path: string, walletId: string | null) => invoke<string>("export_json", { path, walletId }),
+  previewImport: (path: string) => invoke<ImportPreview>("preview_import", { path }),
+  applyImport: (path: string, mode: ImportMode) => invoke<ImportResult>("apply_import", { path, mode }),
+  listBackups: () => invoke<BackupInfo[]>("list_backups"),
+  // SQLite database location (Preferences)
+  databaseInfo: () => invoke<DatabaseInfo>("database_info"),
+  moveDatabase: (destDir: string) => invoke<DatabaseInfo>("move_database", { destDir }),
+  /** File opened by double-click before the UI was listening (consumed once). */
+  takePendingFile: () => invoke<string | null>("take_pending_file"),
+
+  // App lock (system authentication to show the app)
+  lockStatus: () => invoke<boolean>("lock_status"),
+  appAway: () => invoke<void>("app_away"),
+  appBack: () => invoke<boolean>("app_back"),
+  authenticateUser: () => invoke<void>("authenticate_user"),
+  lockNow: () => invoke<void>("lock_now"),
+
+  // Preferences (RF6)
+  saveSettings: (settings: Settings) => invoke<Settings>("save_settings", { settings }),
+  setApiKey: (provider: string, key: string | null) => invoke<void>("set_api_key", { provider, key }),
+  hasApiKey: (provider: string) => invoke<boolean>("has_api_key", { provider }),
+
+  // Aave (RF7)
+  saveDefiAccount: (input: DefiAccountInput) => invoke<DefiAccount>("save_defi_account", { input }),
+  deleteDefiAccount: (id: string) => invoke<void>("delete_defi_account", { id }),
+  syncDefi: (accountId: string) => invoke<SyncResult>("sync_defi", { accountId }),
+  getDefiPosition: (accountId: string) => invoke<DefiPositionView>("get_defi_position", { accountId }),
+  classifyEvent: (input: ClassifyInput) => invoke<DefiEvent>("classify_event", { input }),
+  listNewDeposits: () => invoke<DefiEvent[]>("list_new_deposits"),
+  projectWithdraw: (input: ProjectWithdrawInput) =>
+    invoke<ProjectWithdrawResult>("project_withdraw", { input }),
+  createAdjustment: (accountId: string, line: ReconciliationLine) =>
+    invoke<DefiEvent>("create_adjustment", { accountId, line }),
+};
+
+// Backend → UI events (listen with @tauri-apps/api/event):
+//   "quotes-updated"   payload: RefreshResult   (manual, automatic or tray refresh)
+//   "defi-synced"      payload: { accountId: string, result: SyncResult }
+//   "rebalance-suggested" payload: { walletId: string }
+//   "menu"             payload: "new-wallet" | "new-transaction" | "refresh" | "export" | "import" | "preferences" | "privacy"
+//   "open-file"        payload: string (path of a .json opened by double-click / drag; UI shows the import sheet)

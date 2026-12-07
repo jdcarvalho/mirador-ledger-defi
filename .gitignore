@@ -1,0 +1,9 @@
+/target
+node_modules
+/ui/dist
+.DS_Store
+*.log
+/src-tauri/gen/schemas
+
+# Documentação interna (PRD, plano, status, ADRs), mantida só localmente
+/docs/

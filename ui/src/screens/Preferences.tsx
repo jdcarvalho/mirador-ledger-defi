@@ -1,0 +1,441 @@
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { api } from "../api";
+import type { BackupInfo } from "../bindings/BackupInfo";
+import type { DatabaseInfo } from "../bindings/DatabaseInfo";
+import type { Settings } from "../bindings/Settings";
+import { UnitChips } from "../components/UnitChips";
+import { CHAINS } from "../dialogs/DefiAccountDialog";
+import { errorText } from "../errors";
+import { confirmAction, pickFolder } from "../files";
+import * as D from "../lib/decimal";
+import { useApp, useFmt } from "../store";
+
+export const CURRENCIES = ["BRL", "USD", "EUR", "GBP", "JPY", "CAD", "AUD", "CHF", "ARS", "MXN"];
+
+/** Where the source is published (AGPL §13: users can get the code of the version they run). */
+const SOURCE_URL = "https://github.com/jdcarvalho/mirador-ledger-defi";
+const LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html";
+
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+/** What the backend stores for a draft: decimals typed with a comma become plain decimals. */
+function normalize(d: Settings): Settings {
+  return {
+    ...d,
+    healthFactorAlert: D.parseInput(d.healthFactorAlert) ?? d.healthFactorAlert,
+    smallBalanceThreshold: D.parseInput(d.smallBalanceThreshold) ?? d.smallBalanceThreshold,
+  };
+}
+
+export function Preferences() {
+  const { t } = useTranslation();
+  const { state, settings, saveSettings, run, openDialog, toast } = useApp();
+  const f = useFmt();
+  const [draft, setDraft] = useState<Settings | null>(settings);
+  const [hasKey, setHasKey] = useState(false);
+  const [key, setKey] = useState("");
+  const [backups, setBackups] = useState<BackupInfo[]>([]);
+  const [db, setDb] = useState<DatabaseInfo | null>(null);
+  const [moving, setMoving] = useState(false);
+
+  const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
+  // What the last autosave sent, to tell our own save coming back from a change made elsewhere.
+  const sentRef = useRef<Settings | null>(null);
+  const prevRef = useRef<Settings | null>(settings);
+
+  // Settings changed (our save, the toolbar's privacy toggle…): bring in the fields that changed,
+  // except one typed again since it was sent.
+  useEffect(() => {
+    const prev = prevRef.current;
+    prevRef.current = settings;
+    if (!settings) return;
+    setDraft((d) => {
+      if (!d || !prev) return settings;
+      const next = { ...d };
+      for (const k of Object.keys(settings) as (keyof Settings)[]) {
+        if (same(settings[k], prev[k])) continue;
+        const sent = sentRef.current;
+        if (!sent || same(d[k], sent[k])) Object.assign(next, { [k]: settings[k] });
+      }
+      return next;
+    });
+  }, [settings]);
+
+  const normalized = draft && normalize(draft);
+  const hfOk = !!draft && D.parseInput(draft.healthFactorAlert) !== null;
+  const smallOk = !!draft && D.parseInput(draft.smallBalanceThreshold) !== null;
+  const rpcOk = !!draft && Object.values(draft.rpcUrls).every((u) => !u || u.startsWith("https://"));
+  const dirty = !!normalized && !same(normalized, settings);
+
+  // Every change is saved by itself, a moment after the last keystroke (no Save button).
+  useEffect(() => {
+    if (!draft || !normalized || !dirty || !hfOk || !smallOk || !rpcOk) return;
+    const id = setTimeout(async () => {
+      sentRef.current = draft;
+      setStatus("saving");
+      const ok = await saveSettings(normalized);
+      sentRef.current = null;
+      setStatus(ok ? "saved" : "idle");
+    }, 500);
+    return () => clearTimeout(id);
+  }, [draft, normalized, dirty, hfOk, smallOk, rpcOk, saveSettings]);
+  useEffect(() => {
+    if (!draft) return;
+    api
+      .hasApiKey(draft.provider)
+      .then(setHasKey)
+      .catch(() => setHasKey(false));
+  }, [draft?.provider]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    api
+      .databaseInfo()
+      .then(setDb)
+      .catch(() => setDb(null));
+  }, []);
+  useEffect(() => {
+    api
+      .listBackups()
+      .then((b) => setBackups(b.slice(0, 10)))
+      .catch(() => setBackups([]));
+  }, []);
+
+  if (!draft) return null;
+  const set = <K extends keyof Settings>(k: K, v: Settings[K]) => {
+    setStatus("idle");
+    setDraft({ ...draft, [k]: v });
+  };
+
+  const parentOf = (p: string) => p.replace(/[\\/][^\\/]*$/, "");
+  const moveDb = async (dir: string | null) => {
+    if (!db || !dir) return;
+    if (!(await confirmAction(t("prefs.dbMoveConfirm", { dir })))) return;
+    setMoving(true);
+    try {
+      const info = await api.moveDatabase(dir);
+      setDb(info);
+      toast(t("prefs.dbMoved", { path: info.path }), "success");
+    } catch (e) {
+      toast(errorText(e), "error");
+    } finally {
+      setMoving(false);
+    }
+  };
+
+  const saveKey = async (value: string | null) => {
+    const ok = await run(
+      () => api.setApiKey(draft.provider, value).then(() => true),
+      value ? t("prefs.apiKeySaved") : undefined,
+    );
+    if (ok) {
+      setKey("");
+      setHasKey(!!value);
+    }
+  };
+
+  return (
+    <div className="prefs">
+      <div className="screen-head">
+        <h2>{t("prefs.title")}</h2>
+        <span className="grow" />
+        <span className="muted small" aria-live="polite">
+          {status === "saving"
+            ? t("prefs.saving")
+            : status === "saved"
+              ? `✓ ${t("prefs.saved")}`
+              : t("prefs.autosave")}
+        </span>
+      </div>
+
+      <section className="card form">
+        <h3 className="card-title">{t("prefs.general")}</h3>
+        <div className="field-row">
+          <label className="field">
+            <span>{t("prefs.baseCurrency")}</span>
+            <select
+              className="input"
+              value={draft.baseCurrency}
+              onChange={(e) => set("baseCurrency", e.target.value)}
+            >
+              {CURRENCIES.map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span>{t("prefs.language")}</span>
+            <select
+              className="input"
+              value={draft.language}
+              onChange={(e) => set("language", e.target.value)}
+            >
+              <option value="pt-BR">Português (Brasil)</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <label className="field">
+            <span>{t("prefs.theme")}</span>
+            <select className="input" value={draft.theme} onChange={(e) => set("theme", e.target.value)}>
+              <option value="system">{t("prefs.themeSystem")}</option>
+              <option value="light">{t("prefs.themeLight")}</option>
+              <option value="dark">{t("prefs.themeDark")}</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section className="card form">
+        <h3 className="card-title">{t("prefs.quotes")}</h3>
+        <div className="field-row">
+          <label className="field">
+            <span>{t("prefs.provider")}</span>
+            <select
+              className="input"
+              value={draft.provider}
+              onChange={(e) => set("provider", e.target.value)}
+            >
+              <option value="coingecko">CoinGecko</option>
+              <option value="coinmarketcap">CoinMarketCap</option>
+            </select>
+          </label>
+          <label className="field">
+            <span>{t("prefs.autoRefresh")}</span>
+            <select
+              className="input"
+              value={draft.autoRefreshMinutes}
+              onChange={(e) => set("autoRefreshMinutes", Number(e.target.value))}
+            >
+              <option value={0}>{t("prefs.off")}</option>
+              {[5, 15, 60].map((n) => (
+                <option key={n} value={n}>
+                  {t("prefs.minutes", { n })}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className="field">
+          <span>{t("prefs.apiKey")}</span>
+          <small className="muted">{hasKey ? `✓ ${t("prefs.apiKeySet")}` : t("prefs.apiKeyNotSet")}</small>
+          <div className="row-actions">
+            <input
+              className="input grow"
+              type="password"
+              autoComplete="off"
+              value={key}
+              onChange={(e) => setKey(e.target.value)}
+              placeholder={t("prefs.apiKeyPlaceholder")}
+              aria-label={t("prefs.apiKey")}
+            />
+            <button className="btn" disabled={!key.trim()} onClick={() => void saveKey(key.trim())}>
+              {t("prefs.apiKeySave")}
+            </button>
+            {hasKey && (
+              <button className="btn danger" onClick={() => void saveKey(null)}>
+                {t("prefs.apiKeyRemove")}
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="card form">
+        <h3 className="card-title">{t("prefs.display")}</h3>
+        <fieldset className="field">
+          <legend>{t("prefs.units")}</legend>
+          <small className="muted">{t("prefs.unitsHint")}</small>
+          <UnitChips value={draft.displayUnits} onChange={(v) => set("displayUnits", v)} />
+        </fieldset>
+        <div className="field-row">
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={draft.hideSmallBalances}
+              onChange={(e) => set("hideSmallBalances", e.target.checked)}
+            />
+            {t("prefs.hideSmall")}
+          </label>
+          <label className="field narrow">
+            <span>{t("prefs.smallThreshold")}</span>
+            <input
+              className="input num"
+              inputMode="decimal"
+              value={draft.smallBalanceThreshold}
+              aria-invalid={!smallOk}
+              onChange={(e) => set("smallBalanceThreshold", e.target.value)}
+            />
+          </label>
+        </div>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={draft.privacyMode}
+            onChange={(e) => set("privacyMode", e.target.checked)}
+          />
+          {t("prefs.privacy")}
+        </label>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={draft.notifications}
+            onChange={(e) => set("notifications", e.target.checked)}
+          />
+          {t("prefs.notifications")}
+        </label>
+      </section>
+
+      <section className="card form">
+        <h3 className="card-title">{t("prefs.security")}</h3>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={draft.appLock}
+            onChange={async (e) => {
+              const on = e.target.checked;
+              // Turning it on or off asks the same authentication, so it's known to work.
+              try {
+                await api.authenticateUser();
+                set("appLock", on);
+              } catch (err) {
+                toast(errorText(err), "error");
+              }
+            }}
+          />
+          {t("prefs.appLock")}
+        </label>
+        <p className="muted small">{t("prefs.appLockHint")}</p>
+        <label className="field narrow">
+          <span>{t("prefs.appLockMinutes")}</span>
+          <input
+            className="input num"
+            type="number"
+            min={0}
+            max={1440}
+            disabled={!draft.appLock}
+            value={draft.appLockGraceMinutes}
+            onChange={(e) =>
+              set("appLockGraceMinutes", Math.max(0, Math.min(1440, Math.round(Number(e.target.value) || 0))))
+            }
+          />
+          <small className="muted">{t("prefs.appLockMinutesHint")}</small>
+        </label>
+      </section>
+
+      <section className="card form">
+        <h3 className="card-title">{t("prefs.defi")}</h3>
+        <label className="field narrow">
+          <span>{t("prefs.hfAlert")}</span>
+          <input
+            className="input num"
+            inputMode="decimal"
+            value={draft.healthFactorAlert}
+            aria-invalid={!hfOk}
+            onChange={(e) => set("healthFactorAlert", e.target.value)}
+          />
+        </label>
+        <fieldset className="field">
+          <legend>{t("prefs.rpc")}</legend>
+          <small className="muted">{t("prefs.rpcHint")}</small>
+          {CHAINS.map((c) => (
+            <label key={c} className="field inline">
+              <span>{t(`defi.chainNames.${c}`)}</span>
+              <input
+                className="input mono"
+                type="url"
+                placeholder="https://"
+                value={draft.rpcUrls[c] ?? ""}
+                aria-invalid={!!draft.rpcUrls[c] && !draft.rpcUrls[c]!.startsWith("https://")}
+                onChange={(e) => set("rpcUrls", { ...draft.rpcUrls, [c]: e.target.value })}
+              />
+            </label>
+          ))}
+        </fieldset>
+      </section>
+
+      {db && (
+        <section className="card">
+          <h3 className="card-title">{t("prefs.database")}</h3>
+          <p className="muted">{t("prefs.dbHint")}</p>
+          <code className="db-path" title={db.path}>
+            {db.path}
+          </code>
+          {db.isDefault && <p className="muted small">{t("prefs.dbDefault")}</p>}
+          {db.missingPath && (
+            <p className="error-text" role="alert">
+              {t("prefs.dbMissing", { path: db.missingPath })}
+            </p>
+          )}
+          <div className="row-actions">
+            <button
+              className="btn"
+              disabled={moving}
+              onClick={async () => void moveDb(await pickFolder(parentOf(db.path)))}
+            >
+              {moving ? t("prefs.dbMoving") : t("prefs.dbMove")}
+            </button>
+            {!db.isDefault && (
+              <button className="btn" disabled={moving} onClick={() => void moveDb(parentOf(db.defaultPath))}>
+                {t("prefs.dbBackToDefault")}
+              </button>
+            )}
+          </div>
+        </section>
+      )}
+
+      <section className="card">
+        <h3 className="card-title">{t("prefs.backups")}</h3>
+        {backups.length === 0 ? (
+          <p className="muted">{t("prefs.noBackups")}</p>
+        ) : (
+          <ul className="backup-list">
+            {backups.map((b) => (
+              <li key={b.path}>
+                <button className="link" onClick={() => openDialog({ kind: "import", path: b.path })}>
+                  {f.date(b.createdAt)}
+                </button>
+                <span className="muted num">{(Number(b.sizeBytes) / 1024).toFixed(1)} KB</span>
+                <code className="muted ellipsis small">{b.path}</code>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="card">
+        <h3 className="card-title">{t("prefs.about")}</h3>
+        <p className="about-name">{t("app.fullName")}</p>
+        <dl className="about">
+          <dt>{t("prefs.version")}</dt>
+          <dd className="num">{state?.appVersion ?? "—"}</dd>
+          {state?.appCommit && (
+            <>
+              <dt>{t("prefs.commit")}</dt>
+              <dd>
+                <code>{state.appCommit}</code>
+              </dd>
+            </>
+          )}
+          {state?.appBuildDate && (
+            <>
+              <dt>{t("prefs.buildDate")}</dt>
+              <dd>{f.date(state.appBuildDate)}</dd>
+            </>
+          )}
+          <dt>{t("prefs.license")}</dt>
+          <dd>
+            <a href={LICENSE_URL} target="_blank" rel="noreferrer">
+              AGPL-3.0-or-later ↗
+            </a>
+          </dd>
+          <dt>{t("prefs.sourceCode")}</dt>
+          <dd>
+            <a href={SOURCE_URL} target="_blank" rel="noreferrer">
+              {SOURCE_URL.replace("https://", "")} ↗
+            </a>
+          </dd>
+        </dl>
+        <p className="muted small">{t("prefs.licenseNote")}</p>
+      </section>
+    </div>
+  );
+}

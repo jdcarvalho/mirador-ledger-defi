@@ -1,0 +1,24 @@
+[package]
+name = "portfolio-defi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Read-only Aave positions: AaveKit GraphQL API with on-chain RPC fallback"
+
+[dependencies]
+portfolio-core.workspace = true
+rust_decimal.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+thiserror.workspace = true
+reqwest.workspace = true
+tracing.workspace = true
+alloy-primitives = "1"
+alloy-sol-types = "1"
+
+[dev-dependencies]
+tokio.workspace = true
+wiremock = "0.6"
+rust_decimal_macros.workspace = true

@@ -1,0 +1,648 @@
+//! Tauri commands: the only entry point of the UI (see ui/src/api.ts).
+
+use std::path::PathBuf;
+
+use portfolio_core::api::*;
+use portfolio_core::cost::{BuySimulation, PositionStats};
+use portfolio_core::defi::{DefiAccount, DefiEvent, ReconciliationLine};
+use portfolio_core::model::{Asset, Transaction, Wallet};
+use portfolio_core::portfolio::PortfolioView;
+use portfolio_core::quote::CatalogCoin;
+use portfolio_core::settings::Settings;
+use tauri::{AppHandle, Emitter, State};
+
+use crate::services as svc;
+use crate::state::{CmdError, CmdResult, Ctx};
+use crate::{db_location, secrets, tray};
+
+fn changed(app: &AppHandle) {
+    tray::update(app);
+}
+
+// ---------- state ----------
+
+#[tauri::command]
+pub fn get_state(ctx: State<'_, Ctx>) -> CmdResult<AppState> {
+    svc::app_state(&ctx)
+}
+
+#[tauri::command]
+pub fn get_portfolio_view(
+    ctx: State<'_, Ctx>,
+    wallet_id: Option<String>,
+) -> CmdResult<PortfolioView> {
+    svc::portfolio_view(&ctx.store(), wallet_id.as_deref())
+}
+
+/// Fatal UI errors are written to the app log (stderr) for diagnosis.
+#[tauri::command]
+pub fn log_ui_error(message: String) {
+    eprintln!("[ui] {message}");
+}
+
+#[tauri::command]
+pub fn take_pending_file(ctx: State<'_, Ctx>) -> Option<String> {
+    ctx.pending_file.lock().unwrap().take()
+}
+
+// ---------- wallets ----------
+
+#[tauri::command]
+pub fn create_wallet(app: AppHandle, ctx: State<'_, Ctx>, input: WalletInput) -> CmdResult<Wallet> {
+    let w = svc::create_wallet(&ctx.store(), input)?;
+    changed(&app);
+    Ok(w)
+}
+
+#[tauri::command]
+pub fn update_wallet(app: AppHandle, ctx: State<'_, Ctx>, wallet: Wallet) -> CmdResult<Wallet> {
+    wallet.validate()?;
+    let store = ctx.store();
+    let existing = store.wallet(&wallet.id)?;
+    let assets: Vec<String> = store
+        .assets_of(&wallet.id)?
+        .into_iter()
+        .map(|a| a.id)
+        .collect();
+    let mut w = wallet;
+    w.created_at = existing.created_at;
+    w.cash_asset_ids.retain(|id| assets.contains(id));
+    store.upsert_wallet(&w)?;
+    // New target/band: forget dismissed suggestions.
+    if existing.cash_target_pct != w.cash_target_pct
+        || existing.rebalance_band_pct != w.rebalance_band_pct
+    {
+        store.set_rebalance_state::<svc::Dismissal>(&w.id, None)?;
+    }
+    drop(store);
+    changed(&app);
+    Ok(w)
+}
+
+#[tauri::command]
+pub fn delete_wallet(app: AppHandle, ctx: State<'_, Ctx>, id: String) -> CmdResult<()> {
+    ctx.store().delete_wallet(&id)?;
+    changed(&app);
+    Ok(())
+}
+
+#[tauri::command]
+pub fn reorder_wallets(ctx: State<'_, Ctx>, ids: Vec<String>) -> CmdResult<()> {
+    let mut store = ctx.store();
+    store.atomic(|s| {
+        for (i, id) in ids.iter().enumerate() {
+            let mut w = s.wallet(id)?;
+            w.order = i as i32;
+            s.upsert_wallet(&w)?;
+        }
+        Ok(())
+    })?;
+    Ok(())
+}
+
+// ---------- assets & transactions ----------
+
+#[tauri::command]
+pub fn add_asset(ctx: State<'_, Ctx>, input: AssetInput) -> CmdResult<Asset> {
+    svc::add_asset(&ctx.store(), input)
+}
+
+#[tauri::command]
+pub fn update_asset(app: AppHandle, ctx: State<'_, Ctx>, asset: Asset) -> CmdResult<Asset> {
+    asset.validate()?;
+    let store = ctx.store();
+    let existing = store.asset(&asset.id)?;
+    let mut a = asset;
+    a.wallet_id = existing.wallet_id; // moving assets is done with transfers
+    store.upsert_asset(&a)?;
+    drop(store);
+    changed(&app);
+    Ok(a)
+}
+
+#[tauri::command]
+pub fn delete_asset(app: AppHandle, ctx: State<'_, Ctx>, id: String) -> CmdResult<()> {
+    let store = ctx.store();
+    let a = store.asset(&id)?;
+    let mut w = store.wallet(&a.wallet_id)?;
+    w.cash_asset_ids.retain(|c| c != &id);
+    store.upsert_wallet(&w)?;
+    store.delete_asset(&id)?;
+    drop(store);
+    changed(&app);
+    Ok(())
+}
+
+#[tauri::command]
+pub fn list_transactions(
+    ctx: State<'_, Ctx>,
+    asset_ids: Vec<String>,
+) -> CmdResult<Vec<Transaction>> {
+    let store = ctx.store();
+    let mut out = vec![];
+    for id in asset_ids {
+        out.extend(store.transactions_of(&id)?);
+    }
+    out.sort_by_key(|t| std::cmp::Reverse(t.date));
+    Ok(out)
+}
+
+#[tauri::command]
+pub async fn save_transaction(
+    app: AppHandle,
+    ctx: State<'_, Ctx>,
+    input: TransactionInput,
+) -> CmdResult<Transaction> {
+    let t = svc::save_transaction(&ctx, input).await?;
+    changed(&app);
+    Ok(t)
+}
+
+/// Fetches a quote for a coin right away (used when a coin is picked in the transaction form).
+#[tauri::command]
+pub async fn fetch_quote(
+    app: AppHandle,
+    ctx: State<'_, Ctx>,
+    coin_id: String,
+    symbol: String,
+) -> CmdResult<bool> {
+    let ok = svc::ensure_quote(&ctx, &coin_id, &symbol).await?;
+    changed(&app);
+    Ok(ok)
+}
+
+#[tauri::command]
+pub fn delete_transaction(app: AppHandle, ctx: State<'_, Ctx>, id: String) -> CmdResult<()> {
+    svc::delete_transaction(&mut ctx.store(), &id)?;
+    changed(&app);
+    Ok(())
+}
+
+#[tauri::command]
+pub fn transfer(
+    app: AppHandle,
+    ctx: State<'_, Ctx>,
+    input: TransferInput,
+) -> CmdResult<Vec<Transaction>> {
+    let r = svc::transfer(&mut ctx.store(), input)?;
+    changed(&app);
+    Ok(r)
+}
+
+#[tauri::command]
+pub fn simulate_buy(
+    ctx: State<'_, Ctx>,
+    input: SimulateBuyInput,
+) -> CmdResult<Option<BuySimulation>> {
+    svc::simulate(&ctx.store(), &input)
+}
+
+#[tauri::command]
+pub fn get_position(ctx: State<'_, Ctx>, asset_id: String) -> CmdResult<PositionStats> {
+    svc::position(&ctx.store(), &asset_id)
+}
+
+// ---------- quotes ----------
+
+/// Manual or automatic refresh; emits `quotes-updated` and checks rebalancing.
+pub async fn do_refresh(app: &AppHandle, ctx: &Ctx) -> RefreshResult {
+    let r = svc::refresh_quotes(ctx).await;
+    let _ = app.emit("quotes-updated", &r);
+    crate::scheduler::after_quotes(app, ctx);
+    tray::update(app);
+    r
+}
+
+#[tauri::command]
+pub async fn refresh_quotes(
+    app: AppHandle,
+    ctx: State<'_, Ctx>,
+    force: bool,
+) -> CmdResult<RefreshResult> {
+    let _ = force; // manual and automatic refreshes follow the same 60 s rule
+    Ok(do_refresh(&app, &ctx).await)
+}
+
+#[tauri::command]
+pub async fn search_catalog(ctx: State<'_, Ctx>, query: String) -> CmdResult<Vec<CatalogCoin>> {
+    let r = ctx.store().search_catalog(&query, 20)?;
+    Ok(r)
+}
+
+#[tauri::command]
+pub async fn get_chart(
+    ctx: State<'_, Ctx>,
+    coin_id: String,
+    symbol: Option<String>,
+    days: u32,
+) -> CmdResult<Vec<ChartPoint>> {
+    svc::chart(&ctx, &coin_id, symbol.as_deref(), days).await
+}
+
+// ---------- rebalancing ----------
+
+#[tauri::command]
+pub fn get_rebalance(ctx: State<'_, Ctx>, wallet_id: String) -> CmdResult<RebalanceView> {
+    svc::rebalance_view(&ctx.store(), &wallet_id)
+}
+
+#[tauri::command]
+pub fn apply_rebalance(
+    app: AppHandle,
+    ctx: State<'_, Ctx>,
+    wallet_id: String,
+) -> CmdResult<Vec<Transaction>> {
+    let r = svc::apply_rebalance(&mut ctx.store(), &wallet_id)?;
+    changed(&app);
+    Ok(r)
+}
+
+#[tauri::command]
+pub fn dismiss_rebalance(
+    ctx: State<'_, Ctx>,
+    wallet_id: String,
+    mode: RebalanceDismissal,
+) -> CmdResult<()> {
+    svc::dismiss_rebalance(&ctx.store(), &wallet_id, mode)
+}
+
+// ---------- JSON ----------
+
+fn json_path(path: &str) -> CmdResult<PathBuf> {
+    let p = PathBuf::from(path);
+    if p.extension()
+        .and_then(|e| e.to_str())
+        .map(|e| e.eq_ignore_ascii_case("json"))
+        != Some(true)
+    {
+        return Err(CmdError::new("io.not_json", "only .json files"));
+    }
+    Ok(p)
+}
+
+#[tauri::command]
+pub fn export_json(
+    ctx: State<'_, Ctx>,
+    path: String,
+    wallet_id: Option<String>,
+) -> CmdResult<String> {
+    let p = json_path(&path)?;
+    let file = portfolio_io::export(&ctx.store(), &ctx.version, wallet_id.as_deref())?;
+    portfolio_io::write_file(&p, &file)?;
+    Ok(p.to_string_lossy().into())
+}
+
+#[tauri::command]
+pub fn preview_import(path: String) -> CmdResult<ImportPreview> {
+    let p = json_path(&path)?;
+    Ok(portfolio_io::read_file(&p)?.1)
+}
+
+/// Imports a file. The coin catalog is brought up to date first (a fresh install may not have
+/// it yet), imported coins are completed from it (logo, name), and quotes are fetched right
+/// after, so the imported positions show up priced.
+#[tauri::command]
+pub async fn apply_import(
+    app: AppHandle,
+    ctx: State<'_, Ctx>,
+    path: String,
+    mode: ImportMode,
+) -> CmdResult<ImportResult> {
+    let p = json_path(&path)?;
+    let (file, preview) = portfolio_io::read_file(&p)?;
+    let file = file.ok_or_else(|| portfolio_io::IoError::Invalid(preview.errors))?;
+    // Offline or rate-limited: import anyway; the catalog is renewed later in the background.
+    if let Err(e) = svc::ensure_catalog(&ctx).await {
+        tracing::warn!("catalog before import: {}", e.message);
+    }
+    let mut store = ctx.store();
+    // Automatic backup before every import (last 10 kept).
+    let backup = portfolio_io::backup(&store, &ctx.backups_dir(), &ctx.version)?;
+    let applied = portfolio_io::apply(&mut store, &file, mode)?;
+    // Files from before one network per Aave account may bring accounts with several.
+    svc::split_multichain_accounts(&mut store)?;
+    let accounts: Vec<String> = store.defi_accounts()?.into_iter().map(|a| a.id).collect();
+    for a in accounts {
+        let _ = svc::sync_hold_entries(&mut store, &a);
+    }
+    let _ = svc::complete_assets_from_catalog(&store);
+    drop(store);
+    ctx.reconfigure();
+    changed(&app);
+    // Prices for what came in, without holding the dialog (the UI updates on `quotes-updated`).
+    let app2 = app.clone();
+    tauri::async_runtime::spawn(async move {
+        use tauri::Manager;
+        let ctx = app2.state::<Ctx>();
+        do_refresh(&app2, &ctx).await;
+    });
+    Ok(ImportResult {
+        backup_path: backup.to_string_lossy().into(),
+        wallets: applied.wallets,
+        transactions: applied.transactions,
+        defi_events: applied.defi_events,
+    })
+}
+
+#[tauri::command]
+pub fn list_backups(ctx: State<'_, Ctx>) -> CmdResult<Vec<BackupInfo>> {
+    Ok(portfolio_io::list_backups(&ctx.backups_dir())?)
+}
+
+// ---------- preferences ----------
+
+#[tauri::command]
+pub fn save_settings(
+    app: AppHandle,
+    ctx: State<'_, Ctx>,
+    settings: Settings,
+) -> CmdResult<Settings> {
+    let mut s = settings;
+    s.base_currency = s.base_currency.to_uppercase();
+    s.display_units = s
+        .display_units
+        .iter()
+        .map(|u| u.trim().to_uppercase())
+        .filter(|u| !u.is_empty())
+        .collect();
+    s.display_units.dedup();
+    s.validate()?;
+    ctx.store().save_settings(&s)?;
+    ctx.reconfigure();
+    changed(&app);
+    Ok(s)
+}
+
+#[tauri::command]
+pub fn set_api_key(ctx: State<'_, Ctx>, provider: String, key: Option<String>) -> CmdResult<()> {
+    if !["coingecko", "coinmarketcap"].contains(&provider.as_str()) {
+        return Err(CmdError::new("settings.invalid_provider", provider));
+    }
+    secrets::set(&provider, key.as_deref()).map_err(|e| CmdError::new("keyring.error", e))?;
+    ctx.reconfigure();
+    Ok(())
+}
+
+#[tauri::command]
+pub fn has_api_key(provider: String) -> bool {
+    secrets::has(&provider)
+}
+
+// ---------- Aave ----------
+
+#[tauri::command]
+pub async fn save_defi_account(
+    app: AppHandle,
+    ctx: State<'_, Ctx>,
+    input: DefiAccountInput,
+) -> CmdResult<DefiAccount> {
+    let a = svc::save_defi_account(&ctx, input).await?;
+    changed(&app);
+    Ok(a)
+}
+
+#[tauri::command]
+pub fn delete_defi_account(app: AppHandle, ctx: State<'_, Ctx>, id: String) -> CmdResult<()> {
+    let mut store = ctx.store();
+    // Remove HOLD entries generated by this account's withdrawals.
+    let event_ids: Vec<String> = store.defi_events(&id)?.into_iter().map(|e| e.id).collect();
+    let txs: Vec<String> = store
+        .transactions()?
+        .into_iter()
+        .filter(|t| {
+            t.defi_event_id
+                .as_ref()
+                .is_some_and(|e| event_ids.contains(e))
+        })
+        .map(|t| t.id)
+        .collect();
+    store.atomic(|s| {
+        for t in &txs {
+            s.delete_transaction(t)?;
+        }
+        s.delete_defi_account(&id)
+    })?;
+    drop(store);
+    changed(&app);
+    Ok(())
+}
+
+pub async fn do_sync(app: &AppHandle, ctx: &Ctx, account_id: &str) -> SyncResult {
+    let r = svc::sync_defi(ctx, account_id).await;
+    let _ = app.emit(
+        "defi-synced",
+        serde_json::json!({ "accountId": account_id, "result": &r }),
+    );
+    tray::update(app);
+    // Historical USD values are filled in the background (rate-limited provider).
+    let app2 = app.clone();
+    let id = account_id.to_string();
+    tauri::async_runtime::spawn(async move {
+        use tauri::Manager;
+        let ctx = app2.state::<Ctx>();
+        if svc::backfill_event_prices(&ctx, &id).await > 0 {
+            let _ = app2.emit(
+                "defi-synced",
+                serde_json::json!({ "accountId": id, "result": null }),
+            );
+        }
+    });
+    r
+}
+
+#[tauri::command]
+pub async fn sync_defi(
+    app: AppHandle,
+    ctx: State<'_, Ctx>,
+    account_id: String,
+) -> CmdResult<SyncResult> {
+    Ok(do_sync(&app, &ctx, &account_id).await)
+}
+
+#[tauri::command]
+pub fn get_defi_position(ctx: State<'_, Ctx>, account_id: String) -> CmdResult<DefiPositionView> {
+    svc::defi_position(&ctx.store(), &account_id)
+}
+
+#[tauri::command]
+pub fn classify_event(
+    app: AppHandle,
+    ctx: State<'_, Ctx>,
+    input: ClassifyInput,
+) -> CmdResult<DefiEvent> {
+    let e = svc::classify_event(&mut ctx.store(), input)?;
+    changed(&app);
+    Ok(e)
+}
+
+#[tauri::command]
+pub fn list_new_deposits(ctx: State<'_, Ctx>) -> CmdResult<Vec<DefiEvent>> {
+    svc::new_deposits(&ctx.store())
+}
+
+#[tauri::command]
+pub fn project_withdraw(
+    ctx: State<'_, Ctx>,
+    input: ProjectWithdrawInput,
+) -> CmdResult<ProjectWithdrawResult> {
+    svc::project_withdraw(&ctx.store(), &input)
+}
+
+#[tauri::command]
+pub fn create_adjustment(
+    ctx: State<'_, Ctx>,
+    account_id: String,
+    line: ReconciliationLine,
+) -> CmdResult<DefiEvent> {
+    svc::create_adjustment(&ctx.store(), &account_id, &line)
+}
+
+fn database_info_of(ctx: &Ctx) -> DatabaseInfo {
+    let path = ctx.db_path.lock().unwrap().clone();
+    let default = db_location::default_path(&ctx.data_dir);
+    DatabaseInfo {
+        path: path.to_string_lossy().into(),
+        default_path: default.to_string_lossy().into(),
+        is_default: path == default,
+        missing_path: ctx
+            .db_missing
+            .lock()
+            .unwrap()
+            .as_ref()
+            .map(|p| p.to_string_lossy().into()),
+    }
+}
+
+#[tauri::command]
+pub fn database_info(ctx: State<'_, Ctx>) -> DatabaseInfo {
+    database_info_of(&ctx)
+}
+
+/// Moves the database to another folder: a consistent copy is written there, opened and
+/// remembered, and only then the old file is removed. Nothing changes if any step fails.
+#[tauri::command]
+pub fn move_database(
+    app: AppHandle,
+    ctx: State<'_, Ctx>,
+    dest_dir: String,
+) -> CmdResult<DatabaseInfo> {
+    let current = ctx.db_path.lock().unwrap().clone();
+    // The lock is held until the switch, so no write lands in the old file after the copy.
+    let mut store = ctx.store();
+    let target = db_location::move_to(
+        &mut store,
+        &current,
+        dest_dir.trim().as_ref(),
+        &ctx.data_dir,
+    )
+    .map_err(|(code, msg)| CmdError::new(code, msg))?;
+    drop(store);
+    *ctx.db_path.lock().unwrap() = target;
+    *ctx.db_missing.lock().unwrap() = None;
+    db_location::remove_db_files(&current);
+    changed(&app);
+    Ok(database_info_of(&ctx))
+}
+
+fn lock_settings(ctx: &Ctx) -> (bool, std::time::Duration, bool) {
+    let s = ctx.store().settings().unwrap_or_default();
+    (
+        s.app_lock,
+        std::time::Duration::from_secs(u64::from(s.app_lock_grace_minutes) * 60),
+        s.language.starts_with("pt"),
+    )
+}
+
+/// Whether the interface is locked now.
+#[tauri::command]
+pub fn lock_status(ctx: State<'_, Ctx>) -> bool {
+    let (enabled, _, _) = lock_settings(&ctx);
+    let mut l = ctx.lock.lock().unwrap();
+    if !enabled {
+        l.unlock();
+    }
+    l.is_locked()
+}
+
+/// Locks if still away past the grace period, and hides the amounts in the menu bar.
+fn lock_if_away(app: &AppHandle, ctx: &Ctx) {
+    let (enabled, grace, _) = lock_settings(ctx);
+    let locked = ctx
+        .lock
+        .lock()
+        .unwrap()
+        .tick(enabled, grace, std::time::Instant::now());
+    if locked {
+        tray::update(app);
+        // The lock screen is already up when the window comes back.
+        let _ = app.emit("app-locked", serde_json::json!({ "manual": false }));
+    }
+}
+
+/// Locks on purpose (toolbar button, ⌘L, tray). Only with the lock turned on in Preferences.
+pub fn lock_now_inner(app: &AppHandle, ctx: &Ctx) -> CmdResult<()> {
+    let (enabled, _, _) = lock_settings(ctx);
+    if !enabled {
+        return Err(CmdError::new("lock.disabled", "app lock is off"));
+    }
+    ctx.lock.lock().unwrap().lock_now();
+    tray::update(app);
+    let _ = app.emit("app-locked", serde_json::json!({ "manual": true }));
+    Ok(())
+}
+
+#[tauri::command]
+pub fn lock_now(app: AppHandle, ctx: State<'_, Ctx>) -> CmdResult<()> {
+    lock_now_inner(&app, &ctx)
+}
+
+/// The window was hidden or went to the background. When the grace period ends with the window
+/// still away, the app locks right then (the menu bar must not show amounts meanwhile).
+#[tauri::command]
+pub fn app_away(app: AppHandle, ctx: State<'_, Ctx>) {
+    ctx.lock.lock().unwrap().away(std::time::Instant::now());
+    let (enabled, grace, _) = lock_settings(&ctx);
+    if !enabled {
+        return;
+    }
+    lock_if_away(&app, &ctx);
+    tauri::async_runtime::spawn(async move {
+        // A little past the deadline, so the check sees it elapsed.
+        tokio::time::sleep(grace + std::time::Duration::from_millis(200)).await;
+        use tauri::Manager;
+        let ctx = app.state::<Ctx>();
+        lock_if_away(&app, &ctx);
+    });
+}
+
+/// The window is visible again; returns whether it must be unlocked.
+#[tauri::command]
+pub fn app_back(app: AppHandle, ctx: State<'_, Ctx>) -> bool {
+    let (enabled, grace, _) = lock_settings(&ctx);
+    let locked = ctx
+        .lock
+        .lock()
+        .unwrap()
+        .back(enabled, grace, std::time::Instant::now());
+    if locked {
+        tray::update(&app);
+    }
+    locked
+}
+
+/// Asks the system authentication (fingerprint, Touch ID, Windows Hello or password) and unlocks
+/// on success. Also used to confirm before turning the lock on.
+#[tauri::command]
+pub async fn authenticate_user(app: AppHandle, ctx: State<'_, Ctx>) -> CmdResult<()> {
+    let (_, _, pt) = lock_settings(&ctx);
+    ctx.lock.lock().unwrap().prompting(true);
+    let r = crate::lock::authenticate(pt).await;
+    let mut l = ctx.lock.lock().unwrap();
+    l.prompting(false);
+    if r.is_ok() {
+        l.unlock();
+    }
+    drop(l);
+    tray::update(&app);
+    r
+}

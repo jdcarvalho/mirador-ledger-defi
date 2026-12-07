@@ -1,0 +1,20 @@
+{
+ "data": {
+  "userMarketState": {
+   "netWorth": "18974.5212630043602922",
+   "healthFactor": "1.8059126338959874145188706044",
+   "totalCollateralBase": "35846.7149150746882306",
+   "totalDebtBase": "16872.19365207032794",
+   "availableBorrowsBase": "12163.645429140169528367",
+   "netAPY": {
+    "value": "-0.0371842385084838505653767572"
+   },
+   "ltv": {
+    "value": "0.81"
+   },
+   "currentLiquidationThreshold": {
+    "value": "0.85"
+   }
+  }
+ }
+}

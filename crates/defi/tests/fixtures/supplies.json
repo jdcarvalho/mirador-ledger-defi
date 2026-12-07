@@ -1,0 +1,36 @@
+{
+ "data": {
+  "userSupplies": [
+   {
+    "market": {
+     "name": "AaveV3Ethereum",
+     "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+     "chain": {
+      "chainId": 1,
+      "name": "Ethereum"
+     }
+    },
+    "currency": {
+     "symbol": "WBTC",
+     "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+     "decimals": 8,
+     "name": "Wrapped BTC",
+     "chainId": 1
+    },
+    "balance": {
+     "usdPerToken": "42471.71356976",
+     "usd": "35846.7149150746882306",
+     "amount": {
+      "value": "0.84401386",
+      "decimals": 8,
+      "raw": "84401386"
+     }
+    },
+    "apy": {
+     "value": "0.000028541303857264564612318"
+    },
+    "isCollateral": true
+   }
+  ]
+ }
+}

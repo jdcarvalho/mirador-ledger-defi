@@ -1,0 +1,8 @@
+query($r:UserTransactionHistoryRequest!){userTransactionHistory(request:$r){items{__typename
+ ... on UserSupplyTransaction{txHash timestamp amount{ usdPerToken usd amount { value decimals raw } } reserve{underlyingToken{symbol address decimals}}}
+ ... on UserWithdrawTransaction{txHash timestamp amount{ usdPerToken usd amount { value decimals raw } } reserve{underlyingToken{symbol address decimals}}}
+ ... on UserBorrowTransaction{txHash timestamp amount{ usdPerToken usd amount { value decimals raw } } reserve{underlyingToken{symbol address decimals}}}
+ ... on UserRepayTransaction{txHash timestamp amount{ usdPerToken usd amount { value decimals raw } } reserve{underlyingToken{symbol address decimals}}}
+ ... on UserUsageAsCollateralTransaction{txHash timestamp enabled reserve{underlyingToken{symbol address decimals}}}
+ ... on UserLiquidationCallTransaction{txHash timestamp collateral{amount{ usdPerToken usd amount { value decimals raw } } reserve{underlyingToken{symbol address decimals}}} debtRepaid{amount{ usdPerToken usd amount { value decimals raw } } reserve{underlyingToken{symbol address decimals}}}}
+} pageInfo{next prev}}}

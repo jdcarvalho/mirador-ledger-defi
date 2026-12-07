@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-05T14:30:00Z",
+  "appVersion": "1.0.0",
+  "baseCurrency": "BRL",
+  "settings": { "provider": "coingecko", "autoRefreshMinutes": 15, "theme": "system" },
+  "wallets": [
+    {
+      "id": "7f1c0b9e-2a41-4d7e-9a7c-1b2c3d4e5f60",
+      "name": "Ledger",
+      "color": "#F7931A",
+      "btcMission": { "target": "1", "step": "0.1" },
+      "archived": false,
+      "excludeFromTotal": false,
+      "order": 0,
+      "cashTargetPct": "20",
+      "rebalanceBandPct": "3",
+      "assets": [
+        {
+          "id": "a1b2c3d4-0000-4000-8000-000000000001",
+          "coinId": "bitcoin",
+          "symbol": "BTC",
+          "name": "Bitcoin",
+          "transactions": [
+            {
+              "id": "t-0001",
+              "type": "buy",
+              "quantity": "0.05",
+              "unitPrice": "350000.00",
+              "priceSource": "user",
+              "priceCurrency": "BRL",
+              "fee": "12.50",
+              "feeCurrency": "BRL",
+              "fundingSource": "own",
+              "date": "2026-03-10T12:00:00Z",
+              "note": "Compra mensal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "defiAccounts": [
+    {
+      "id": "d-0001",
+      "protocol": "aave-v3",
+      "address": "0x0000000000000000000000000000000000000000",
+      "label": "Aave principal",
+      "chains": ["ethereum", "arbitrum"],
+      "events": [
+        {
+          "id": "e-0001",
+          "chain": "ethereum",
+          "txHash": "0xabc…",
+          "type": "supply",
+          "asset": "ETH",
+          "amount": "10",
+          "valueUsdAtDate": "25000.00",
+          "date": "2026-01-15T10:00:00Z",
+          "classification": "own_capital"
+        },
+        {
+          "id": "e-0002",
+          "chain": "ethereum",
+          "txHash": "0xdef…",
+          "type": "borrow",
+          "asset": "USDC",
+          "amount": "10000",
+          "valueUsdAtDate": "10000.00",
+          "date": "2026-02-01T09:00:00Z",
+          "classification": "leverage",
+          "reason": "recompra_colateral",
+          "borrowRoundId": "r-0001"
+        }
+      ],
+      "borrowRounds": [
+        {
+          "id": "r-0001",
+          "kind": "leverage",
+          "reason": "recompra_colateral",
+          "note": "Compra de 4 ETH com USDC",
+          "eventIds": ["e-0002"],
+          "linkedTransactionIds": []
+        }
+      ]
+    }
+  ]
+}

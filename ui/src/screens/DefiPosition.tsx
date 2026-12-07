@@ -1,0 +1,607 @@
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { api } from "../api";
+import type { Classification } from "../bindings/Classification";
+import type { DefiEvent } from "../bindings/DefiEvent";
+import type { DefiPositionView } from "../bindings/DefiPositionView";
+import type { ProjectWithdrawResult } from "../bindings/ProjectWithdrawResult";
+import type { ReservePosition } from "../bindings/ReservePosition";
+import { Change, Signed } from "../components/Change";
+import { errorText } from "../errors";
+import * as D from "../lib/decimal";
+import { shortAddress } from "../lib/format";
+import { confirmAction } from "../files";
+import { useApp, useFmt } from "../store";
+
+export const LEVERAGE_REASONS = ["recompra_colateral", "compra_outro_ativo", "yield_outro_protocolo"];
+/** Coin a reserve stands for in the wallets (WBTC → BTC), like the backend's normalize_symbol. */
+export function reserveSymbol(asset: string): string {
+  const u = asset.trim().toUpperCase();
+  if (["WBTC", "CBBTC", "TBTC", "BTC.B", "LBTC"].includes(u)) return "BTC";
+  if (["WETH", "WETH.E"].includes(u)) return "ETH";
+  if (["WPOL", "WMATIC", "MATIC"].includes(u)) return "POL";
+  if (["USDC.E", "USDBC"].includes(u)) return "USDC";
+  return u;
+}
+
+/** Active wallets holding the coin of a reserve: the candidates for a supply's source wallet. */
+export function useSourceWallets(asset: string) {
+  const { state } = useApp();
+  const sym = reserveSymbol(asset);
+  const ids = new Set((state?.assets ?? []).filter((a) => a.symbol === sym).map((a) => a.walletId));
+  return (state?.wallets ?? []).filter((w) => !w.archived && ids.has(w.id));
+}
+
+/** "Where did this supply come from?": none (outside the app) or one of the wallets. */
+export function SourceWalletSelect({
+  asset,
+  value,
+  onChange,
+}: {
+  asset: string;
+  value: string | null;
+  onChange: (walletId: string | null) => void;
+}) {
+  const { t } = useTranslation();
+  const wallets = useSourceWallets(asset);
+  return (
+    <select
+      className="input small"
+      value={value ?? ""}
+      aria-label={t("defi.sourceWallet")}
+      title={t("defi.sourceHint")}
+      onChange={(ev) => onChange(ev.target.value || null)}
+    >
+      <option value="">{t("defi.noSource")}</option>
+      {wallets.map((w) => (
+        <option key={w.id} value={w.id}>
+          ← {w.name}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+export const EXPENSE_REASONS = [
+  "despesa_pessoal",
+  "quitacao_divida_externa",
+  "compra_de_bem",
+  "reserva_emergencia",
+  "outro",
+];
+
+const OPTIONS: Record<DefiEvent["type"], Classification[]> = {
+  supply: ["own_capital", "leverage"],
+  borrow: ["leverage", "expense"],
+  repay: ["from_position", "new_capital"],
+  withdraw: ["withdrawal"],
+  liquidation: ["loss"],
+  adjustment: ["ignored", "own_capital", "withdrawal"],
+};
+
+const EXPLORERS: Record<string, string> = {
+  ethereum: "https://etherscan.io/tx/",
+  arbitrum: "https://arbiscan.io/tx/",
+  base: "https://basescan.org/tx/",
+  polygon: "https://polygonscan.com/tx/",
+  optimism: "https://optimistic.etherscan.io/tx/",
+};
+
+/** APY fraction → percent string ("0.0418" → "4.18"). */
+const apyPct = (v: string) => D.mul(v, "100");
+
+export function DefiPosition({ accountId }: { accountId: string }) {
+  const { t } = useTranslation();
+  const { version, settings, openDialog, reload, toast } = useApp();
+  const f = useFmt();
+  const [view, setView] = useState<DefiPositionView | null>(null);
+  const [syncing, setSyncing] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    api
+      .getDefiPosition(accountId)
+      .then((v) => alive && setView(v))
+      .catch((e) => toast(errorText(e), "error"));
+    return () => {
+      alive = false;
+    };
+  }, [accountId, version, toast]);
+
+  const sync = async () => {
+    setSyncing(true);
+    try {
+      const r = await api.syncDefi(accountId);
+      if (r.errorCode)
+        toast(errorText({ code: r.errorCode, message: r.errorMessage ?? r.errorCode }), "error");
+      else toast(t("defi.synced", { count: r.newEvents }), "success");
+      await reload();
+    } catch (e) {
+      toast(errorText(e), "error");
+    } finally {
+      setSyncing(false);
+    }
+  };
+
+  if (!view) return <p className="muted pad">{t("common.loading")}</p>;
+  const { account, snapshot, report } = view;
+  const blocks = Object.entries(account.lastSyncedBlock).map(
+    ([c, b]) => `${t(`defi.chainNames.${c}`, c)} #${Number(b)}`,
+  );
+  const hfLimit = settings?.healthFactorAlert ?? "1.5";
+
+  return (
+    <div className="defi">
+      <div className="screen-head">
+        <h2>
+          <span className="badge aave">Aave V3</span> {account.label}
+          <span className="muted mono small"> {account.ens ?? shortAddress(account.address)}</span>
+        </h2>
+        <span className="grow" />
+        <span className="muted small">
+          {account.lastSyncedAt
+            ? blocks.length
+              ? t("defi.lastSync", { block: blocks.join(", "), date: f.date(account.lastSyncedAt) })
+              : t("defi.lastSyncTime", { date: f.date(account.lastSyncedAt) })
+            : t("defi.neverSynced")}
+          {snapshot && ` · ${t("defi.source", { source: snapshot.source.toUpperCase() })}`}
+        </span>
+        <button className="btn" onClick={() => openDialog({ kind: "defi", account })}>
+          {t("common.edit")}
+        </button>
+        <button className="btn primary" onClick={() => void sync()} disabled={syncing} aria-busy={syncing}>
+          {syncing ? <span className="spinner" aria-hidden="true" /> : "⛓"}{" "}
+          {syncing ? t("defi.syncing") : t("defi.sync")}
+        </button>
+      </div>
+
+      {report.noOwnCapital && <p className="callout warn">{t("defi.noOwnCapital")}</p>}
+      {report.approximate && <p className="callout">{t("defi.approximate")}</p>}
+      {report.missingPrices.length > 0 && (
+        <p className="callout">{t("defi.missingPrices", { list: report.missingPrices.join(", ") })}</p>
+      )}
+
+      <div className="hf-row">
+        <section className={`card hf ${view.healthFactorAlert ? "alert" : ""}`} aria-live="polite">
+          <span className="stat-label">{t("defi.healthFactor")}</span>
+          <span className="stat-value big num">
+            {view.minHealthFactor ? f.num(view.minHealthFactor, 2) : t("defi.hfNone")}
+          </span>
+          {view.healthFactorAlert && (
+            <strong className="down">⚠ {t("defi.hfAlert", { limit: f.num(hfLimit, 2) })}</strong>
+          )}
+        </section>
+        <section className="card">
+          <span className="stat-label">{t("defi.recovered")}</span>
+          <span className="stat-value big num">{f.share(report.recoveredPct)}</span>
+          <span className="bar wide" aria-hidden="true">
+            <span style={{ width: `${Math.min(100, Number(report.recoveredPct))}%` }} />
+          </span>
+        </section>
+        <section className="card">
+          <span className="stat-label">{t("defi.usdTitle")}</span>
+          <dl className="kv compact">
+            <dt>{t("defi.entryCost")}</dt>
+            <dd className="num">{f.fiat(report.entryCostUsd, "USD")}</dd>
+            <dt>{t("defi.withdrawnUsd")}</dt>
+            <dd className="num">{f.fiat(report.withdrawnUsd, "USD")}</dd>
+            <dt>{t("defi.netWorthUsd")}</dt>
+            <dd className="num">{f.fiat(report.netWorthUsd, "USD")}</dd>
+            <dt>{t("defi.resultUsd")}</dt>
+            <dd className="num">
+              <Signed value={report.resultUsd}>{f.signedFiat(report.resultUsd, "USD")}</Signed>
+            </dd>
+          </dl>
+        </section>
+      </div>
+
+      <div className="unit-cards">
+        {report.units.map((u) => (
+          <section key={u.unit} className="card unit-card" aria-label={u.unit}>
+            <h3 className="card-title">{u.unit}</h3>
+            <div className="unit-result">
+              <Signed value={u.totalResult}>
+                <span className="big num">{f.signedUnit(u.totalResult, u.unit)}</span>
+              </Signed>{" "}
+              <Change value={u.returnPct} />
+            </div>
+            <dl className="kv compact">
+              <dt>{t("defi.netWorth")}</dt>
+              <dd className="num">{f.unit(u.netWorth, u.unit)}</dd>
+              <dt>{t("defi.contributed")}</dt>
+              <dd className="num">{f.unit(u.contributed, u.unit)}</dd>
+              <dt>{t("defi.withdrawn")}</dt>
+              <dd className="num">{f.unit(u.withdrawn, u.unit)}</dd>
+              <dt>{t("defi.capitalAtRisk")}</dt>
+              <dd className="num">{f.unit(u.capitalAtRisk, u.unit)}</dd>
+              <dt>{t("defi.realized")}</dt>
+              <dd className="num">{f.unit(u.realizedProfit, u.unit)}</dd>
+              <dt>{t("defi.unrealized")}</dt>
+              <dd className="num">
+                <Signed value={u.unrealizedProfit}>{f.signedUnit(u.unrealizedProfit, u.unit)}</Signed>
+              </dd>
+            </dl>
+          </section>
+        ))}
+      </div>
+
+      {!snapshot ? (
+        <p className="callout">{t("defi.noSnapshot")}</p>
+      ) : (
+        <>
+          <div className="two-col">
+            <ReserveTable title={t("defi.supplies")} rows={snapshot.supplies} showCollateral />
+            <ReserveTable title={t("defi.borrows")} rows={snapshot.borrows} />
+          </div>
+          <section className="card">
+            <h3 className="card-title">{t("defi.markets")}</h3>
+            <table className="mini">
+              <thead>
+                <tr>
+                  <th>{t("defi.market")}</th>
+                  <th className="num">{t("defi.healthFactor")}</th>
+                  <th className="num">{t("defi.collateral")}</th>
+                  <th className="num">{t("defi.borrows")}</th>
+                  <th className="num">{t("defi.ltv")}</th>
+                  <th className="num">{t("defi.liqThreshold")}</th>
+                  <th className="num">{t("defi.netApy")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {snapshot.markets.map((m) => (
+                  <tr key={m.chain + m.market}>
+                    <td>
+                      {m.marketName}{" "}
+                      <span className="muted">({t(`defi.chainNames.${m.chain}`, m.chain)})</span>
+                    </td>
+                    <td
+                      className={`num ${m.healthFactor && D.cmp(m.healthFactor, hfLimit) < 0 ? "down" : ""}`}
+                    >
+                      {m.healthFactor ? f.num(m.healthFactor, 2) : "∞"}
+                    </td>
+                    <td className="num">{f.fiat(m.totalCollateralUsd, "USD")}</td>
+                    <td className="num">{f.fiat(m.totalDebtUsd, "USD")}</td>
+                    <td className="num">{f.share(apyPct(m.ltv))}</td>
+                    <td className="num">{f.share(apyPct(m.liquidationThreshold))}</td>
+                    <td className="num">
+                      <Change value={apyPct(m.netApy)} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+          <WithdrawSimulator accountId={accountId} supplies={snapshot.supplies} />
+        </>
+      )}
+
+      <Timeline view={view} onChanged={() => void reload()} />
+
+      {view.reconciliation.length > 0 && (
+        <section className="card">
+          <h3 className="card-title">{t("defi.reconciliation")}</h3>
+          <table className="mini">
+            <thead>
+              <tr>
+                <th>{t("defi.asset")}</th>
+                <th className="num">{t("defi.computed")}</th>
+                <th className="num">{t("defi.onChain")}</th>
+                <th className="num">{t("defi.difference")}</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {view.reconciliation.map((l) => (
+                <tr key={`${l.chain}-${l.asset}-${l.isDebt}`}>
+                  <td>
+                    {l.asset} {l.isDebt && <span className="badge debt">{t("table.debt")}</span>}{" "}
+                    <span className="muted">({t(`defi.chainNames.${l.chain}`, l.chain)})</span>
+                  </td>
+                  <td className="num">{f.crypto(l.computed)}</td>
+                  <td className="num">{f.crypto(l.onChain)}</td>
+                  <td className="num">{f.crypto(l.difference)}</td>
+                  <td>
+                    {l.isInterest ? (
+                      <span className="badge ok">{t("defi.interest")}</span>
+                    ) : (
+                      <>
+                        <span className="badge warn">{t("defi.gap")}</span>{" "}
+                        <button
+                          className="btn small"
+                          onClick={async () => {
+                            if (!(await confirmAction(t("defi.adjustmentConfirm")))) return;
+                            try {
+                              await api.createAdjustment(accountId, l);
+                              toast(t("defi.adjustmentCreated"), "success");
+                              await reload();
+                            } catch (e) {
+                              toast(errorText(e), "error");
+                            }
+                          }}
+                        >
+                          {t("defi.createAdjustment")}
+                        </button>
+                      </>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function ReserveTable({
+  title,
+  rows,
+  showCollateral,
+}: {
+  title: string;
+  rows: ReservePosition[];
+  showCollateral?: boolean;
+}) {
+  const { t } = useTranslation();
+  const f = useFmt();
+  return (
+    <section className="card">
+      <h3 className="card-title">{title}</h3>
+      <table className="mini">
+        <thead>
+          <tr>
+            <th>{t("defi.asset")}</th>
+            <th className="num">{t("defi.amount")}</th>
+            <th className="num">{t("defi.usd")}</th>
+            <th className="num">{t("defi.apy")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.chain + r.market + r.asset}>
+              <td>
+                <strong>{r.asset}</strong>{" "}
+                <span className="muted">{t(`defi.chainNames.${r.chain}`, r.chain)}</span>
+                {showCollateral && r.isCollateral && (
+                  <span className="badge subtle">{t("defi.collateral")}</span>
+                )}
+              </td>
+              <td className="num">{f.crypto(r.amount)}</td>
+              <td className="num">{f.fiat(r.usd, "USD")}</td>
+              <td className="num">{f.share(apyPct(r.apy))}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
+}
+
+function WithdrawSimulator({ accountId, supplies }: { accountId: string; supplies: ReservePosition[] }) {
+  const { t } = useTranslation();
+  const f = useFmt();
+  const [asset, setAsset] = useState(supplies[0] ? `${supplies[0].chain}|${supplies[0].asset}` : "");
+  const [amount, setAmount] = useState("");
+  const [res, setRes] = useState<ProjectWithdrawResult | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  if (!supplies.length) return null;
+  const amt = D.parseInput(amount);
+  const simulate = async () => {
+    if (!amt) return;
+    const [chain, sym] = asset.split("|");
+    try {
+      setErr(null);
+      setRes(await api.projectWithdraw({ accountId, chain, asset: sym, amount: amt }));
+    } catch (e) {
+      setErr(errorText(e));
+    }
+  };
+  return (
+    <section className="card">
+      <h3 className="card-title">{t("defi.simulateWithdraw")}</h3>
+      <div className="row-actions">
+        <select
+          className="input"
+          value={asset}
+          onChange={(e) => setAsset(e.target.value)}
+          aria-label={t("defi.asset")}
+        >
+          {supplies.map((s) => (
+            <option key={s.chain + s.asset} value={`${s.chain}|${s.asset}`}>
+              {s.asset} ({s.chain})
+            </option>
+          ))}
+        </select>
+        <input
+          className="input num"
+          inputMode="decimal"
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+          aria-label={t("defi.amount")}
+          placeholder={t("defi.amount")}
+        />
+        <button className="btn" disabled={!amt} onClick={() => void simulate()}>
+          {t("defi.simulate")}
+        </button>
+        {res && (
+          <span className={res.belowAlert ? "down" : ""}>
+            {t("defi.projectedHf", {
+              current: res.current ? f.num(res.current, 2) : "∞",
+              projected: res.projected ? f.num(res.projected, 2) : "∞",
+            })}
+            {res.belowAlert && <strong> ⚠ {t("defi.projectedBelow")}</strong>}
+          </span>
+        )}
+        {err && <span className="error-text">{err}</span>}
+      </div>
+    </section>
+  );
+}
+
+function Timeline({ view, onChanged }: { view: DefiPositionView; onChanged: () => void }) {
+  const { t } = useTranslation();
+  const f = useFmt();
+  const splits = Object.fromEntries(view.report.splits.map((s) => [s.eventId, s]));
+  return (
+    <section className="card">
+      <h3 className="card-title">{t("defi.events")}</h3>
+      {view.events.length === 0 ? (
+        <p className="muted">{t("defi.noEvents")}</p>
+      ) : (
+        <ol className="timeline">
+          {view.events.map((e) => (
+            <li key={e.id} className={`ev ev-${e.type} ${e.reviewed ? "" : "unreviewed"}`}>
+              <div className="ev-main">
+                <span className="ev-date muted">{f.date(e.date)}</span>
+                <strong className="ev-type">{t(`defi.eventTypes.${e.type}`)}</strong>
+                <span className="num">
+                  {f.crypto(e.amount)} {e.asset}
+                </span>
+                {e.debtAsset && (
+                  <span className="muted num">
+                    ({f.crypto(e.debtAmount)} {e.debtAsset})
+                  </span>
+                )}
+                <span className="muted num">{e.valueUsdAtDate ? f.fiat(e.valueUsdAtDate, "USD") : ""}</span>
+                {EXPLORERS[e.chain] && e.txHash.startsWith("0x") && (
+                  <a
+                    className="muted small"
+                    href={`${EXPLORERS[e.chain]}${e.txHash}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={t("defi.explorer")}
+                  >
+                    {shortAddress(e.txHash)} ↗
+                  </a>
+                )}
+              </div>
+              <EventClassifier event={e} onChanged={onChanged} />
+              {splits[e.id] && (
+                <p className="muted small">
+                  {t("defi.split", {
+                    recovered: `${f.crypto(splits[e.id].recoveredAmount)} ${e.asset}`,
+                    profit: `${f.crypto(splits[e.id].profitAmount)} ${e.asset}`,
+                  })}
+                </p>
+              )}
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}
+
+export function EventClassifier({ event: e, onChanged }: { event: DefiEvent; onChanged: () => void }) {
+  const { t } = useTranslation();
+  const { state, toast } = useApp();
+  const [reason, setReason] = useState(e.reason ?? "");
+  const [note, setNote] = useState(e.note ?? "");
+  const [pendingExpense, setPendingExpense] = useState(false);
+  const options = OPTIONS[e.type];
+  const wallets = (state?.wallets ?? []).filter((w) => !w.archived);
+
+  const classify = async (
+    classification: Classification,
+    extra: {
+      reason?: string | null;
+      destinationWalletId?: string | null;
+      sourceWalletId?: string | null;
+    } = {},
+  ) => {
+    try {
+      await api.classifyEvent({
+        eventId: e.id,
+        classification,
+        reason: extra.reason !== undefined ? extra.reason : reason || null,
+        note: note || null,
+        destinationWalletId:
+          extra.destinationWalletId !== undefined ? extra.destinationWalletId : e.destinationWalletId,
+        sourceWalletId: extra.sourceWalletId !== undefined ? extra.sourceWalletId : e.sourceWalletId,
+      });
+      setPendingExpense(false);
+      onChanged();
+    } catch (err) {
+      toast(errorText(err), "error");
+    }
+  };
+
+  const reasons = e.classification === "expense" || pendingExpense ? EXPENSE_REASONS : LEVERAGE_REASONS;
+
+  return (
+    <div className="ev-class">
+      {options.length > 1 && (
+        <div className="seg small" role="radiogroup" aria-label={t("defi.classification")}>
+          {options.map((c) => (
+            <button
+              key={c}
+              role="radio"
+              aria-checked={e.classification === c && !pendingExpense}
+              className={`${e.classification === c && !(pendingExpense && c !== "expense") ? "on" : ""} cls-${c}`}
+              onClick={() => (c === "expense" && !reason ? setPendingExpense(true) : void classify(c))}
+            >
+              {t(`defi.classes.${c}`)}
+            </button>
+          ))}
+        </div>
+      )}
+      {options.length === 1 && (
+        <span className={`chip-static cls-${options[0]}`}>{t(`defi.classes.${options[0]}`)}</span>
+      )}
+      {e.type === "borrow" && (
+        <>
+          <select
+            className="input small"
+            value={reason}
+            aria-label={t("defi.reason")}
+            onChange={(ev) => {
+              setReason(ev.target.value);
+              if (pendingExpense && ev.target.value) void classify("expense", { reason: ev.target.value });
+              else if (!pendingExpense && ev.target.value !== (e.reason ?? ""))
+                void classify(e.classification, { reason: ev.target.value || null });
+            }}
+          >
+            <option value="">{t("defi.reason")}…</option>
+            {reasons.map((r) => (
+              <option key={r} value={r}>
+                {t(`defi.reasons.${r}`)}
+              </option>
+            ))}
+          </select>
+          {pendingExpense && <small className="error-text">{t("defi.reasonRequired")}</small>}
+          <input
+            className="input small"
+            placeholder={t("defi.note")}
+            aria-label={t("defi.note")}
+            value={note}
+            onChange={(ev) => setNote(ev.target.value)}
+            onBlur={() => note !== (e.note ?? "") && void classify(e.classification)}
+          />
+        </>
+      )}
+      {e.type === "supply" && e.classification === "own_capital" && (
+        <SourceWalletSelect
+          asset={e.asset}
+          value={e.sourceWalletId}
+          onChange={(w) => void classify("own_capital", { sourceWalletId: w })}
+        />
+      )}
+      {e.type === "withdraw" && (
+        <select
+          className="input small"
+          value={e.destinationWalletId ?? ""}
+          aria-label={t("defi.destination")}
+          onChange={(ev) => void classify("withdrawal", { destinationWalletId: ev.target.value || null })}
+        >
+          <option value="">{t("defi.noDestination")}</option>
+          {wallets.map((w) => (
+            <option key={w.id} value={w.id}>
+              → {w.name}
+            </option>
+          ))}
+        </select>
+      )}
+    </div>
+  );
+}

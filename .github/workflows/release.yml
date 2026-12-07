@@ -1,0 +1,115 @@
+name: Release
+
+# Manual only (Actions → Release → Run workflow), from a tag v1.2.3: builds installers for the
+# three platforms and publishes a GitHub release. Nothing runs automatically on push or PR.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: --target universal-apple-darwin
+          - platform: windows-latest
+            args: ""
+          - platform: ubuntu-22.04
+            args: ""
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux system dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libdbus-1-dev
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - run: npm ci && npm --prefix ui ci
+
+      # Checks the tag against Cargo.toml, builds the release text from the CHANGELOG and adapts
+      # the config to the secrets present: without the updater key the build skips the updater
+      # artifacts (instead of failing), and without an Apple certificate the app is signed ad hoc,
+      # so macOS offers "Open Anyway" instead of calling the app damaged.
+      - name: Prepare release
+        id: prep
+        shell: bash
+        env:
+          HAS_UPDATER_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' && '1' || '' }}
+          MAC_SIGNED: ${{ secrets.APPLE_CERTIFICATE != '' && '1' || '' }}
+          WIN_SIGNED: ${{ secrets.WINDOWS_CERTIFICATE != '' && '1' || '' }}
+        run: |
+          {
+            echo 'notes<<__RELEASE_NOTES__'
+            node scripts/release-notes.mjs "$GITHUB_REF_NAME"
+            echo '__RELEASE_NOTES__'
+          } >> "$GITHUB_OUTPUT"
+          node -e '
+            const fs = require("fs");
+            const f = "src-tauri/tauri.conf.json";
+            const c = JSON.parse(fs.readFileSync(f, "utf8"));
+            const env = process.env;
+            if (env.HAS_UPDATER_KEY && c.plugins.updater.pubkey.startsWith("REPLACE_WITH")) {
+              console.error("TAURI_SIGNING_PRIVATE_KEY está configurada, mas plugins.updater.pubkey ainda é o valor de exemplo");
+              process.exit(1);
+            }
+            if (!env.HAS_UPDATER_KEY) {
+              console.log("sem TAURI_SIGNING_PRIVATE_KEY: release sem atualizador");
+              c.bundle.createUpdaterArtifacts = false;
+            }
+            if (process.platform === "darwin" && !env.MAC_SIGNED) c.bundle.macOS.signingIdentity = "-";
+            fs.writeFileSync(f, JSON.stringify(c, null, 2));
+          '
+          echo "updater=${HAS_UPDATER_KEY:+true}" >> "$GITHUB_OUTPUT"
+
+      # Windows code signing: certificate (PFX, base64) imported into the store; tauri signs
+      # with the thumbprint configured in WINDOWS_CERTIFICATE_THUMBPRINT.
+      - name: Import Windows certificate
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: |
+          if ($env:WINDOWS_CERTIFICATE) {
+            $bytes = [Convert]::FromBase64String($env:WINDOWS_CERTIFICATE)
+            [IO.File]::WriteAllBytes("cert.pfx", $bytes)
+            Import-PfxCertificate -FilePath cert.pfx -CertStoreLocation Cert:\CurrentUser\My -Password (ConvertTo-SecureString -String $env:WINDOWS_CERTIFICATE_PASSWORD -AsPlainText -Force)
+            $conf = Get-Content src-tauri/tauri.conf.json | ConvertFrom-Json
+            $conf.bundle.windows | Add-Member -NotePropertyName certificateThumbprint -NotePropertyValue "${{ secrets.WINDOWS_CERTIFICATE_THUMBPRINT }}" -Force
+            $conf.bundle.windows | Add-Member -NotePropertyName digestAlgorithm -NotePropertyValue "sha256" -Force
+            $conf.bundle.windows | Add-Member -NotePropertyName timestampUrl -NotePropertyValue "http://timestamp.digicert.com" -Force
+            $conf | ConvertTo-Json -Depth 20 | Set-Content src-tauri/tauri.conf.json
+          }
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Updater signature (tauri signer generate)
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          # macOS: Developer ID signing + notarization
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "Mirador ${{ github.ref_name }}"
+          releaseBody: ${{ steps.prep.outputs.notes }}
+          releaseDraft: true
+          prerelease: false
+          includeUpdaterJson: ${{ steps.prep.outputs.updater == 'true' }}
+          args: ${{ matrix.args }}

@@ -1,0 +1,82 @@
+{
+  "_source": "@bgd-labs/aave-address-book@4.44.22",
+  "markets": {
+    "ethereum": {
+      "market": "AaveV3Ethereum",
+      "chainId": 1,
+      "pool": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+      "poolAddressesProvider": "0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e",
+      "uiPoolDataProvider": "0x56b7A1012765C285afAC8b8F25C69Bf10ccfE978"
+    },
+    "arbitrum": {
+      "market": "AaveV3Arbitrum",
+      "chainId": 42161,
+      "pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+      "poolAddressesProvider": "0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb",
+      "uiPoolDataProvider": "0x13c833256BD767da2320d727a3691BAff3770E39"
+    },
+    "base": {
+      "market": "AaveV3Base",
+      "chainId": 8453,
+      "pool": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+      "poolAddressesProvider": "0xe20fCBdBfFC4Dd138cE8b2E6FBb6CB49777ad64D",
+      "uiPoolDataProvider": "0xb84A20e848baE3e13897934bB4e74E2225f4546B"
+    },
+    "polygon": {
+      "market": "AaveV3Polygon",
+      "chainId": 137,
+      "pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+      "poolAddressesProvider": "0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb",
+      "uiPoolDataProvider": "0xFa1A7c4a8A63C9CAb150529c26f182cBB5500944"
+    },
+    "optimism": {
+      "market": "AaveV3Optimism",
+      "chainId": 10,
+      "pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+      "poolAddressesProvider": "0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb",
+      "uiPoolDataProvider": "0xa6741111f4CcB5162Ec6A825465354Ed8c6F7095"
+    },
+    "avalanche": {
+      "market": "AaveV3Avalanche",
+      "chainId": 43114,
+      "pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+      "poolAddressesProvider": "0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb",
+      "uiPoolDataProvider": "0x3518E8927A7827CDdAf841872453003CA95906A3"
+    },
+    "gnosis": {
+      "market": "AaveV3Gnosis",
+      "chainId": 100,
+      "pool": "0xb50201558B00496A145fE76f7424749556E326D8",
+      "poolAddressesProvider": "0x36616cf17557639614c1cdDb356b1B83fc0B2132",
+      "uiPoolDataProvider": "0xD14F4d3495d5096a31F33605F2D0803bbe2EAdc0"
+    },
+    "scroll": {
+      "market": "AaveV3Scroll",
+      "chainId": 534352,
+      "pool": "0x11fCfe756c05AD438e312a7fd934381537D3cFfe",
+      "poolAddressesProvider": "0x69850D0B276776781C063771b161bd8894BCdD04",
+      "uiPoolDataProvider": "0x6926c8195a8840099Daa643C2d9aDE18C0D233d9"
+    },
+    "bsc": {
+      "market": "AaveV3BNB",
+      "chainId": 56,
+      "pool": "0x6807dc923806fE8Fd134338EABCA509979a7e0cB",
+      "poolAddressesProvider": "0xff75B6da14FfbbfD355Daf7a2731456b3562Ba6D",
+      "uiPoolDataProvider": "0x632b5Dfc315b228bfE779E6442322Ad8a110Ea13"
+    },
+    "linea": {
+      "market": "AaveV3Linea",
+      "chainId": 59144,
+      "pool": "0xc47b8C00b0f69a36fa203Ffeac0334874574a8Ac",
+      "poolAddressesProvider": "0x89502c3731F69DDC95B65753708A07F8Cd0373F4",
+      "uiPoolDataProvider": "0x898813Dd328BD3D7353c77aD0B1C0E10F3773E29"
+    },
+    "zksync": {
+      "market": "AaveV3ZkSync",
+      "chainId": 324,
+      "pool": "0x78e30497a3c7527d953c6B1E3541b021A98Ac43c",
+      "poolAddressesProvider": "0x2A3948BB219D6B2Fa83D64100006391a96bE6cb7",
+      "uiPoolDataProvider": "0x419FFd4736671bbe1d9122d797345774Bd5db3b0"
+    }
+  }
+}
