@@ -6,11 +6,21 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
 
 ## [Unreleased]
 
+## [1.14.0] — 2026-12-07
+
+### Added
+- New version check: the app looks at the project's GitHub releases a few seconds after it opens
+  and every 6 hours, and when there is a newer version it shows a notice with **Download** (opens
+  the download page in the browser), **What's new**, **Not now** and **Skip this version**. Only
+  the app version is sent. Preferences › About has a switch to turn it off and a **Check now**
+  button.
+- The license and source code links in Preferences › About open in the default browser.
+
 ## [1.13.2] — 2026-12-07
 
 ### Added
-- Download page in English and Portuguese, with an EN/PT switch at the top. The language follows
-  the link (`?lang=en` or `?lang=pt`), then the visitor's last choice, then the browser.
+- Download page in English and Portuguese, with an EN/PT switch at the top. English is the default;
+  the link (`?lang=en` or `?lang=pt`) or the visitor's last choice take precedence.
 
 ### Changed
 - README, contributing guide, changelog and the other repository texts are now in English, as are

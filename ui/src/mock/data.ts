@@ -109,6 +109,7 @@ export function seed(): MockDb {
     appLockGraceMinutes: 1,
     // Dev aid: localStorage.mockFirstRun = "1" shows the first-run setup in the preview.
     onboarded: !(typeof localStorage !== "undefined" && localStorage.getItem("mockFirstRun")),
+    checkUpdates: true,
   };
 
   const wallet = (id: string, name: string, color: string, order: number, icon: string | null): Wallet => ({

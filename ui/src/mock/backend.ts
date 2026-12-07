@@ -1122,6 +1122,25 @@ const handlers: Record<string, Handler> = {
   },
 };
 
+// Dev aid: localStorage.mockUpdate = "1" makes the preview report a newer release.
+handlers.check_for_update = ({ force }) => {
+  if (!force && !db.settings.checkUpdates) return null;
+  const on = typeof localStorage !== "undefined" && localStorage.getItem("mockUpdate");
+  return on
+    ? {
+        current: "1.13.2",
+        version: "1.14.0",
+        url: "https://github.com/jdcarvalho/mirador-ledger-defi/releases/tag/v1.14.0",
+        publishedAt: "2026-12-20T12:00:00Z",
+        notes: "### Added\n- Sample release notes",
+      }
+    : null;
+};
+export const openedUrls: string[] = [];
+handlers.open_external = ({ url }) => {
+  openedUrls.push(url as string);
+};
+
 export async function mockInvoke(cmd: string, args: Args): Promise<unknown> {
   const h = handlers[cmd];
   if (!h) throw { code: "unknown", message: `mock: unknown command ${cmd}`, field: null };

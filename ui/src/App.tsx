@@ -5,6 +5,7 @@ import { Sidebar } from "./components/Sidebar";
 import { Toasts } from "./components/Toasts";
 import { Toolbar } from "./components/Toolbar";
 import { DonateDialog } from "./dialogs/DonateDialog";
+import { UpdateBanner } from "./components/UpdateBanner";
 import { DefiAccountDialog } from "./dialogs/DefiAccountDialog";
 import { ExportDialog } from "./dialogs/ExportDialog";
 import { ImportSheet } from "./dialogs/ImportSheet";
@@ -100,6 +101,7 @@ function Shell() {
       <div className="layout">
         <Sidebar />
         <main className="main" id="main">
+          <UpdateBanner />
           <Main />
           <footer className="source muted small">
             {t("prefs.provider")}: {settings?.provider === "coinmarketcap" ? "CoinMarketCap" : "CoinGecko"} ·

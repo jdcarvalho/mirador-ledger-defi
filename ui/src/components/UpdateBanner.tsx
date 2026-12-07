@@ -1,0 +1,68 @@
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { api } from "../api";
+import { useApp } from "../store";
+import { downloadPageUrl, openProjectPage, skippedVersion, skipVersion, type UpdateInfo } from "../updates";
+
+/** First automatic check a few seconds after start, then every few hours (the backend caches). */
+const FIRST_CHECK_MS = 4000;
+const EVERY_MS = 6 * 60 * 60 * 1000;
+
+export function UpdateBanner() {
+  const { t } = useTranslation();
+  const { settings } = useApp();
+  const [info, setInfo] = useState<UpdateInfo | null>(null);
+  const [hidden, setHidden] = useState(false);
+  const enabled = settings?.checkUpdates ?? false;
+
+  useEffect(() => {
+    if (!enabled) {
+      setInfo(null);
+      return;
+    }
+    let alive = true;
+    const run = () =>
+      api
+        .checkForUpdate(false)
+        .then((i) => alive && setInfo(i))
+        .catch(() => {
+          /* offline or rate-limited: try again later */
+        });
+    const first = setTimeout(run, FIRST_CHECK_MS);
+    const every = setInterval(run, EVERY_MS);
+    return () => {
+      alive = false;
+      clearTimeout(first);
+      clearInterval(every);
+    };
+  }, [enabled]);
+
+  if (!info || hidden || skippedVersion() === info.version) return null;
+  return (
+    <div className="update-banner" role="status">
+      <span>
+        <strong>{t("update.available", { version: info.version })}</strong>{" "}
+        <span className="muted">{t("update.current", { version: info.current })}</span>
+      </span>
+      <span className="grow" />
+      <button className="btn primary" onClick={() => void openProjectPage(downloadPageUrl(settings?.language))}>
+        {t("update.download")}
+      </button>
+      <button className="btn" onClick={() => void openProjectPage(info.url)}>
+        {t("update.whatsNew")}
+      </button>
+      <button className="btn ghost" onClick={() => setHidden(true)}>
+        {t("update.later")}
+      </button>
+      <button
+        className="btn ghost"
+        onClick={() => {
+          skipVersion(info.version);
+          setHidden(true);
+        }}
+      >
+        {t("update.skip")}
+      </button>
+    </div>
+  );
+}

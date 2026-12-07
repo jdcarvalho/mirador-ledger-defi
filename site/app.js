@@ -8,30 +8,22 @@ const RELEASES_URL = `https://github.com/${REPO}/releases`;
 const CACHE_KEY = "mirador-releases";
 const CACHE_MS = 10 * 60 * 1000;
 
-// Static texts: Portuguese comes from the HTML itself (read once, before any change), English here.
-const STATIC = { pt: {}, en: {
-  source: "Source code",
-  title: "Your crypto portfolio, on your computer",
-  lead:
-    "Average cost, Aave V3 positions with own capital, leverage and spending kept apart, a Bitcoin mission " +
-    "and a cash target. No account, no server, no telemetry.",
-  loading: "Fetching the latest version…",
-  all: "All versions",
-  osAll: "All",
-  firstRun: "First launch",
-  macNote:
-    "If macOS blocks the app, open System Settings › Privacy & Security and click “Open Anyway”. Requires " +
-    "macOS 12 or later; the same file works on Intel and Apple Silicon.",
-  winNote:
-    "If SmartScreen warns you, click “More info” and then “Run anyway”. Prefer the .exe installer; the .msi " +
-    "is meant for managed installs.",
-  linuxNote:
-    "The AppImage runs on any distribution: make it executable (chmod +x) and open it. The .deb installs on " +
-    "Debian, Ubuntu and derivatives.",
-  license: "Free software under the AGPL-3.0-or-later license.",
-  onGithub: "Releases on GitHub",
+// Static texts: English comes from the HTML itself (read once, before any change), Portuguese here.
+const STATIC = { en: {}, pt: {
+  source: "Código-fonte",
+  title: "Seu portfólio cripto, no seu computador",
+  lead: "Custo médio, posições Aave V3 com capital próprio, alavancagem e gastos separados, missão Bitcoin e percentual de caixa. Sem conta, sem servidor, sem telemetria.",
+  loading: "Buscando a versão mais recente…",
+  all: "Todas as versões",
+  osAll: "Todos",
+  firstRun: "Primeira abertura",
+  macNote: "Se o macOS bloquear a abertura, vá em Ajustes do Sistema › Privacidade e Segurança e clique em “Abrir Mesmo Assim”. Requer macOS 12 ou mais recente; o mesmo arquivo serve para Intel e Apple Silicon.",
+  winNote: "Se o SmartScreen avisar, clique em “Mais informações” e depois em “Executar assim mesmo”. Prefira o instalador .exe; o .msi é para instalações gerenciadas.",
+  linuxNote: "O AppImage roda em qualquer distribuição: dê permissão de execução (chmod +x) e abra. O .deb instala no Debian, Ubuntu e derivados.",
+  license: "Software livre sob a licença AGPL-3.0-or-later.",
+  onGithub: "Releases no GitHub",
 } };
-for (const el of document.querySelectorAll("[data-i18n]")) STATIC.pt[el.dataset.i18n] = el.textContent.trim();
+for (const el of document.querySelectorAll("[data-i18n]")) STATIC.en[el.dataset.i18n] = el.textContent.trim();
 
 const META = {
   pt: {
@@ -80,7 +72,7 @@ const DYN = {
 };
 
 const LANG_KEY = "mirador-lang";
-// Order: ?lang= in the link, the visitor's last choice, then the browser language.
+// Order: ?lang= in the link, then the visitor's last choice; English otherwise.
 function initialLang() {
   const q = new URLSearchParams(location.search).get("lang");
   if (q === "pt" || q === "en") return q;
@@ -90,7 +82,7 @@ function initialLang() {
   } catch {
     /* storage disabled */
   }
-  return (navigator.language || "en").toLowerCase().startsWith("pt") ? "pt" : "en";
+  return "en";
 }
 
 let lang = initialLang();

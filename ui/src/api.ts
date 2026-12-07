@@ -32,6 +32,7 @@ import type { SyncResult } from "./bindings/SyncResult";
 import type { Transaction } from "./bindings/Transaction";
 import type { TransactionInput } from "./bindings/TransactionInput";
 import type { TransferInput } from "./bindings/TransferInput";
+import type { UpdateInfo } from "./bindings/UpdateInfo";
 import type { Wallet } from "./bindings/Wallet";
 import type { WalletInput } from "./bindings/WalletInput";
 
@@ -104,6 +105,11 @@ export const api = {
     invoke<ProjectWithdrawResult>("project_withdraw", { input }),
   createAdjustment: (accountId: string, line: ReconciliationLine) =>
     invoke<DefiEvent>("create_adjustment", { accountId, line }),
+
+  // Updates: latest published release newer than this app (null when up to date or turned off).
+  checkForUpdate: (force: boolean) => invoke<UpdateInfo | null>("check_for_update", { force }),
+  /** Opens one of the project's pages (repository, release notes, download page) in the browser. */
+  openExternal: (url: string) => invoke<void>("open_external", { url }),
 };
 
 // Backend → UI events (listen with @tauri-apps/api/event):
