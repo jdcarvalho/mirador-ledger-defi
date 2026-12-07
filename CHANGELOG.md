@@ -6,9 +6,17 @@ e é atualizada com `npm run version:bump -- patch|minor|major`. O release roda 
 
 ## [Não lançado]
 
+## [1.13.2] — 2026-12-07
+
 ### Adicionado
 - Página de download em português e inglês, com seletor PT/EN no topo. O idioma segue o
   navegador, a última escolha do visitante ou o link (`?lang=pt` ou `?lang=en`).
+
+### Corrigido
+- O build do macOS no release falhava sem certificado da Apple: o workflow passava as variáveis de
+  assinatura vazias e o Tauri tentava importar um certificado inexistente. Agora elas só são
+  definidas quando o secret existe, e o app sai com assinatura ad hoc.
+- Publicação da página de download com as versões atuais das ações do GitHub Pages.
 
 ## [1.13.1] — 2026-12-07
 
