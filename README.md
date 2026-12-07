@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="src-tauri/icons/128x128@2x.png" width="96" height="96" alt="Mirador icon" />
+  <img src="src-tauri/icons/128x128@2x.png" width="96" height="96" alt="Urutau icon" />
 </p>
 
-<h1 align="center">Mirador Ledger &amp; DeFi</h1>
+<h1 align="center">Urutau Ledger &amp; DeFi</h1>
 
 <p align="center">
   <strong>Your crypto portfolio and your Aave V3 positions, on your own computer.</strong><br />
@@ -10,24 +10,29 @@
 </p>
 
 <p align="center">
-  <a href="https://jdcarvalho.github.io/mirador-ledger-defi/?lang=en"><strong>⬇ Download Mirador</strong></a>
+  <a href="https://jdcarvalho.github.io/urutau-ledger-defi/?lang=en"><strong>⬇ Download Urutau</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/jdcarvalho/mirador-ledger-defi/releases">All versions</a>
+  <a href="https://github.com/jdcarvalho/urutau-ledger-defi/releases">All versions</a>
   &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-![Mirador overview: total balance, 24h change, P&L, balance in other units, positions table and allocation](assets/screenshots/visao-geral.png)
+![Urutau overview: total balance, 24h change, P&L, balance in other units, positions table and allocation](assets/screenshots/visao-geral.png)
 
 <sub>Screenshots show the app in Portuguese with sample data. The app is available in English and Portuguese.</sub>
 
-## Why Mirador
+> **Why "Urutau"?** The urutau (*Nyctibius griseus*), also known as the common potoo, is a
+> Brazilian bird that spends the day perfectly still and camouflaged on a branch, always watching.
+> That is the idea: an app that keeps an eye on your portfolio and your Aave positions without
+> exposing them to anyone.
+
+## Why Urutau
 
 - **Your data stays with you.** Everything lives in a local database. No sign-up, no login and no
   server of ours in the middle. Export everything to an open JSON file whenever you want.
 - **Real average cost.** Every purchase recalculates the average price, and P&L is shown in your
   base currency, US dollars, BTC or ETH.
-- **DeFi without the confusion.** On Aave V3, Mirador separates what is yours from what is
+- **DeFi without the confusion.** On Aave V3, Urutau separates what is yours from what is
   borrowed and shows whether the position is really paying off.
 - **Discipline built in.** A cash target with rebalancing suggestions and a mission to stack
   Bitcoin, milestone by milestone.
@@ -36,7 +41,7 @@
 
 ### Aave V3: own capital, leverage and expenses kept apart
 
-Enter just the public address (or the ENS name). Mirador reads supply, borrow, health factor, LTV
+Enter just the public address (or the ENS name). Urutau reads supply, borrow, health factor, LTV
 and the full history across 11 networks, without ever asking for a private key or a wallet
 connection.
 
@@ -62,7 +67,7 @@ ten milestones, with how much is left to the next one and to the target.
 ### Cash percentage always in range
 
 Choose a cash percentage per wallet (for example, 20% ± 3 points). When cash drifts out of range,
-Mirador suggests how much of each asset to buy or sell, in proportion to its weight, and shows the
+Urutau suggests how much of each asset to buy or sell, in proportion to its weight, and shows the
 new average cost. Record, snooze or dismiss it with one click.
 
 ![Cash at 28.6%, out of the 20% ± 3 range, and the buy suggestion split between BTC and ETH](assets/screenshots/caixa-rebalanceamento.png)
@@ -106,14 +111,14 @@ new average cost. Record, snooze or dismiss it with one click.
 
 ## Privacy
 
-Mirador has no telemetry. Quote APIs only receive coin IDs. The Aave API and RPC nodes only
+Urutau has no telemetry. Quote APIs only receive coin IDs. The Aave API and RPC nodes only
 receive the public address being looked up. Your balances, transactions and notes never leave your
 computer.
 
 ## Installation
 
 Download the installer for your system from the
-[download page](https://jdcarvalho.github.io/mirador-ledger-defi/?lang=en):
+[download page](https://jdcarvalho.github.io/urutau-ledger-defi/?lang=en):
 
 | System | File |
 | --- | --- |
@@ -129,8 +134,8 @@ The installers are not signed by Apple or Microsoft yet. On first launch:
 
 ## Support the project
 
-Mirador is free, ad-free and has no paid plan. If it helps you, consider a crypto donation,
-straight to the project's wallets (also available in the app, under **Support Mirador**):
+Urutau is free, ad-free and has no paid plan. If it helps you, consider a crypto donation,
+straight to the project's wallets (also available in the app, under **Support Urutau**):
 
 | Coin | Networks | Address |
 | --- | --- | --- |
@@ -142,17 +147,17 @@ and non-refundable.
 
 ## Contribute
 
-Mirador is built with Rust and React, and all help is welcome: bug reports, translations, ideas,
+Urutau is built with Rust and React, and all help is welcome: bug reports, translations, ideas,
 testing on other systems and code. Start with the [contributing guide](CONTRIBUTING.md).
 
 ## License
 
-Mirador Ledger & DeFi is free software under the [GNU Affero General Public License](LICENSE),
+Urutau Ledger & DeFi is free software under the [GNU Affero General Public License](LICENSE),
 version 3 or (at your option) any later version (`AGPL-3.0-or-later`).
 
 In short: anyone who distributes the app, modified or not, or offers a modified version over a
 network (as a website or service), must make the complete source code available under the same
 license. The program comes with no warranty; see the full text in [LICENSE](LICENSE).
 
-The license covers the code, not the name: "Mirador Ledger & DeFi", "Mirador" and the icon identify
+The license covers the code, not the name: "Urutau Ledger & DeFi", "Urutau" and the icon identify
 the official releases. Modified versions must use a different name.

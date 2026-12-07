@@ -1,6 +1,6 @@
-# Contributing to Mirador
+# Contributing to Urutau
 
-Glad you made it here! Mirador is free software, and every bug report, translation, test on another
+Glad you made it here! Urutau is free software, and every bug report, translation, test on another
 system or line of code helps people look after their own money without handing their data to third
 parties.
 
@@ -9,7 +9,7 @@ your contribution.
 
 ## Ways to help
 
-- **Report a bug:** open an [issue](https://github.com/jdcarvalho/mirador-ledger-defi/issues)
+- **Report a bug:** open an [issue](https://github.com/jdcarvalho/urutau-ledger-defi/issues)
   with your operating system, the app version (Preferences › About), what you did, what you
   expected and what happened. **Never paste your JSON backup, addresses or real balances**: use
   sample values.
@@ -56,8 +56,8 @@ Requirements: stable Rust, Node LTS and the
 [Tauri system dependencies](https://tauri.app/start/prerequisites/) for your system.
 
 ```bash
-git clone https://github.com/jdcarvalho/mirador-ledger-defi.git
-cd mirador-ledger-defi
+git clone https://github.com/jdcarvalho/urutau-ledger-defi.git
+cd urutau-ledger-defi
 npm install && npm --prefix ui install
 
 npm run dev              # desktop app with hot reload
@@ -87,10 +87,10 @@ Tests that hit the real network (Aave, CoinGecko, Binance) are marked `#[ignore]
 
 ```bash
 cargo test -p portfolio-quotes -- --ignored
-MIRADOR_LIVE_AAVE_ADDRESS=0x… cargo test -p portfolio-defi -- --ignored
+URUTAU_LIVE_AAVE_ADDRESS=0x… cargo test -p portfolio-defi -- --ignored
 ```
 
-The live Aave test uses the address you pass in `MIRADOR_LIVE_AAVE_ADDRESS` (any account with an
+The live Aave test uses the address you pass in `URUTAU_LIVE_AAVE_ADDRESS` (any account with an
 Aave V3 position on Ethereum). The fixtures in `crates/defi/tests/fixtures/` are real API responses
 with the address, hashes, dates and amounts replaced by fictitious data; keep them that way when
 updating them.
@@ -125,7 +125,7 @@ Releases are manual, done by the maintainers:
    (Linux).
 3. The release is created as a draft; once checked, it is published.
 
-The [download page](https://jdcarvalho.github.io/mirador-ledger-defi/) (`site/`) reads the releases
+The [download page](https://jdcarvalho.github.io/urutau-ledger-defi/) (`site/`) reads the releases
 from the GitHub API and is published by the "Download page" workflow when `site/` changes.
 
 Optional secrets for the release workflow (without them, the release still ships):
@@ -138,7 +138,7 @@ Optional secrets for the release workflow (without them, the release still ships
 
 ## License of contributions
 
-Mirador is licensed under [AGPL-3.0-or-later](LICENSE). By sending a contribution, you agree that
+Urutau is licensed under [AGPL-3.0-or-later](LICENSE). By sending a contribution, you agree that
 it is distributed under the same license.
 
-Thank you for helping build Mirador!
+Thank you for helping build Urutau!

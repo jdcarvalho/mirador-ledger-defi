@@ -4,8 +4,8 @@ type Shape<T> = { [K in keyof T]: T[K] extends string ? string : Shape<T[K]> };
 
 const en: Shape<Messages> = {
   app: {
-    title: "Mirador",
-    fullName: "Mirador Ledger & DeFi",
+    title: "Urutau",
+    fullName: "Urutau Ledger & DeFi",
     loading: "Loading…",
     version: "Version {{version}}",
   },
@@ -334,7 +334,7 @@ const en: Shape<Messages> = {
     autosave: "Changes are saved automatically.",
   },
   update: {
-    available: "Mirador {{version}} is available.",
+    available: "Urutau {{version}} is available.",
     current: "You have {{version}}.",
     download: "Download",
     whatsNew: "What's new",
@@ -342,10 +342,10 @@ const en: Shape<Messages> = {
     skip: "Skip this version",
   },
   donate: {
-    title: "Support Mirador",
-    menu: "Support Mirador",
+    title: "Support Urutau",
+    menu: "Support Urutau",
     intro:
-      "Mirador is free, open source and ad-free. If it helps you look after your holdings, consider a crypto donation, straight to the project's wallets, with no middlemen.",
+      "Urutau is free, open source and ad-free. If it helps you look after your holdings, consider a crypto donation, straight to the project's wallets, with no middlemen.",
     copy: "Copy address",
     copied: "Address copied",
     copiedShort: "Copied",
@@ -502,14 +502,14 @@ const en: Shape<Messages> = {
     done: "Mission accomplished! Target reached. 🎉",
   },
   firstRun: {
-    title: "Welcome to Mirador Ledger & DeFi",
+    title: "Welcome to Urutau Ledger & DeFi",
     hint: "A few choices to get started. Everything stays on this computer.",
     currencyHint: "Currency the app shows balances, costs and results in.",
     later: "You can change all of this later in Preferences.",
     start: "Get started",
   },
   lock: {
-    title: "Mirador is locked",
+    title: "Urutau is locked",
     hint: "Use your fingerprint or the system password to continue.",
     unlock: "Unlock",
     waiting: "Waiting…",
@@ -606,7 +606,7 @@ const en: Shape<Messages> = {
     },
     import: {
       invalid_json: "The file is not valid JSON.",
-      invalid_schema: "The file does not follow the Mirador schema.",
+      invalid_schema: "The file does not follow the Urutau schema.",
       newer_version: "File created by a newer version of the app.",
     },
     io: {

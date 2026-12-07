@@ -3,8 +3,8 @@
 import { api } from "./api";
 import type { UpdateInfo } from "./bindings/UpdateInfo";
 
-export const DOWNLOAD_PAGE = "https://jdcarvalho.github.io/mirador-ledger-defi/";
-const SKIP_KEY = "mirador.skipUpdate";
+export const DOWNLOAD_PAGE = "https://jdcarvalho.github.io/urutau-ledger-defi/";
+const SKIP_KEY = "urutau.skipUpdate";
 
 export function downloadPageUrl(language: string | undefined): string {
   return `${DOWNLOAD_PAGE}?lang=${language?.startsWith("pt") ? "pt" : "en"}`;

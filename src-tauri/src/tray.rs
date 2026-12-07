@@ -127,9 +127,9 @@ fn build_menu(app: &AppHandle, l: &Labels) -> tauri::Result<Menu<Wry>> {
         app,
         "tray-open",
         if l.pt {
-            "Abrir o Mirador"
+            "Abrir o Urutau"
         } else {
-            "Open Mirador"
+            "Open Urutau"
         },
         true,
         None::<&str>,
@@ -168,7 +168,7 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
     let menu = build_menu(app, &l)?;
     let mut builder = TrayIconBuilder::with_id(TRAY_ID)
         .menu(&menu)
-        .tooltip("Mirador")
+        .tooltip("Urutau")
         .show_menu_on_left_click(true)
         .on_menu_event(|app, event| match event.id.as_ref() {
             "tray-refresh" => {

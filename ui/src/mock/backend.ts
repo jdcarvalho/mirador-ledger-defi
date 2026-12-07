@@ -1130,7 +1130,7 @@ handlers.check_for_update = ({ force }) => {
     ? {
         current: "1.13.2",
         version: "1.14.0",
-        url: "https://github.com/jdcarvalho/mirador-ledger-defi/releases/tag/v1.14.0",
+        url: "https://github.com/jdcarvalho/urutau-ledger-defi/releases/tag/v1.14.0",
         publishedAt: "2026-12-20T12:00:00Z",
         notes: "### Added\n- Sample release notes",
       }

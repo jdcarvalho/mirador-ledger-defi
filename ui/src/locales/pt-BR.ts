@@ -1,7 +1,7 @@
 const ptBR = {
   app: {
-    title: "Mirador",
-    fullName: "Mirador Ledger & DeFi",
+    title: "Urutau",
+    fullName: "Urutau Ledger & DeFi",
     loading: "Carregando…",
     version: "Versão {{version}}",
   },
@@ -329,7 +329,7 @@ const ptBR = {
     autosave: "As mudanças são salvas automaticamente.",
   },
   update: {
-    available: "Mirador {{version}} está disponível.",
+    available: "Urutau {{version}} está disponível.",
     current: "Você usa a {{version}}.",
     download: "Baixar",
     whatsNew: "Novidades",
@@ -337,10 +337,10 @@ const ptBR = {
     skip: "Pular esta versão",
   },
   donate: {
-    title: "Apoie o Mirador",
-    menu: "Apoiar o Mirador",
+    title: "Apoie o Urutau",
+    menu: "Apoiar o Urutau",
     intro:
-      "O Mirador é gratuito, de código aberto e sem anúncios. Se ele ajuda você a cuidar do seu patrimônio, considere uma doação em cripto, direto para as carteiras do projeto, sem intermediários.",
+      "O Urutau é gratuito, de código aberto e sem anúncios. Se ele ajuda você a cuidar do seu patrimônio, considere uma doação em cripto, direto para as carteiras do projeto, sem intermediários.",
     copy: "Copiar endereço",
     copied: "Endereço copiado",
     copiedShort: "Copiado",
@@ -499,14 +499,14 @@ const ptBR = {
     done: "Missão cumprida! O alvo foi alcançado. 🎉",
   },
   firstRun: {
-    title: "Bem-vindo ao Mirador Ledger & DeFi",
+    title: "Bem-vindo ao Urutau Ledger & DeFi",
     hint: "Algumas escolhas para começar. Tudo fica só neste computador.",
     currencyHint: "Moeda em que o app mostra saldos, custos e resultados.",
     later: "Você pode mudar tudo isso depois em Preferências.",
     start: "Começar",
   },
   lock: {
-    title: "Mirador bloqueado",
+    title: "Urutau bloqueado",
     hint: "Use a digital ou a senha do sistema para continuar.",
     unlock: "Desbloquear",
     waiting: "Aguardando…",
@@ -603,7 +603,7 @@ const ptBR = {
     },
     import: {
       invalid_json: "O arquivo não é um JSON válido.",
-      invalid_schema: "O arquivo não segue o esquema do Mirador.",
+      invalid_schema: "O arquivo não segue o esquema do Urutau.",
       newer_version: "Arquivo gerado por uma versão mais nova do app.",
     },
     io: {

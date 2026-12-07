@@ -1,6 +1,6 @@
 [package]
 name = "portfolio-crypto"
-description = "Mirador Ledger & DeFi — track crypto portfolios and DeFi positions locally"
+description = "Urutau Ledger & DeFi — track crypto portfolios and DeFi positions locally"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
