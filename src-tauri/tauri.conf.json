@@ -40,7 +40,7 @@
       {
         "ext": ["json"],
         "name": "Mirador JSON",
-        "description": "Backup do Mirador Ledger & DeFi",
+        "description": "Backup do Mirador",
         "role": "Editor",
         "mimeType": "application/json"
       }
