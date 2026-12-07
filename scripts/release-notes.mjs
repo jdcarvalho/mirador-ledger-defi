@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 const tag = process.argv[2] ?? "";
 const version = tag.replace(/^v/, "");
 if (!/^\d+\.\d+\.\d+$/.test(version)) {
-  console.error(`tag inválida: "${tag}" (esperado vX.Y.Z; rode o workflow a partir da tag)`);
+  console.error(`invalid tag: "${tag}" (expected vX.Y.Z; run the workflow from the tag)`);
   process.exit(1);
 }
 
@@ -16,14 +16,14 @@ const cargo = readFileSync("Cargo.toml", "utf8").match(
   /\[workspace\.package\][^[]*?version = "([^"]+)"/,
 );
 if (cargo?.[1] !== version) {
-  console.error(`a tag ${tag} não bate com a versão do Cargo.toml (${cargo?.[1]})`);
+  console.error(`tag ${tag} does not match the Cargo.toml version (${cargo?.[1]})`);
   process.exit(1);
 }
 
 const log = readFileSync("CHANGELOG.md", "utf8");
 const start = log.indexOf(`## [${version}]`);
 if (start < 0) {
-  console.error(`CHANGELOG.md não tem a seção ## [${version}]`);
+  console.error(`CHANGELOG.md has no ## [${version}] section`);
   process.exit(1);
 }
 const rest = log.slice(start);
@@ -40,26 +40,26 @@ const signedWin = Boolean(process.env.WIN_SIGNED);
 const install = [
   "### Downloads",
   "",
-  "| Sistema | Arquivo |",
+  "| System | File |",
   "| --- | --- |",
-  "| macOS 12+ (Intel e Apple Silicon) | `Mirador_" + version + "_universal.dmg` |",
-  "| Windows 10/11 | `Mirador_" + version + "_x64-setup.exe` (ou o `.msi`) |",
-  "| Linux | `Mirador_" + version + "_amd64.AppImage` ou `.deb` (Debian/Ubuntu) |",
+  "| macOS 12+ (Intel and Apple Silicon) | `Mirador_" + version + "_universal.dmg` |",
+  "| Windows 10/11 | `Mirador_" + version + "_x64-setup.exe` (or the `.msi`) |",
+  "| Linux | `Mirador_" + version + "_amd64.AppImage` or `.deb` (Debian/Ubuntu) |",
   "",
-  "Página de download com todas as versões: https://jdcarvalho.github.io/mirador-ledger-defi/",
+  "Download page with every version: https://jdcarvalho.github.io/mirador-ledger-defi/",
 ];
 if (!signedMac) {
   install.push(
     "",
-    "**macOS:** este build não é notarizado pela Apple. Na primeira abertura, se o macOS bloquear, " +
-      "vá em Ajustes do Sistema › Privacidade e Segurança e clique em **Abrir Mesmo Assim**.",
+    "**macOS:** this build is not notarized by Apple. On first launch, if macOS blocks it, open " +
+      "System Settings › Privacy & Security and click **Open Anyway**.",
   );
 }
 if (!signedWin) {
   install.push(
     "",
-    "**Windows:** o instalador não é assinado. Se o SmartScreen avisar, clique em " +
-      "**Mais informações › Executar assim mesmo**.",
+    "**Windows:** the installer is not signed. If SmartScreen warns you, click " +
+      "**More info › Run anyway**.",
   );
 }
 

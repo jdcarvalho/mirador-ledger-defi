@@ -77,11 +77,11 @@ jobs:
             const c = JSON.parse(fs.readFileSync(f, "utf8"));
             const env = process.env;
             if (env.HAS_UPDATER_KEY && c.plugins.updater.pubkey.startsWith("REPLACE_WITH")) {
-              console.error("TAURI_SIGNING_PRIVATE_KEY está configurada, mas plugins.updater.pubkey ainda é o valor de exemplo");
+              console.error("TAURI_SIGNING_PRIVATE_KEY is set, but plugins.updater.pubkey is still the placeholder");
               process.exit(1);
             }
             if (!env.HAS_UPDATER_KEY) {
-              console.log("sem TAURI_SIGNING_PRIVATE_KEY: release sem atualizador");
+              console.log("no TAURI_SIGNING_PRIVATE_KEY: release without updater");
               c.bundle.createUpdaterArtifacts = false;
             }
             if (process.platform === "darwin" && !env.MAC_SIGNED) c.bundle.macOS.signingIdentity = "-";

@@ -1,155 +1,158 @@
 <p align="center">
-  <img src="src-tauri/icons/128x128@2x.png" width="96" height="96" alt="Ícone do Mirador" />
+  <img src="src-tauri/icons/128x128@2x.png" width="96" height="96" alt="Mirador icon" />
 </p>
 
 <h1 align="center">Mirador Ledger &amp; DeFi</h1>
 
 <p align="center">
-  <strong>Seu portfólio cripto e suas posições na Aave V3, no seu computador.</strong><br />
-  Sem conta, sem servidor, sem telemetria. Software livre para macOS, Windows e Linux.
+  <strong>Your crypto portfolio and your Aave V3 positions, on your own computer.</strong><br />
+  No account, no server, no telemetry. Free software for macOS, Windows and Linux.
 </p>
 
 <p align="center">
-  <a href="https://jdcarvalho.github.io/mirador-ledger-defi/"><strong>⬇ Baixar o Mirador</strong></a>
+  <a href="https://jdcarvalho.github.io/mirador-ledger-defi/?lang=en"><strong>⬇ Download Mirador</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/jdcarvalho/mirador-ledger-defi/releases">Todas as versões</a>
+  <a href="https://github.com/jdcarvalho/mirador-ledger-defi/releases">All versions</a>
   &nbsp;·&nbsp;
-  <a href="CONTRIBUTING.md">Contribuir</a>
+  <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-![Visão geral do Mirador: saldo total, variação 24h, P&L, saldo em outras unidades, tabela de posições e alocação](assets/screenshots/visao-geral.png)
+![Mirador overview: total balance, 24h change, P&L, balance in other units, positions table and allocation](assets/screenshots/visao-geral.png)
 
-## Por que o Mirador
+<sub>Screenshots show the app in Portuguese with sample data. The app is available in English and Portuguese.</sub>
 
-- **Seus dados ficam com você.** Tudo fica num banco local. Não há cadastro, login nem servidor
-  nosso no meio. Exporte tudo num JSON aberto quando quiser.
-- **Custo médio de verdade.** Cada compra recalcula o preço médio, e o P&L aparece em reais,
-  dólares, BTC ou ETH.
-- **DeFi sem confusão.** Na Aave V3, o Mirador separa o que é seu do que é emprestado e mostra se a
-  posição está realmente rendendo.
-- **Disciplina embutida.** Caixa-alvo com sugestão de rebalanceamento e uma missão para acumular
-  Bitcoin, marco a marco.
+## Why Mirador
 
-## Destaques
+- **Your data stays with you.** Everything lives in a local database. No sign-up, no login and no
+  server of ours in the middle. Export everything to an open JSON file whenever you want.
+- **Real average cost.** Every purchase recalculates the average price, and P&L is shown in your
+  base currency, US dollars, BTC or ETH.
+- **DeFi without the confusion.** On Aave V3, Mirador separates what is yours from what is
+  borrowed and shows whether the position is really paying off.
+- **Discipline built in.** A cash target with rebalancing suggestions and a mission to stack
+  Bitcoin, milestone by milestone.
 
-### Aave V3: capital próprio, alavancagem e gastos separados
+## Highlights
 
-Informe só o endereço público (ou o nome ENS). O Mirador lê supply, borrow, health factor, LTV e o
-histórico completo em 11 redes, sem nunca pedir chave privada nem conectar carteira.
+### Aave V3: own capital, leverage and expenses kept apart
 
-Cada evento da linha do tempo é classificado:
+Enter just the public address (or the ENS name). Mirador reads supply, borrow, health factor, LTV
+and the full history across 11 networks, without ever asking for a private key or a wallet
+connection.
 
-- **Capital próprio:** o que saiu do seu bolso, inclusive com a carteira de origem do depósito.
-- **Alavancagem:** o que foi emprestado e voltou para a posição.
-- **Gasto:** o que saiu da Aave para a sua vida, com o motivo.
+Every event in the timeline is classified:
 
-Com isso o app mostra o resultado sobre o capital próprio em BTC, ETH e USD, quanto do capital já
-foi recuperado, quanto ainda está em risco e o lucro realizado e não realizado. Você também pode
-simular um saque e ver o health factor projetado antes de fazer.
+- **Own capital:** what came out of your pocket, including the wallet the deposit came from.
+- **Leverage:** what was borrowed and went back into the position.
+- **Expense:** what left Aave for your life, with the reason.
 
-![Tela de uma conta Aave V3 com health factor, resultado por unidade, supply, borrow e linha do tempo classificada](assets/screenshots/aave-v3.png)
+With that, the app shows the result on own capital in BTC, ETH and USD, how much capital has
+already been recovered, how much is still at risk, and realized and unrealized profit. You can
+also simulate a withdrawal and see the projected health factor before doing it.
 
-### Missão Bitcoin
+![Aave V3 account screen with health factor, result per unit, supply, borrow and a classified timeline](assets/screenshots/aave-v3.png)
 
-Defina um alvo em BTC para uma carteira (por exemplo, 1 BTC na cold wallet) e acompanhe o
-progresso em dez marcos, com quanto falta para o próximo e para o alvo.
+### Bitcoin Mission
 
-![Barra da Missão Bitcoin com 0,15 de 1 BTC e os dez marcos](assets/screenshots/missao-bitcoin.png)
+Set a BTC target for a wallet (for example, 1 BTC in the cold wallet) and follow the progress over
+ten milestones, with how much is left to the next one and to the target.
 
-### Percentual de caixa sempre na faixa
+![Bitcoin Mission bar at 0.15 of 1 BTC with its ten milestones](assets/screenshots/missao-bitcoin.png)
 
-Escolha um percentual de caixa por carteira (por exemplo, 20% ± 3 pontos). Quando o caixa sai da
-faixa, o Mirador sugere quanto comprar ou vender de cada ativo, proporcional ao peso de cada um, e
-mostra o novo custo médio. Registre, adie ou ignore com um clique.
+### Cash percentage always in range
 
-![Caixa em 28,6% fora da faixa de 20% ± 3 e a sugestão de compra dividida entre BTC e ETH](assets/screenshots/caixa-rebalanceamento.png)
+Choose a cash percentage per wallet (for example, 20% ± 3 points). When cash drifts out of range,
+Mirador suggests how much of each asset to buy or sell, in proportion to its weight, and shows the
+new average cost. Record, snooze or dismiss it with one click.
 
-## Tudo o que ele faz
+![Cash at 28.6%, out of the 20% ± 3 range, and the buy suggestion split between BTC and ETH](assets/screenshots/caixa-rebalanceamento.png)
 
-**Carteiras e transações**
-- Carteiras de corretora, cold wallet ou o que você quiser, com ícone e cor; arquive, oculte do
-  total ou reordene.
-- Compras, vendas e transferências entre carteiras, com custo médio recalculado a cada edição.
-- Preço ou total pago opcionais: sem eles, o custo aparece como "estimado".
-- Bitcoin em BTC ou em sats, no formato que você preferir.
-- Ativos manuais para o que não tem cotação pública.
+## Everything it does
 
-**Cotações e visualização**
-- Cotações da CoinGecko ou da CoinMarketCap, com a Binance como reserva e cache para não
-  estourar cotas gratuitas.
-- Catálogo com milhares de moedas e logos, com busca que funciona offline.
-- Resumo com saldo total, variação 24h, P&L e saldo em outras unidades (USD, BTC, ETH).
-- Tabela de posições com variação de 1h, 24h e 7d e gráfico de alocação.
-- Detalhe de cada ativo com gráfico de 7 dias, 30 dias e 1 ano.
+**Wallets and transactions**
+- Exchange wallets, cold wallets or anything you like, with an icon and a color; archive them,
+  hide them from the total or reorder them.
+- Buys, sells and transfers between wallets, with the average cost recalculated on every edit.
+- Price or total paid are optional: without them, the cost is marked as "estimated".
+- Bitcoin in BTC or in sats, whichever you prefer.
+- Manual assets for anything without a public quote.
+
+**Quotes and views**
+- Quotes from CoinGecko or CoinMarketCap, with Binance as a fallback and caching to stay within
+  free quotas.
+- A catalog of thousands of coins with logos, searchable offline.
+- Summary with total balance, 24h change, P&L and balance in other units (USD, BTC, ETH).
+- Positions table with 1h, 24h and 7d change and an allocation chart.
+- Asset detail with 7-day, 30-day and 1-year charts.
 
 **Aave V3**
-- Posições somente leitura por endereço ou ENS, em 11 redes, com histórico incremental.
-- Alerta de health factor e aviso de novos depósitos.
-- Saques divididos em capital recuperado e lucro realizado, com destino para a carteira de HOLD.
-- Reconciliação de juros e lacunas do histórico, com ajuste em um clique.
+- Read-only positions by address or ENS, across 11 networks, with incremental history.
+- Health factor alert and a notice for new deposits.
+- Withdrawals split into recovered capital and realized profit, sent to your HODL wallet.
+- Reconciliation of interest and history gaps, with a one-click adjustment.
 
-**Privacidade e segurança**
-- Bloqueio com a autenticação do sistema (Touch ID no Mac, Windows Hello no Windows, senha do
-  usuário no Linux) e bloqueio imediato com ⌘L (Ctrl+L).
-- Modo privacidade para esconder os valores na tela.
-- Chaves de API guardadas no cofre do sistema operacional (Keychain, Credential Manager ou Secret
-  Service).
+**Privacy and security**
+- Lock with the system authentication (Touch ID on the Mac, Windows Hello on Windows, the user
+  password on Linux) and instant lock with ⌘L (Ctrl+L).
+- Privacy mode to hide amounts on screen.
+- API keys stored in the operating system's vault (Keychain, Credential Manager or Secret Service).
 
-**No dia a dia**
-- Saldo, variação e menor health factor na barra de menus ou na bandeja.
-- Backup e restauração em JSON documentado, com dez backups automáticos e importação por duplo
-  clique ou arrastando o arquivo.
-- Escolha onde fica o banco de dados (por exemplo, numa pasta sincronizada).
-- Tema claro e escuro, português e inglês, e atalhos de teclado.
+**Day to day**
+- Balance, change and lowest health factor in the menu bar or the system tray.
+- Backup and restore as documented JSON, with ten automatic backups and import by double-clicking
+  or dragging the file.
+- Choose where the database lives (for example, in a synced folder).
+- Light and dark themes, English and Portuguese, and keyboard shortcuts.
 
-## Privacidade
+## Privacy
 
-O Mirador não tem telemetria. As APIs de cotação recebem só os IDs das moedas. A API da Aave e os
-nós RPC recebem só o endereço público consultado. Seus saldos, transações e anotações nunca saem do
-seu computador.
+Mirador has no telemetry. Quote APIs only receive coin IDs. The Aave API and RPC nodes only
+receive the public address being looked up. Your balances, transactions and notes never leave your
+computer.
 
-## Instalação
+## Installation
 
-Baixe o instalador do seu sistema na [página de download](https://jdcarvalho.github.io/mirador-ledger-defi/):
+Download the installer for your system from the
+[download page](https://jdcarvalho.github.io/mirador-ledger-defi/?lang=en):
 
-| Sistema | Arquivo |
+| System | File |
 | --- | --- |
-| macOS 12 ou mais recente (Intel e Apple Silicon) | `.dmg` |
-| Windows 10 e 11 | `.exe` (ou `.msi`) |
-| Linux | `.AppImage` ou `.deb` |
+| macOS 12 or later (Intel and Apple Silicon) | `.dmg` |
+| Windows 10 and 11 | `.exe` (or `.msi`) |
+| Linux | `.AppImage` or `.deb` |
 
-Os instaladores ainda não são assinados pela Apple nem pela Microsoft. Na primeira abertura:
+The installers are not signed by Apple or Microsoft yet. On first launch:
 
-- **macOS:** se o sistema bloquear, vá em Ajustes do Sistema › Privacidade e Segurança e clique
-  em **Abrir Mesmo Assim**.
-- **Windows:** se o SmartScreen avisar, clique em **Mais informações › Executar assim mesmo**.
+- **macOS:** if the system blocks the app, open System Settings › Privacy & Security and click
+  **Open Anyway**.
+- **Windows:** if SmartScreen warns you, click **More info › Run anyway**.
 
-## Apoie o projeto
+## Support the project
 
-O Mirador é gratuito, sem anúncios e sem plano pago. Se ele ajuda você, considere uma doação em
-cripto, direto para as carteiras do projeto (também disponível no app, em **Apoiar o Mirador**):
+Mirador is free, ad-free and has no paid plan. If it helps you, consider a crypto donation,
+straight to the project's wallets (also available in the app, under **Support Mirador**):
 
-| Moeda | Redes | Endereço |
+| Coin | Networks | Address |
 | --- | --- | --- |
 | Bitcoin | Bitcoin (on-chain) | `bc1qmkdulcy5fx7xe5e8zahd8tm69hpmnncscw0wgr` |
 | ETH, BNB, POL, USDC, USDT | Ethereum, Base, BNB Chain, Polygon, Arbitrum | `0x0007a8eCEEae0702ECf83B232B40a83E2e8a65dD` |
 
-Use só as redes listadas e confira o endereço antes de enviar. Doações são voluntárias e não são
-reembolsáveis.
+Use only the networks listed and double-check the address before sending. Donations are voluntary
+and non-refundable.
 
-## Contribua
+## Contribute
 
-O Mirador é feito em Rust e React, e toda ajuda é bem-vinda: relatos de bugs, traduções, ideias,
-testes em outros sistemas e código. Comece pelo [guia de contribuição](CONTRIBUTING.md).
+Mirador is built with Rust and React, and all help is welcome: bug reports, translations, ideas,
+testing on other systems and code. Start with the [contributing guide](CONTRIBUTING.md).
 
-## Licença
+## License
 
-Mirador Ledger & DeFi é software livre sob a [GNU Affero General Public License](LICENSE), versão 3
-ou (a seu critério) qualquer versão posterior (`AGPL-3.0-or-later`).
+Mirador Ledger & DeFi is free software under the [GNU Affero General Public License](LICENSE),
+version 3 or (at your option) any later version (`AGPL-3.0-or-later`).
 
-Em resumo: quem distribuir o app, modificado ou não, ou oferecê-lo modificado pela rede (como site
-ou serviço), precisa disponibilizar o código-fonte completo sob a mesma licença. O programa é
-distribuído sem nenhuma garantia; veja o texto completo em [LICENSE](LICENSE).
+In short: anyone who distributes the app, modified or not, or offers a modified version over a
+network (as a website or service), must make the complete source code available under the same
+license. The program comes with no warranty; see the full text in [LICENSE](LICENSE).
 
-A licença cobre o código, não o nome: "Mirador Ledger & DeFi", "Mirador" e o ícone identificam
-as versões oficiais. Versões modificadas devem usar outro nome.
+The license covers the code, not the name: "Mirador Ledger & DeFi", "Mirador" and the icon identify
+the official releases. Modified versions must use a different name.

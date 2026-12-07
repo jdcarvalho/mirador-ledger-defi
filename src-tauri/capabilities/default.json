@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Permissões mínimas da janela principal: eventos, diálogos de arquivo, notificações e atualizador.",
+  "description": "Minimal permissions for the main window: events, file dialogs, notifications and updater.",
   "windows": ["main"],
   "permissions": [
     "core:default",
