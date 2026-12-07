@@ -3,11 +3,11 @@
 import { api } from "./api";
 import type { UpdateInfo } from "./bindings/UpdateInfo";
 
-export const DOWNLOAD_PAGE = "https://jdcarvalho.github.io/urutau-ledger-defi/";
+export const DOWNLOAD_PAGE = "https://urutau.xyz/";
 const SKIP_KEY = "urutau.skipUpdate";
 
 export function downloadPageUrl(language: string | undefined): string {
-  return `${DOWNLOAD_PAGE}?lang=${language?.startsWith("pt") ? "pt" : "en"}`;
+  return language?.startsWith("pt") ? `${DOWNLOAD_PAGE}pt/` : DOWNLOAD_PAGE;
 }
 
 export function skippedVersion(): string | null {

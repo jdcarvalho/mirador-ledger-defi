@@ -12,8 +12,8 @@ It is not an exchange, a wallet or a trading tool: it does not hold funds, sign 
 
 ## Download
 
-- [Download page (English)](https://jdcarvalho.github.io/urutau-ledger-defi/): detects the visitor's system and offers the right installer
-- [Download page (Portuguese)](https://jdcarvalho.github.io/urutau-ledger-defi/pt/)
+- [Download page (English)](https://urutau.xyz/): detects the visitor's system and offers the right installer
+- [Download page (Portuguese)](https://urutau.xyz/pt/)
 - [Latest release on GitHub](https://github.com/jdcarvalho/urutau-ledger-defi/releases/latest): `.dmg` (universal, macOS 12+), `.exe` and `.msi` (Windows 10/11, x64), `.AppImage` and `.deb` (Linux, x64)
 - [All releases](https://github.com/jdcarvalho/urutau-ledger-defi/releases)
 
