@@ -8,7 +8,8 @@ const RELEASES_URL = `https://github.com/${REPO}/releases`;
 const CACHE_KEY = "mirador-releases";
 const CACHE_MS = 10 * 60 * 1000;
 
-const EN = {
+// Static texts: Portuguese comes from the HTML itself (read once, before any change), English here.
+const STATIC = { pt: {}, en: {
   source: "Source code",
   title: "Your crypto portfolio, on your computer",
   lead:
@@ -29,41 +30,84 @@ const EN = {
     "Debian, Ubuntu and derivatives.",
   license: "Free software under the AGPL-3.0-or-later license.",
   onGithub: "Releases on GitHub",
+} };
+for (const el of document.querySelectorAll("[data-i18n]")) STATIC.pt[el.dataset.i18n] = el.textContent.trim();
+
+const META = {
+  pt: {
+    title: "Mirador Ledger & DeFi — Download",
+    description:
+      "Baixe o Mirador Ledger & DeFi para macOS, Windows e Linux. Portfólio de criptomoedas local, sem conta e sem servidor.",
+    filters: "Sistema",
+    lang: "Idioma",
+  },
+  en: {
+    title: "Mirador Ledger & DeFi — Download",
+    description:
+      "Download Mirador Ledger & DeFi for macOS, Windows and Linux. A local crypto portfolio: no account, no server.",
+    filters: "System",
+    lang: "Language",
+  },
 };
 
-const PT = {
-  download: "Baixar para",
-  latestOf: (v, d) => `Versão ${v} · ${d}`,
-  latest: "mais recente",
-  prerelease: "pré-lançamento",
-  otherOs: "Outros sistemas:",
-  allOs: "Escolha o sistema:",
-  notes: "Novidades desta versão",
-  noFiles: "Sem arquivos para este sistema nesta versão.",
-  none: "Nenhuma versão publicada ainda. Volte em breve.",
-  error: "Não foi possível carregar a lista agora. Veja as versões direto no GitHub:",
-};
-const EN_DYN = {
-  download: "Download for",
-  latestOf: (v, d) => `Version ${v} · ${d}`,
-  latest: "latest",
-  prerelease: "pre-release",
-  otherOs: "Other systems:",
-  allOs: "Choose your system:",
-  notes: "What's new in this version",
-  noFiles: "No files for this system in this version.",
-  none: "No version published yet. Check back soon.",
-  error: "Could not load the list right now. See the versions on GitHub:",
+const DYN = {
+  pt: {
+    download: "Baixar para",
+    latestOf: (v, d) => `Versão ${v} · ${d}`,
+    latest: "mais recente",
+    prerelease: "pré-lançamento",
+    otherOs: "Outros sistemas:",
+    allOs: "Escolha o sistema:",
+    notes: "Novidades desta versão",
+    noFiles: "Sem arquivos para este sistema nesta versão.",
+    none: "Nenhuma versão publicada ainda. Volte em breve.",
+    error: "Não foi possível carregar a lista agora. Veja as versões direto no GitHub:",
+    installer: "Instalador",
+  },
+  en: {
+    download: "Download for",
+    latestOf: (v, d) => `Version ${v} · ${d}`,
+    latest: "latest",
+    prerelease: "pre-release",
+    otherOs: "Other systems:",
+    allOs: "Choose your system:",
+    notes: "What's new in this version (in Portuguese)",
+    noFiles: "No files for this system in this version.",
+    none: "No version published yet. Check back soon.",
+    error: "Could not load the list right now. See the versions on GitHub:",
+    installer: "installer",
+  },
 };
 
-const lang = (navigator.language || "pt-BR").toLowerCase().startsWith("pt") ? "pt" : "en";
-const T = lang === "pt" ? PT : EN_DYN;
+const LANG_KEY = "mirador-lang";
+// Order: ?lang= in the link, the visitor's last choice, then the browser language.
+function initialLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "pt" || q === "en") return q;
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === "pt" || saved === "en") return saved;
+  } catch {
+    /* storage disabled */
+  }
+  return (navigator.language || "en").toLowerCase().startsWith("pt") ? "pt" : "en";
+}
 
-if (lang === "en") {
-  document.documentElement.lang = "en";
+let lang = initialLang();
+let T = DYN[lang];
+
+function applyStatic() {
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  document.title = META[lang].title;
+  document.querySelector('meta[name="description"]').setAttribute("content", META[lang].description);
+  document.querySelector(".filters").setAttribute("aria-label", META[lang].filters);
+  document.querySelector(".lang-switch").setAttribute("aria-label", META[lang].lang);
   for (const el of document.querySelectorAll("[data-i18n]")) {
-    const s = EN[el.dataset.i18n];
+    const s = STATIC[lang][el.dataset.i18n];
     if (s) el.textContent = s;
+  }
+  for (const b of document.querySelectorAll(".lang-switch button")) {
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   }
 }
 
@@ -75,9 +119,9 @@ function classify(name) {
   const n = name.toLowerCase();
   if (n.endsWith(".sig") || n.endsWith(".json") || n.endsWith(".tar.gz") || n.endsWith(".zip")) return null;
   if (n.endsWith(".dmg"))
-    return { os: "mac", rank: 0, label: lang === "pt" ? "Instalador .dmg" : ".dmg installer", hint: "Intel + Apple Silicon" };
+    return { os: "mac", rank: 0, label: lang === "pt" ? `${T.installer} .dmg` : `.dmg ${T.installer}`, hint: "Intel + Apple Silicon" };
   if (n.endsWith("-setup.exe") || n.endsWith(".exe"))
-    return { os: "windows", rank: 0, label: lang === "pt" ? "Instalador .exe" : ".exe installer", hint: "x64" };
+    return { os: "windows", rank: 0, label: lang === "pt" ? `${T.installer} .exe` : `.exe ${T.installer}`, hint: "x64" };
   if (n.endsWith(".msi")) return { os: "windows", rank: 1, label: ".msi", hint: "x64" };
   if (n.endsWith(".appimage")) return { os: "linux", rank: 0, label: "AppImage", hint: "x64" };
   if (n.endsWith(".deb")) return { os: "linux", rank: 1, label: ".deb", hint: "Debian/Ubuntu" };
@@ -247,11 +291,38 @@ function renderList() {
   }
 }
 
+// What the page shows now, so a language switch can render it again.
+let view = "loading";
+
 function showMessage(text, withLink) {
   const msg = el("p", { class: "empty muted" }, text);
   if (withLink) msg.append(" ", el("a", { href: RELEASES_URL }, RELEASES_URL.replace("https://", "")));
   document.getElementById("primary").replaceChildren(msg);
   document.getElementById("releases").replaceChildren();
+}
+
+function render() {
+  if (view === "data") {
+    renderPrimary(data);
+    renderList();
+  } else if (view === "none") showMessage(T.none, true);
+  else if (view === "error") showMessage(T.error, true);
+}
+
+function setLang(next) {
+  if (next === lang) return;
+  lang = next;
+  T = DYN[lang];
+  try {
+    localStorage.setItem(LANG_KEY, lang);
+  } catch {
+    /* storage disabled */
+  }
+  const url = new URL(location.href);
+  url.searchParams.set("lang", lang);
+  history.replaceState(null, "", url);
+  applyStatic();
+  render();
 }
 
 async function load() {
@@ -289,11 +360,18 @@ for (const b of document.querySelectorAll(".filters button")) {
   });
 }
 
+for (const b of document.querySelectorAll(".lang-switch button")) {
+  b.addEventListener("click", () => setLang(b.dataset.lang));
+}
+
+applyStatic();
 load()
   .then((list) => {
     data = list;
-    if (!data.length) return showMessage(T.none, true);
-    renderPrimary(data);
-    renderList();
+    view = data.length ? "data" : "none";
+    render();
   })
-  .catch(() => showMessage(T.error, true));
+  .catch(() => {
+    view = "error";
+    render();
+  });

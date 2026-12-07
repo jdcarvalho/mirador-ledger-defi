@@ -6,6 +6,10 @@ e é atualizada com `npm run version:bump -- patch|minor|major`. O release roda 
 
 ## [Não lançado]
 
+### Adicionado
+- Página de download em português e inglês, com seletor PT/EN no topo. O idioma segue o
+  navegador, a última escolha do visitante ou o link (`?lang=pt` ou `?lang=en`).
+
 ## [1.13.1] — 2026-12-07
 
 ### Corrigido
