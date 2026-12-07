@@ -8,38 +8,19 @@ const RELEASES_URL = `https://github.com/${REPO}/releases`;
 const CACHE_KEY = "urutau-releases";
 const CACHE_MS = 10 * 60 * 1000;
 
-// Static texts: English comes from the HTML itself (read once, before any change), Portuguese here.
-const STATIC = { en: {}, pt: {
-  source: "Código-fonte",
-  title: "Seu portfólio cripto, no seu computador",
-  lead: "Custo médio, posições Aave V3 com capital próprio, alavancagem e gastos separados, missão Bitcoin e percentual de caixa. Sem conta, sem servidor, sem telemetria.",
-  loading: "Buscando a versão mais recente…",
-  all: "Todas as versões",
-  osAll: "Todos",
-  firstRun: "Primeira abertura",
-  macNote: "Se o macOS bloquear a abertura, vá em Ajustes do Sistema › Privacidade e Segurança e clique em “Abrir Mesmo Assim”. Requer macOS 12 ou mais recente; o mesmo arquivo serve para Intel e Apple Silicon.",
-  winNote: "Se o SmartScreen avisar, clique em “Mais informações” e depois em “Executar assim mesmo”. Prefira o instalador .exe; o .msi é para instalações gerenciadas.",
-  linuxNote: "O AppImage roda em qualquer distribuição: dê permissão de execução (chmod +x) e abra. O .deb instala no Debian, Ubuntu e derivados.",
-  license: "Software livre sob a licença AGPL-3.0-or-later.",
-  onGithub: "Releases no GitHub",
-} };
-for (const el of document.querySelectorAll("[data-i18n]")) STATIC.en[el.dataset.i18n] = el.textContent.trim();
+// Static texts: English comes from the HTML itself (read once, before any change); Portuguese from
+// i18n-pt.js. Both are generated from site-src/index.template.html by scripts/build-site.mjs.
+const STATIC = { en: {}, pt: window.URUTAU_PT || {} };
+const ATTRS = { en: {}, pt: STATIC.pt };
+for (const el of document.querySelectorAll("[data-i18n]")) STATIC.en[el.dataset.i18n] = el.innerHTML.trim();
+for (const el of document.querySelectorAll("[data-i18n-attr]")) {
+  const [attr, key] = el.dataset.i18nAttr.split(":");
+  ATTRS.en[key] = el.getAttribute(attr);
+}
 
-const META = {
-  pt: {
-    title: "Urutau Ledger & DeFi — Download",
-    description:
-      "Baixe o Urutau Ledger & DeFi para macOS, Windows e Linux. Portfólio de criptomoedas local, sem conta e sem servidor.",
-    filters: "Sistema",
-    lang: "Idioma",
-  },
-  en: {
-    title: "Urutau Ledger & DeFi — Download",
-    description:
-      "Download Urutau Ledger & DeFi for macOS, Windows and Linux. A local crypto portfolio: no account, no server.",
-    filters: "System",
-    lang: "Language",
-  },
+const TITLE = {
+  en: "Urutau Ledger & DeFi — your crypto portfolio, on your computer",
+  pt: "Urutau Ledger & DeFi — seu portfólio cripto, no seu computador",
 };
 
 const DYN = {
@@ -52,8 +33,9 @@ const DYN = {
     allOs: "Escolha o sistema:",
     notes: "Novidades desta versão (em inglês)",
     noFiles: "Sem arquivos para este sistema nesta versão.",
-    none: "Nenhuma versão publicada ainda. Volte em breve.",
+    none: "A primeira versão está saindo do forno. Acompanhe no GitHub:",
     error: "Não foi possível carregar a lista agora. Veja as versões direto no GitHub:",
+    onGithub: "Ver releases no GitHub",
     installer: "Instalador",
   },
   en: {
@@ -65,8 +47,9 @@ const DYN = {
     allOs: "Choose your system:",
     notes: "What's new in this version",
     noFiles: "No files for this system in this version.",
-    none: "No version published yet. Check back soon.",
+    none: "The first version is almost out of the oven. Follow it on GitHub:",
     error: "Could not load the list right now. See the versions on GitHub:",
+    onGithub: "See releases on GitHub",
     installer: "installer",
   },
 };
@@ -90,13 +73,15 @@ let T = DYN[lang];
 
 function applyStatic() {
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-  document.title = META[lang].title;
-  document.querySelector('meta[name="description"]').setAttribute("content", META[lang].description);
-  document.querySelector(".filters").setAttribute("aria-label", META[lang].filters);
-  document.querySelector(".lang-switch").setAttribute("aria-label", META[lang].lang);
+  document.title = TITLE[lang];
   for (const el of document.querySelectorAll("[data-i18n]")) {
     const s = STATIC[lang][el.dataset.i18n];
-    if (s) el.textContent = s;
+    if (s != null) el.innerHTML = s;
+  }
+  for (const el of document.querySelectorAll("[data-i18n-attr]")) {
+    const [attr, key] = el.dataset.i18nAttr.split(":");
+    const s = ATTRS[lang][key];
+    if (s != null) el.setAttribute(attr, s);
   }
   for (const b of document.querySelectorAll(".lang-switch button")) {
     b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
@@ -202,8 +187,10 @@ function versionOf(r) {
   return (r.tag_name || r.name || "").replace(/^v/, "");
 }
 
-function renderPrimary(releases) {
-  const box = document.getElementById("primary");
+const PRIMARY = ["primary", "primary-end"];
+
+function renderPrimary(releases, id) {
+  const box = document.getElementById(id);
   box.replaceChildren();
   const latest = releases.find((r) => !r.prerelease) || releases[0];
   const files = filesByOs(latest);
@@ -286,19 +273,24 @@ function renderList() {
 // What the page shows now, so a language switch can render it again.
 let view = "loading";
 
-function showMessage(text, withLink) {
-  const msg = el("p", { class: "empty muted" }, text);
-  if (withLink) msg.append(" ", el("a", { href: RELEASES_URL }, RELEASES_URL.replace("https://", "")));
-  document.getElementById("primary").replaceChildren(msg);
+function showMessage(text) {
+  for (const id of PRIMARY) {
+    document
+      .getElementById(id)
+      .replaceChildren(
+        el("p", { class: "muted msg" }, text),
+        el("div", { class: "cta-row" }, el("a", { class: "btn main", href: RELEASES_URL }, T.onGithub)),
+      );
+  }
   document.getElementById("releases").replaceChildren();
 }
 
 function render() {
   if (view === "data") {
-    renderPrimary(data);
+    for (const id of PRIMARY) renderPrimary(data, id);
     renderList();
-  } else if (view === "none") showMessage(T.none, true);
-  else if (view === "error") showMessage(T.error, true);
+  } else if (view === "none") showMessage(T.none);
+  else if (view === "error") showMessage(T.error);
 }
 
 function setLang(next) {

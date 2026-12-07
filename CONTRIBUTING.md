@@ -36,7 +36,8 @@ crates/io      JSON export and import, JSON Schema and backups
 src-tauri      desktop app: commands, tray, menu, scheduler, lock and key vault
 ui             interface: React, TypeScript, Vite, TanStack Table, ECharts and i18next
 schema         JSON Schema of the backup file (portfolio.schema.json)
-site           download page published on GitHub Pages
+site           download page published on GitHub Pages (generated: see below)
+site-src       download page template, English and Portuguese side by side
 ```
 
 A few principles that guide the code:
@@ -127,6 +128,9 @@ Releases are manual, done by the maintainers:
 
 The [download page](https://jdcarvalho.github.io/urutau-ledger-defi/) (`site/`) reads the releases
 from the GitHub API and is published by the "Download page" workflow when `site/` changes.
+Edit its texts in `site-src/index.template.html`, where each one is written as
+`⟦English⟧⟦Português⟧`, then run `npm run site:build` to regenerate `site/index.html` and
+`site/i18n-pt.js`; `npm run check` fails if they are out of date.
 
 Optional secrets for the release workflow (without them, the release still ships):
 
