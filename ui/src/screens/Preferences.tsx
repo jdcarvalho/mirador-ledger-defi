@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api } from "../api";
 import { donationAddresses } from "../donations";
+import { downloadPageUrl, openProjectPage, type UpdateInfo } from "../updates";
 import type { BackupInfo } from "../bindings/BackupInfo";
 import type { DatabaseInfo } from "../bindings/DatabaseInfo";
 import type { Settings } from "../bindings/Settings";
@@ -424,13 +425,25 @@ export function Preferences() {
           )}
           <dt>{t("prefs.license")}</dt>
           <dd>
-            <a href={LICENSE_URL} target="_blank" rel="noreferrer">
+            <a
+              href={LICENSE_URL}
+              onClick={(e) => {
+                e.preventDefault();
+                void openProjectPage(LICENSE_URL);
+              }}
+            >
               AGPL-3.0-or-later ↗
             </a>
           </dd>
           <dt>{t("prefs.sourceCode")}</dt>
           <dd>
-            <a href={SOURCE_URL} target="_blank" rel="noreferrer">
+            <a
+              href={SOURCE_URL}
+              onClick={(e) => {
+                e.preventDefault();
+                void openProjectPage(SOURCE_URL);
+              }}
+            >
               {SOURCE_URL.replace("https://", "")} ↗
             </a>
           </dd>
@@ -446,7 +459,65 @@ export function Preferences() {
           )}
         </dl>
         <p className="muted small">{t("prefs.licenseNote")}</p>
+        <UpdatesBox
+          checkUpdates={draft.checkUpdates}
+          onToggle={(on) => set("checkUpdates", on)}
+          language={draft.language}
+        />
       </section>
+    </div>
+  );
+}
+
+/** Preferences › About: automatic update check on/off and "Check now". */
+function UpdatesBox({
+  checkUpdates,
+  onToggle,
+  language,
+}: {
+  checkUpdates: boolean;
+  onToggle: (on: boolean) => void;
+  language: string;
+}) {
+  const { t } = useTranslation();
+  const [status, setStatus] = useState<
+    { kind: "idle" | "checking" | "current" | "failed" } | { kind: "found"; info: UpdateInfo }
+  >({ kind: "idle" });
+  const checkNow = async () => {
+    setStatus({ kind: "checking" });
+    try {
+      const info = await api.checkForUpdate(true);
+      setStatus(info ? { kind: "found", info } : { kind: "current" });
+    } catch {
+      setStatus({ kind: "failed" });
+    }
+  };
+  return (
+    <div className="updates-box">
+      <h4>{t("prefs.updates")}</h4>
+      <label className="check">
+        <input type="checkbox" checked={checkUpdates} onChange={(e) => onToggle(e.target.checked)} />
+        {t("prefs.checkUpdates")}
+      </label>
+      <p className="muted small">{t("prefs.checkUpdatesHint")}</p>
+      <div className="updates-row">
+        <button className="btn" disabled={status.kind === "checking"} onClick={() => void checkNow()}>
+          {status.kind === "checking" ? t("prefs.checking") : t("prefs.checkNow")}
+        </button>
+        {status.kind === "current" && <span className="muted">✓ {t("prefs.upToDate")}</span>}
+        {status.kind === "failed" && <span className="error-text">{t("prefs.updateFailed")}</span>}
+        {status.kind === "found" && (
+          <>
+            <strong>{t("update.available", { version: status.info.version })}</strong>
+            <button className="btn primary" onClick={() => void openProjectPage(downloadPageUrl(language))}>
+              {t("update.download")}
+            </button>
+            <button className="btn" onClick={() => void openProjectPage(status.info.url)}>
+              {t("update.whatsNew")}
+            </button>
+          </>
+        )}
+      </div>
     </div>
   );
 }

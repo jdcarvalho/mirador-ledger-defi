@@ -313,12 +313,28 @@ const ptBR = {
     license: "Licença",
     sourceCode: "Código-fonte",
     support: "Apoie o projeto",
+    updates: "Atualizações",
+    checkUpdates: "Verificar novas versões automaticamente",
+    checkUpdatesHint:
+      "O app consulta as releases do projeto no GitHub ao abrir e a cada poucas horas. Só a versão do app é enviada; nenhum dado seu.",
+    checkNow: "Verificar agora",
+    checking: "Verificando…",
+    upToDate: "Você está na versão mais recente.",
+    updateFailed: "Não foi possível verificar agora. Tente de novo mais tarde.",
     licenseNote:
       "Software livre, sem nenhuma garantia. Você pode redistribuí-lo e modificá-lo sob a AGPL-3.0 ou posterior; versões modificadas precisam manter o código aberto.",
     buildDate: "Compilado em",
     saved: "Preferências salvas",
     saving: "Salvando…",
     autosave: "As mudanças são salvas automaticamente.",
+  },
+  update: {
+    available: "Mirador {{version}} está disponível.",
+    current: "Você usa a {{version}}.",
+    download: "Baixar",
+    whatsNew: "Novidades",
+    later: "Agora não",
+    skip: "Pular esta versão",
   },
   donate: {
     title: "Apoie o Mirador",

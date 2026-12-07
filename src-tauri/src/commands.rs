@@ -34,6 +34,37 @@ pub fn get_portfolio_view(
     svc::portfolio_view(&ctx.store(), wallet_id.as_deref())
 }
 
+// ---------- updates ----------
+
+/// Newer published release than this app, if any. Automatic checks (`force = false`) respect the
+/// "check for updates" preference and reuse the last answer for a few hours.
+#[tauri::command]
+pub async fn check_for_update(
+    app: AppHandle,
+    ctx: State<'_, Ctx>,
+    force: bool,
+) -> CmdResult<Option<portfolio_core::update::UpdateInfo>> {
+    if !force && !ctx.store().settings()?.check_updates {
+        return Ok(None);
+    }
+    let current = app.package_info().version.to_string();
+    crate::updates::check(&current, force)
+        .await
+        .map_err(|e| CmdError::new("update_check_failed", e))
+}
+
+/// Opens one of the project's pages (release notes, download page) in the default browser.
+#[tauri::command]
+pub fn open_external(app: AppHandle, url: String) -> CmdResult<()> {
+    use tauri_plugin_opener::OpenerExt;
+    if !crate::updates::is_allowed_url(&url) {
+        return Err(CmdError::new("url_not_allowed", url));
+    }
+    app.opener()
+        .open_url(url, None::<&str>)
+        .map_err(|e| CmdError::new("open_failed", e.to_string()))
+}
+
 /// Fatal UI errors are written to the app log (stderr) for diagnosis.
 #[tauri::command]
 pub fn log_ui_error(message: String) {

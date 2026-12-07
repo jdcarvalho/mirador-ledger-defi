@@ -318,12 +318,28 @@ const en: Shape<Messages> = {
     license: "License",
     sourceCode: "Source code",
     support: "Support the project",
+    updates: "Updates",
+    checkUpdates: "Check for new versions automatically",
+    checkUpdatesHint:
+      "The app looks at the project's releases on GitHub when it opens and every few hours. Only the app version is sent; none of your data.",
+    checkNow: "Check now",
+    checking: "Checking…",
+    upToDate: "You're on the latest version.",
+    updateFailed: "Couldn't check right now. Try again later.",
     licenseNote:
       "Free software, with no warranty. You may redistribute and modify it under the AGPL-3.0 or later; modified versions must keep their source open.",
     buildDate: "Built on",
     saved: "Preferences saved",
     saving: "Saving…",
     autosave: "Changes are saved automatically.",
+  },
+  update: {
+    available: "Mirador {{version}} is available.",
+    current: "You have {{version}}.",
+    download: "Download",
+    whatsNew: "What's new",
+    later: "Not now",
+    skip: "Skip this version",
   },
   donate: {
     title: "Support Mirador",

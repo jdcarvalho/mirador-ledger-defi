@@ -1,220 +1,244 @@
 # Changelog
 
-Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem
-[SemVer](https://semver.org/lang/pt-BR/). A versão vive em `Cargo.toml` (`[workspace.package]`)
-e é atualizada com `npm run version:bump -- patch|minor|major`. O release roda a partir de uma tag `vX.Y.Z`.
+Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
+[SemVer](https://semver.org/). The version lives in `Cargo.toml` (`[workspace.package]`) and is
+updated with `npm run version:bump -- patch|minor|major`. Releases run from a `vX.Y.Z` tag.
 
-## [Não lançado]
+## [Unreleased]
 
-### Adicionado
-- Página de download em português e inglês, com seletor PT/EN no topo. O idioma segue o
-  navegador, a última escolha do visitante ou o link (`?lang=pt` ou `?lang=en`).
+## [1.14.0] — 2026-12-07
+
+### Added
+- New version check: the app looks at the project's GitHub releases a few seconds after it opens
+  and every 6 hours, and when there is a newer version it shows a notice with **Download** (opens
+  the download page in the browser), **What's new**, **Not now** and **Skip this version**. Only
+  the app version is sent. Preferences › About has a switch to turn it off and a **Check now**
+  button.
+- The license and source code links in Preferences › About open in the default browser.
+
+## [1.13.2] — 2026-12-07
+
+### Added
+- Download page in English and Portuguese, with an EN/PT switch at the top. English is the default;
+  the link (`?lang=en` or `?lang=pt`) or the visitor's last choice take precedence.
+
+### Changed
+- README, contributing guide, changelog and the other repository texts are now in English, as are
+  the installer descriptions (the backup file type is now "Mirador backup"). The app itself keeps
+  both languages.
+
+### Fixed
+- The macOS release build failed without an Apple certificate: the workflow passed the signing
+  variables as empty strings and Tauri tried to import a certificate that did not exist. They are
+  now set only when the secret exists, and the app is signed ad hoc.
+- Download page deployment, with the current versions of the GitHub Pages actions.
 
 ## [1.13.1] — 2026-12-07
 
-### Corrigido
-- O instalador `.msi` do Windows não era gerado: o `&` na descrição do tipo de arquivo de backup
-  quebrava o WiX. A descrição passa a ser "Backup do Mirador".
-- Builds do release não aparecem mais como "-dirty" em Preferências › Sobre.
+### Fixed
+- The Windows `.msi` installer was not built: the `&` in the backup file type description broke
+  WiX. The description is now "Backup do Mirador".
+- Release builds no longer show up as "-dirty" in Preferences › About.
 
 ## [1.13.0] — 2026-12-07
 
-### Adicionado
-- **Apoie o Mirador:** doações em cripto direto para as carteiras do projeto, sem intermediários.
-  A janela mostra QR code, endereço e botão de copiar para Bitcoin e para redes EVM (Ethereum,
-  Base, BNB Chain, Polygon e Arbitrum), com aviso de rede. Abre pelo menu do app, pela barra
-  lateral e por Preferências › Sobre.
+### Added
+- **Support Mirador:** crypto donations straight to the project's wallets, with no middlemen. The
+  window shows a QR code, the address and a copy button for Bitcoin and for EVM networks
+  (Ethereum, Base, BNB Chain, Polygon and Arbitrum), with a network warning. It opens from the app
+  menu, the sidebar and Preferences › About.
 
 ## [1.12.1] — 2026-12-07
 
-### Adicionado
-- Página de download (`site/`, no GitHub Pages) com a versão mais recente para o sistema de quem
-  visita e a lista de todas as versões, filtrável por macOS, Windows e Linux.
+### Added
+- Download page (`site/`, on GitHub Pages) with the latest version for the visitor's system and
+  the list of all versions, filterable by macOS, Windows and Linux.
 
-### Alterado
-- O release usa a seção da versão no CHANGELOG como texto, com a tabela de downloads e as instruções
-  de primeira abertura, e recusa rodar fora de uma tag `vX.Y.Z` que bata com o `Cargo.toml`.
-- Sem as chaves do atualizador, o release sai sem os pacotes de atualização em vez de falhar; sem
-  certificado da Apple, o app do macOS recebe assinatura ad hoc.
+### Changed
+- The release uses the version's CHANGELOG section as its text, with a downloads table and
+  first-launch instructions, and refuses to run outside a `vX.Y.Z` tag that matches `Cargo.toml`.
+- Without the updater keys, the release ships without update packages instead of failing; without
+  an Apple certificate, the macOS app is signed ad hoc.
 
-### Corrigido
-- O endereço do atualizador automático apontava para um repositório de exemplo (`OWNER`).
+### Fixed
+- The auto-updater endpoint pointed to a placeholder repository (`OWNER`).
 
 ## [1.12.0] — 2026-12-07
 
-### Alterado
-- Licença: o projeto passa de MIT para **AGPL-3.0-or-later** (arquivo `LICENSE`, README e
-  manifestos). Preferências › Sobre mostra a licença e o link do código-fonte.
+### Changed
+- License: the project moves from MIT to **AGPL-3.0-or-later** (`LICENSE` file, README and
+  manifests). Preferences › About shows the license and a link to the source code.
 
 ## [1.11.0] — 2026-12-07
 
-### Alterado
-- O app passa a se chamar **Mirador Ledger & DeFi**, ou só **Mirador** na forma curta (janela,
-  menu, Dock, bandeja e o nome do app instalado). A forma longa aparece na tela de boas-vindas, em
-  Preferências › Sobre e na descrição dos arquivos de backup. Os dados, as chaves de API no Keychain
-  e as atualizações automáticas continuam no mesmo lugar: o identificador interno não mudou.
+### Changed
+- The app is now called **Mirador Ledger & DeFi**, or just **Mirador** for short (window, menu,
+  Dock, tray and the installed app name). The long form appears on the welcome screen, in
+  Preferences › About and in the backup file description. Data, API keys in the Keychain and
+  automatic updates stay where they were: the internal identifier did not change.
 
 ## [1.10.0] — 2026-12-07
 
-### Alterado
-- Resumo do portfólio e das carteiras em caixas separadas: saldo total em destaque, variação 24h e
-  P&L com o percentual numa etiqueta colorida (o P&L ganha a porcentagem sobre o custo) e saldo em
-  outras unidades em lista, um valor por linha com o código ao lado.
-- Preço dos ativos na tabela em destaque (maior e em negrito).
+### Changed
+- Portfolio and wallet summary in separate tiles: total balance highlighted, 24h change and P&L
+  with the percentage in a colored pill (P&L gains its percentage over cost), and balance in other
+  units as a list, one value per line with its code beside it.
+- Asset price highlighted in the table (larger and bold).
 
-### Corrigido
-- Selos como "Aave V3" não quebram mais em duas linhas na tabela.
+### Fixed
+- Badges such as "Aave V3" no longer wrap onto two lines in the table.
 
 ## [1.9.0] — 2026-12-07
 
-### Alterado
-- Importar um JSON atualiza antes o catálogo de moedas (quando falta ou tem mais de 7 dias, como
-  numa instalação nova), completa os ativos importados com logo e nome a partir dele e busca as
-  cotações logo depois, para as posições aparecerem com preço. Sem internet, importa do mesmo jeito.
+### Changed
+- Importing a JSON file first refreshes the coin catalog (when missing or older than 7 days, as on
+  a fresh install), fills in the imported assets' logo and name from it and fetches quotes right
+  after, so positions show up priced. Without internet, the import still works.
 
-### Corrigido
-- Com a tela bloqueada, os atalhos da janela voltam a funcionar: ⌘W (fechar), ⌘M (minimizar),
-  ⌘H (esconder) e ⌘Q (sair). Os atalhos do app continuam desativados.
+### Fixed
+- With the screen locked, the window shortcuts work again: ⌘W (close), ⌘M (minimize), ⌘H (hide)
+  and ⌘Q (quit). The app's own shortcuts stay disabled.
 
 ## [1.8.0] — 2026-12-07
 
-### Adicionado
-- Configuração inicial no primeiro uso: idioma, moeda base, tema e se o app pede a digital. Idioma
-  e tema mudam na hora; a moeda acompanha o idioma (USD em inglês, BRL em português) até ser
-  escolhida. Quem já usava o app não vê essa tela.
+### Added
+- First-run setup: language, base currency, theme and whether the app asks for the fingerprint.
+  Language and theme apply right away; the currency follows the language (USD in English, BRL in
+  Portuguese) until chosen. Existing users do not see this screen.
 
-### Alterado
-- Preferências salvam sozinhas a cada mudança (campos de texto, meio segundo depois da última
-  tecla); o botão Salvar saiu e o topo da tela mostra "Salvando…" / "✓ Preferências salvas".
-- Inglês passa a ser o idioma padrão de uma instalação nova.
-- "Aave" virou "Aave V3" em toda a interface (barra lateral, títulos, mensagens e notas
-  das transações geradas), já que a v4 ainda não é suportada.
+### Changed
+- Preferences save on every change (text fields half a second after the last keystroke); the Save
+  button is gone and the top of the screen shows "Saving…" / "✓ Preferences saved".
+- English is now the default language for a new install.
+- "Aave" became "Aave V3" across the interface (sidebar, titles, messages and notes of generated
+  transactions), since v4 is not supported yet.
 
 ## [1.7.0] — 2026-12-07
 
-### Adicionado
-- Bloquear o app na hora: botão 🔒 na barra de ferramentas, atalho ⌘L (Ctrl+L no Windows e Linux)
-  e "Bloquear agora" no menu da bandeja. Aparecem com o bloqueio ligado em Preferências.
+### Added
+- Lock the app right away: 🔒 button in the toolbar, ⌘L shortcut (Ctrl+L on Windows and Linux) and
+  "Lock now" in the tray menu. They appear when the lock is enabled in Preferences.
 
-### Corrigido
-- Com o bloqueio ligado, o widget da barra de menus continuava mostrando o saldo enquanto o app
-  estava em segundo plano: agora o app bloqueia assim que o tempo de tolerância acaba, mesmo com a
-  janela fora de vista, e esconde saldo, variação e health factor da bandeja na hora. O pedido de
-  digital só aparece quando a janela volta à frente, uma vez por bloqueio (cancelar não faz o
-  pedido voltar sozinho em loop), e os atalhos do app ficam desativados com a tela bloqueada.
+### Fixed
+- With the lock enabled, the menu bar widget kept showing the balance while the app was in the
+  background: the app now locks as soon as the grace period ends, even with the window out of
+  sight, and hides balance, change and health factor from the tray at once. The fingerprint prompt
+  only appears when the window comes back to the front, once per lock (cancelling does not make it
+  loop), and the app's shortcuts are disabled while locked.
 
 ## [1.6.0] — 2026-12-07
 
-### Adicionado
-- Bloqueio do app com a autenticação do sistema (Preferências → Segurança): Touch ID no Mac (com a
-  senha do Mac como alternativa), Windows Hello no Windows e a senha do usuário no Linux (pacote
-  .deb instala a política do polkit). Pede ao abrir o app e quando a janela volta depois de ficar
-  em segundo plano, minimizada ou escondida por mais que o tempo configurado (padrão 1 minuto;
-  0 = sempre). Ligar ou desligar também pede a autenticação. Bloqueado, a bandeja não mostra
-  valores. Bloqueia a tela, não o arquivo de dados.
+### Added
+- App lock with the system authentication (Preferences → Security): Touch ID on the Mac (with the
+  Mac password as fallback), Windows Hello on Windows and the user password on Linux (the .deb
+  package installs the polkit policy). It asks when the app opens and when the window comes back
+  after being in the background, minimized or hidden for longer than the configured time (default
+  1 minute; 0 = always). Turning it on or off also asks for authentication. While locked, the tray
+  shows no values. It locks the screen, not the data file.
 
 ## [1.5.0] — 2026-12-07
 
-### Adicionado
-- Preferências mostram o caminho do banco de dados (SQLite) e permitem movê-lo para outra pasta,
-  ou de volta ao local padrão. O app grava uma cópia consistente no destino, passa a usá-la sem
-  reiniciar e apaga a antiga; se a pasta escolhida não estiver disponível ao abrir (ex.: disco
-  desconectado), o app abre o banco do local padrão e avisa em Preferências.
+### Added
+- Preferences show the database (SQLite) path and let you move it to another folder, or back to
+  the default location. The app writes a consistent copy at the destination, switches to it
+  without restarting and deletes the old one; if the chosen folder is unavailable at startup
+  (e.g. a disconnected drive), the app opens the database from the default location and says so in
+  Preferences.
 
-### Alterado
-- Uma rede por conta Aave: cada rede tem histórico, capital próprio e resultado separados. Marcar
-  mais de uma rede ao criar ou editar uma conta cria uma conta para cada rede, no mesmo endereço.
-  Contas antigas com várias redes são divididas sozinhas ao abrir o app (ou ao importar um
-  arquivo), levando junto eventos, marcações e o último retrato de cada rede.
+### Changed
+- One network per Aave account: each network has its own history, own capital and result. Picking
+  more than one network when creating or editing an account creates one account per network, at
+  the same address. Older multi-network accounts are split automatically when the app opens (or
+  on import), carrying events, classifications and the latest snapshot of each network.
 
-### Corrigido
-- Editar uma conta Aave não lia os dados de novo: agora a conta é sincronizada ao salvar, e trocar
-  o endereço ou a rede apaga o histórico antigo (com confirmação) antes de ler o novo.
+### Fixed
+- Editing an Aave account did not read the data again: the account now syncs on save, and changing
+  the address or network deletes the old history (after confirmation) before reading the new one.
 
 ## [1.4.0] — 2026-12-07
 
-### Adicionado
-- Botão "⋯" ao lado de cada conta Aave na barra lateral (como nas carteiras) para editar a conta;
-  duplo clique no nome também abre a edição.
+### Added
+- "⋯" button next to each Aave account in the sidebar (as for wallets) to edit the account;
+  double-clicking the name also opens the editor.
 
 ## [1.3.0] — 2026-12-07
 
-### Adicionado
-- Depósito na Aave com carteira de origem: ao marcar um supply como capital próprio, escolha de
-  qual carteira saiu o valor (ex.: HODL). O app registra a saída nessa carteira pelo custo médio,
-  sem lucro nem prejuízo, com a origem "Enviado para a Aave", e o total do portfólio não conta o
-  mesmo BTC duas vezes. Desmarcar o capital próprio ou trocar a carteira refaz a saída; "Veio de
-  fora do app" não tira nada de carteira nenhuma.
-- Quantidade de BTC em BTC ou sats no formulário de transação, com a unidade lembrada.
+### Added
+- Aave deposit with a source wallet: when marking a supply as own capital, choose which wallet the
+  funds came from (e.g. HODL). The app records the outflow from that wallet at average cost, with
+  no gain or loss and the origin "Sent to Aave V3", and the portfolio total does not count the same
+  BTC twice. Unmarking own capital or changing the wallet redoes the outflow; "Came from outside
+  the app" takes nothing from any wallet.
+- BTC amounts in BTC or sats in the transaction form, with the unit remembered.
 
 ## [1.2.2] — 2026-12-05
 
-### Alterado
-- Menos consumo da cota gratuita da CoinGecko:
-  - stablecoins atreladas (USDC, USDT, DAI, BRZ, EURC…) saem da atualização de cotações e da
-    busca imediata: valem 1 unidade da moeda de referência sem consultar a rede;
-  - o câmbio só é pedido de novo quando o salvo tem mais de 1 hora;
-  - cotação de moeda nova e gráficos do ativo tentam primeiro a Binance (pública, sem cota
-    mensal) e só depois a CoinGecko;
-  - preço histórico dos eventos da Aave: uma série diária por moeda (até 1000 dias da Binance ou
-    365 da CoinGecko) em vez de uma chamada por dia; a chamada por dia fica como último recurso.
+### Changed
+- Less use of the free CoinGecko quota:
+  - pegged stablecoins (USDC, USDT, DAI, BRZ, EURC…) are left out of quote refreshes and instant
+    lookups: they are worth 1 unit of their reference currency without hitting the network;
+  - exchange rates are only requested again when the saved one is older than 1 hour;
+  - quotes for a new coin and asset charts try Binance first (public, no monthly quota) and
+    CoinGecko only after that;
+  - historical prices for Aave events: one daily series per coin (up to 1000 days from Binance or
+    365 from CoinGecko) instead of one call per day; the per-day call stays as a last resort.
 
 ## [1.2.1] — 2026-12-05
 
-### Alterado
-- Tabela de posições sem a coluna do gráfico de 7 dias (a variação de 7d continua em número).
-- Barras de rolagem finas e quase transparentes em todo o app, mais visíveis ao passar o mouse,
-  já na primeira exibição (antes, no macOS, a barra nativa aparecia até a primeira rolagem).
-- A tabela de posições cresce com a página, sem rolagem vertical própria, e a alocação passa para
-  baixo da tabela quando a área do app fica estreita, para a tabela caber sem rolagem lateral.
+### Changed
+- Positions table without the 7-day chart column (the 7d change is still shown as a number).
+- Thin, nearly transparent scrollbars across the app, more visible on hover, from the first render
+  (before, macOS showed the native scrollbar until the first scroll).
+- The positions table grows with the page, without its own vertical scroll, and the allocation
+  moves below the table when the app area is narrow, so the table fits without horizontal scroll.
 
-### Corrigido
-- Em certas larguras de janela, a área principal rolava de lado e cortava o conteúdo à esquerda.
+### Fixed
+- At some window widths, the main area scrolled sideways and cut off content on the left.
 
 ## [1.2.0] — 2026-12-05
 
-### Adicionado
-- Missão Bitcoin por carteira: ative na edição da carteira, defina o alvo (sugerido: 1 BTC) e o
-  tamanho de cada marco (padrão: 0,1 BTC). A carteira mostra uma barra com os marcos preenchidos
-  até o saldo atual, quantos marcos já foram alcançados, quanto falta para o próximo e para o
-  alvo. BTC e BTC embrulhado (WBTC, cbBTC, tBTC) contam 1:1. A missão vai no export JSON.
+### Added
+- Bitcoin Mission per wallet: enable it when editing the wallet, set the target (suggested: 1 BTC)
+  and the size of each milestone (default: 0.1 BTC). The wallet shows a bar with the milestones
+  filled up to the current balance, how many milestones were reached and how much is left to the
+  next one and to the target. BTC and wrapped BTC (WBTC, cbBTC, tBTC) count 1:1. The mission is
+  included in the JSON export.
 
-### Corrigido
-- Moeda nova ficava sem cotação até a próxima atualização em lote. Agora, ao escolher a moeda no
-  formulário de transação, o app busca a cotação dela na hora (ignorando a janela de 60 s de
-  reaproveitamento do lote e caindo para a Binance se a CoinGecko recusar). Salvar sem preço
-  também busca a cotação antes de estimar.
+### Fixed
+- A new coin had no quote until the next batch refresh. Now, when picking the coin in the
+  transaction form, the app fetches its quote right away (skipping the batch's 60 s reuse window
+  and falling back to Binance if CoinGecko refuses). Saving without a price also fetches the quote
+  before estimating.
 
 ## [1.1.1] — 2026-12-05
 
-### Corrigido
-- Janela em branco no app desktop: o ECharts não inicializava com `freezePrototype` ativo.
-- Stablecoins sem cotação: USDC, USDT, DAI e outras agora valem exatamente 1 USD (BRZ = 1 BRL,
-  EURC = 1 EUR), sem considerar depeg, na tabela, no caixa-alvo e nos cálculos da Aave.
+### Fixed
+- Blank window in the desktop app: ECharts did not initialize with `freezePrototype` enabled.
+- Stablecoins without a quote: USDC, USDT, DAI and others are now worth exactly 1 USD (BRZ = 1 BRL,
+  EURC = 1 EUR), regardless of depegs, in the table, the cash target and the Aave calculations.
+- Deletions happened without waiting for confirmation in the desktop app (Tauri's
+  `window.confirm` is asynchronous). Every confirmation now uses the native dialog and waits for
+  the answer.
+- The asset chart became "unavailable" when switching periods once the free CoinGecko tier hit its
+  rate limit. Charts are now cached (5 min to 2 h, depending on the period), fall back to Binance
+  candles and, as a last resort, show the last series obtained. The previous chart stays on screen
+  while the new period loads, and there is a "Try again" button.
 
-- Exclusões aconteciam sem esperar a confirmação no app desktop (o `window.confirm` do Tauri é
-  assíncrono). Agora toda confirmação usa o diálogo nativo e espera a resposta.
+### Changed
+- These also ask for confirmation now: importing with "Replace everything", recording a rebalance
+  and creating an Aave adjustment.
+- macOS: the close button hides the window; the app stays in the menu bar and the Dock and only
+  quits with ⌘Q.
 
-- Gráfico do ativo ficava "indisponível" ao trocar o período quando a CoinGecko gratuita
-  atingia o limite de requisições. Agora os gráficos ficam em cache (5 min a 2 h, conforme o
-  período), caem para os candles da Binance e, em último caso, mostram a última série obtida. O
-  gráfico anterior continua na tela enquanto o novo período carrega, e há "Tentar de novo".
-
-### Alterado
-- Pedem confirmação também: importar com "Substituir tudo", registrar o rebalanceamento e criar
-  ajuste na Aave.
-- macOS: o botão de fechar esconde a janela; o app continua na barra de menus e no Dock e só
-  encerra com ⌘Q.
-
-### Adicionado
-- Versão, commit e data do build visíveis no app (barra lateral, Preferências → Sobre e o
-  painel "Sobre" do macOS).
-- Tela de erro na inicialização da interface, com registro no log do app.
+### Added
+- Version, commit and build date visible in the app (sidebar, Preferences → About and the macOS
+  "About" panel).
+- Error screen when the interface fails to start, logged to the app log.
 
 ## [1.1.0] — 2026-12-05
 
-### Adicionado
-- Primeira versão completa (Fases 0, 1 e 2 do plano): carteiras, transações e custo médio,
-  cotações em lote com cache e fallback, tabela, resumo, alocação e várias unidades, caixa-alvo
-  e rebalanceamento, export/import JSON com backups, preferências, posições Aave somente
-  leitura com capital próprio, saques para HOLD, bandeja e atalhos.
+### Added
+- First complete version: wallets, transactions and average cost, batched quotes with cache and
+  fallback, table, summary, allocation and multiple units, cash target and rebalancing, JSON
+  export/import with backups, preferences, read-only Aave positions with own capital, withdrawals
+  to HOLD, tray and shortcuts.

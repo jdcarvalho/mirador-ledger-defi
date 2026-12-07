@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://portfolio-crypto.app/schema/portfolio.schema.json",
-  "title": "Mirador Ledger & DeFi — exportação",
-  "description": "Estado completo do app. Valores financeiros são strings decimais; datas em ISO 8601 UTC. schemaVersion 1 = MVP; 2 = contas DeFi (v1.1).",
+  "title": "Mirador Ledger & DeFi — export",
+  "description": "Complete app state. Monetary values are decimal strings; dates are ISO 8601 UTC. schemaVersion 1 = MVP; 2 = DeFi accounts (v1.1).",
   "type": "object",
   "required": [
     "schemaVersion",

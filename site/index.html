@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,7 +10,7 @@
     <title>Mirador Ledger &amp; DeFi — Download</title>
     <meta
       name="description"
-      content="Baixe o Mirador Ledger & DeFi para macOS, Windows e Linux. Portfólio de criptomoedas local, sem conta e sem servidor."
+      content="Download Mirador Ledger &amp; DeFi for macOS, Windows and Linux. A local crypto portfolio: no account, no server."
     />
     <link rel="icon" href="icon.png" />
     <link rel="alternate" hreflang="pt-BR" href="https://jdcarvalho.github.io/mirador-ledger-defi/?lang=pt" />
@@ -27,33 +27,30 @@
           <span class="muted">Ledger &amp; DeFi</span>
         </div>
         <div class="top-right">
-          <div class="lang-switch" role="group" aria-label="Idioma">
-            <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR" title="Português">PT</button>
-            <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
+            <button type="button" data-lang="pt" aria-pressed="false" lang="pt-BR" title="Português">PT</button>
           </div>
-          <a class="gh" href="https://github.com/jdcarvalho/mirador-ledger-defi" data-i18n="source">Código-fonte</a>
+          <a class="gh" href="https://github.com/jdcarvalho/mirador-ledger-defi" data-i18n="source">Source code</a>
         </div>
       </div>
     </header>
 
     <main class="wrap">
       <section class="hero">
-        <h1 data-i18n="title">Seu portfólio cripto, no seu computador</h1>
-        <p class="lead" data-i18n="lead">
-          Custo médio, posições Aave V3 com capital próprio, alavancagem e gastos separados, missão Bitcoin e
-          percentual de caixa. Sem conta, sem servidor, sem telemetria.
-        </p>
+        <h1 data-i18n="title">Your crypto portfolio, on your computer</h1>
+        <p class="lead" data-i18n="lead">Average cost, Aave V3 positions with own capital, leverage and spending kept apart, a Bitcoin mission and a cash target. No account, no server, no telemetry.</p>
 
         <div id="primary" class="primary" aria-live="polite">
-          <p class="muted" data-i18n="loading">Buscando a versão mais recente…</p>
+          <p class="muted" data-i18n="loading">Fetching the latest version…</p>
         </div>
       </section>
 
       <section class="history">
         <div class="history-head">
-          <h2 data-i18n="all">Todas as versões</h2>
-          <div class="filters" role="group" aria-label="Sistema">
-            <button type="button" data-os="all" aria-pressed="true" data-i18n="osAll">Todos</button>
+          <h2 data-i18n="all">All versions</h2>
+          <div class="filters" role="group" aria-label="System">
+            <button type="button" data-os="all" aria-pressed="true" data-i18n="osAll">All</button>
             <button type="button" data-os="mac" aria-pressed="false">macOS</button>
             <button type="button" data-os="windows" aria-pressed="false">Windows</button>
             <button type="button" data-os="linux" aria-pressed="false">Linux</button>
@@ -63,30 +60,21 @@
       </section>
 
       <section class="notes">
-        <h2 data-i18n="firstRun">Primeira abertura</h2>
+        <h2 data-i18n="firstRun">First launch</h2>
         <dl>
           <dt>macOS</dt>
-          <dd data-i18n="macNote">
-            Se o macOS bloquear a abertura, vá em Ajustes do Sistema › Privacidade e Segurança e clique em
-            “Abrir Mesmo Assim”. Requer macOS 12 ou mais recente; o mesmo arquivo serve para Intel e Apple Silicon.
-          </dd>
+          <dd data-i18n="macNote">If macOS blocks the app, open System Settings › Privacy & Security and click “Open Anyway”. Requires macOS 12 or later; the same file works on Intel and Apple Silicon.</dd>
           <dt>Windows</dt>
-          <dd data-i18n="winNote">
-            Se o SmartScreen avisar, clique em “Mais informações” e depois em “Executar assim mesmo”. Prefira o
-            instalador .exe; o .msi é para instalações gerenciadas.
-          </dd>
+          <dd data-i18n="winNote">If SmartScreen warns you, click “More info” and then “Run anyway”. Prefer the .exe installer; the .msi is meant for managed installs.</dd>
           <dt>Linux</dt>
-          <dd data-i18n="linuxNote">
-            O AppImage roda em qualquer distribuição: dê permissão de execução (chmod +x) e abra. O .deb instala no
-            Debian, Ubuntu e derivados.
-          </dd>
+          <dd data-i18n="linuxNote">The AppImage runs on any distribution: make it executable (chmod +x) and open it. The .deb installs on Debian, Ubuntu and derivatives.</dd>
         </dl>
       </section>
     </main>
 
     <footer class="wrap foot muted">
-      <span data-i18n="license">Software livre sob a licença AGPL-3.0-or-later.</span>
-      <a href="https://github.com/jdcarvalho/mirador-ledger-defi/releases" data-i18n="onGithub">Releases no GitHub</a>
+      <span data-i18n="license">Free software under the AGPL-3.0-or-later license.</span>
+      <a href="https://github.com/jdcarvalho/mirador-ledger-defi/releases" data-i18n="onGithub">Releases on GitHub</a>
     </footer>
 
     <script src="app.js"></script>

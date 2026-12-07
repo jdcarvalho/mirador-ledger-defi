@@ -8,6 +8,7 @@ mod secrets;
 pub mod services;
 pub mod state;
 mod tray;
+mod updates;
 
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem, Submenu};
 use tauri::{AppHandle, Emitter, Manager, Wry};
@@ -155,6 +156,7 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_process::init())
         // macOS: the red button hides the window; the app keeps running in the Dock and the
         // menu bar. ⌘Q / "Sair" quits for real.
@@ -223,6 +225,8 @@ pub fn run() {
             commands::get_portfolio_view,
             commands::take_pending_file,
             commands::log_ui_error,
+            commands::check_for_update,
+            commands::open_external,
             commands::fetch_quote,
             commands::create_wallet,
             commands::update_wallet,

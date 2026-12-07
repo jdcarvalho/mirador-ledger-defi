@@ -5,5 +5,5 @@ node_modules
 *.log
 /src-tauri/gen/schemas
 
-# Documentação interna (PRD, plano, status, ADRs), mantida só localmente
+# Internal documentation (PRD, plan, status, ADRs), kept locally only
 /docs/

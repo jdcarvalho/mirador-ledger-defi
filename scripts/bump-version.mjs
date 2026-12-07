@@ -12,7 +12,7 @@ if (!arg) {
 }
 const cargo = readFileSync("Cargo.toml", "utf8");
 const m = cargo.match(/\[workspace\.package\][^[]*?version = "(\d+)\.(\d+)\.(\d+)"/);
-if (!m) throw new Error("versão não encontrada em Cargo.toml");
+if (!m) throw new Error("version not found in Cargo.toml");
 let [maj, min, pat] = m.slice(1).map(Number);
 const current = `${maj}.${min}.${pat}`;
 let next;
@@ -20,7 +20,7 @@ if (/^\d+\.\d+\.\d+$/.test(arg)) next = arg;
 else if (arg === "major") next = `${maj + 1}.0.0`;
 else if (arg === "minor") next = `${maj}.${min + 1}.0`;
 else if (arg === "patch") next = `${maj}.${min}.${pat + 1}`;
-else throw new Error(`argumento inválido: ${arg}`);
+else throw new Error(`invalid argument: ${arg}`);
 
 writeFileSync("Cargo.toml", cargo.replace(m[0], m[0].replace(`version = "${current}"`, `version = "${next}"`)));
 for (const f of ["package.json", "ui/package.json"]) {
@@ -32,7 +32,7 @@ for (const f of ["package.json", "ui/package.json"]) {
 try {
   execSync("cargo update --workspace --offline", { stdio: "inherit" });
 } catch {
-  console.warn("aviso: não consegui rodar o cargo; o Cargo.lock será atualizado no próximo build");
+  console.warn("warning: could not run cargo; Cargo.lock will be updated on the next build");
 }
 
 const date = new Date().toISOString().slice(0, 10);
@@ -40,8 +40,8 @@ const log = readFileSync("CHANGELOG.md", "utf8");
 if (!log.includes(`## [${next}]`)) {
   writeFileSync(
     "CHANGELOG.md",
-    log.replace("## [Não lançado]", `## [Não lançado]\n\n## [${next}] — ${date}`),
+    log.replace("## [Unreleased]", `## [Unreleased]\n\n## [${next}] — ${date}`),
   );
 }
 console.log(`${current} → ${next}`);
-console.log(`Próximos passos: revise o CHANGELOG.md, depois\n  git commit -am "release: v${next}" && git tag v${next} && git push --follow-tags`);
+console.log(`Next steps: review CHANGELOG.md, then\n  git commit -am "release: v${next}" && git tag v${next} && git push --follow-tags`);

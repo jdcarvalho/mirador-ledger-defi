@@ -48,7 +48,24 @@ jobs:
           HAS_UPDATER_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' && '1' || '' }}
           MAC_SIGNED: ${{ secrets.APPLE_CERTIFICATE != '' && '1' || '' }}
           WIN_SIGNED: ${{ secrets.WINDOWS_CERTIFICATE != '' && '1' || '' }}
+          # Signing secrets: exported to the build below only when set. A secret that does not exist
+          # arrives as an empty string, and Tauri would take an empty APPLE_CERTIFICATE as a
+          # certificate to import (and fail).
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
+          for name in TAURI_SIGNING_PRIVATE_KEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD APPLE_CERTIFICATE \
+            APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+            if [ -n "${!name}" ]; then
+              { echo "$name<<__SECRET_VALUE__"; printf '%s\n' "${!name}"; echo "__SECRET_VALUE__"; } >> "$GITHUB_ENV"
+            fi
+          done
           {
             echo 'notes<<__RELEASE_NOTES__'
             node scripts/release-notes.mjs "$GITHUB_REF_NAME"
@@ -60,11 +77,11 @@ jobs:
             const c = JSON.parse(fs.readFileSync(f, "utf8"));
             const env = process.env;
             if (env.HAS_UPDATER_KEY && c.plugins.updater.pubkey.startsWith("REPLACE_WITH")) {
-              console.error("TAURI_SIGNING_PRIVATE_KEY está configurada, mas plugins.updater.pubkey ainda é o valor de exemplo");
+              console.error("TAURI_SIGNING_PRIVATE_KEY is set, but plugins.updater.pubkey is still the placeholder");
               process.exit(1);
             }
             if (!env.HAS_UPDATER_KEY) {
-              console.log("sem TAURI_SIGNING_PRIVATE_KEY: release sem atualizador");
+              console.log("no TAURI_SIGNING_PRIVATE_KEY: release without updater");
               c.bundle.createUpdaterArtifacts = false;
             }
             if (process.platform === "darwin" && !env.MAC_SIGNED) c.bundle.macOS.signingIdentity = "-";
@@ -97,16 +114,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # The prepare step edits tauri.conf.json, which would mark the build "-dirty".
           MIRADOR_BUILD_COMMIT: ${{ github.sha }}
-          # Updater signature (tauri signer generate)
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          # macOS: Developer ID signing + notarization
-          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
-          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          # Updater and Apple signing variables come from the prepare step, only when set.
         with:
           tagName: ${{ github.ref_name }}
           releaseName: "Mirador ${{ github.ref_name }}"

@@ -1,142 +1,144 @@
-# Contribuindo com o Mirador
+# Contributing to Mirador
 
-Que bom que você chegou aqui! O Mirador é software livre, e cada relato de bug, tradução, teste em
-outro sistema ou linha de código ajuda quem cuida do próprio dinheiro sem entregar seus dados a
-terceiros.
+Glad you made it here! Mirador is free software, and every bug report, translation, test on another
+system or line of code helps people look after their own money without handing their data to third
+parties.
 
-Este guia explica como o projeto é organizado, como rodar e testar localmente e como enviar a sua
-contribuição.
+This guide explains how the project is organized, how to run and test it locally and how to send
+your contribution.
 
-## Formas de ajudar
+## Ways to help
 
-- **Relatar um bug:** abra uma [issue](https://github.com/jdcarvalho/mirador-ledger-defi/issues)
-  com o sistema operacional, a versão do app (Preferências › Sobre), o que você fez, o que esperava
-  e o que aconteceu. **Nunca cole seu backup JSON, endereços ou saldos reais**: use valores de
-  exemplo.
-- **Sugerir uma ideia:** abra uma issue contando o problema que você quer resolver, antes da
-  solução. Isso ajuda a achar o melhor caminho juntos.
-- **Testar em outros sistemas:** o app é desenvolvido principalmente no macOS. Testes no Windows e
-  em distribuições Linux são muito valiosos.
-- **Traduzir:** as traduções ficam em `ui/src/locales/` (`pt-BR.ts` e `en.ts`). Um idioma novo é
-  um arquivo novo com as mesmas chaves; o TypeScript avisa se faltar alguma.
-- **Escrever código:** procure issues abertas ou proponha a sua. Para mudanças grandes, abra uma
-  issue antes, para combinarmos a abordagem.
+- **Report a bug:** open an [issue](https://github.com/jdcarvalho/mirador-ledger-defi/issues)
+  with your operating system, the app version (Preferences › About), what you did, what you
+  expected and what happened. **Never paste your JSON backup, addresses or real balances**: use
+  sample values.
+- **Suggest an idea:** open an issue describing the problem you want to solve before the solution.
+  That helps us find the best path together.
+- **Test on other systems:** the app is developed mostly on macOS. Testing on Windows and on Linux
+  distributions is very valuable.
+- **Translate:** translations live in `ui/src/locales/` (`en.ts` and `pt-BR.ts`). A new language
+  is a new file with the same keys; TypeScript tells you if any is missing.
+- **Write code:** look for open issues or propose your own. For larger changes, open an issue
+  first so we can agree on the approach.
 
-## Como o projeto é organizado
+## How the project is organized
 
-O app é feito com [Tauri 2](https://tauri.app): o núcleo em Rust e a interface em React com
-TypeScript.
+The app is built with [Tauri 2](https://tauri.app): the core in Rust and the interface in React
+with TypeScript.
 
 ```
-crates/core    domínio e cálculos puros: custo médio, P&L, caixa-alvo, capital próprio, alocação
-crates/store   SQLite: migrações e repositórios
-crates/quotes  cotações: CoinGecko, CoinMarketCap, reserva na Binance, cache e backoff
-crates/defi    Aave V3: API GraphQL (AaveKit), reserva por RPC on-chain e ENS
-crates/io      exportação e importação em JSON, JSON Schema e backups
-src-tauri      app desktop: comandos, bandeja, menu, agendador, bloqueio e cofre de chaves
-ui             interface: React, TypeScript, Vite, TanStack Table, ECharts e i18next
-schema         JSON Schema do arquivo de backup (portfolio.schema.json)
-site           página de download publicada no GitHub Pages
+crates/core    domain and pure calculations: average cost, P&L, cash target, own capital, allocation
+crates/store   SQLite: migrations and repositories
+crates/quotes  quotes: CoinGecko, CoinMarketCap, Binance fallback, cache and backoff
+crates/defi    Aave V3: GraphQL API (AaveKit), on-chain RPC fallback and ENS
+crates/io      JSON export and import, JSON Schema and backups
+src-tauri      desktop app: commands, tray, menu, scheduler, lock and key vault
+ui             interface: React, TypeScript, Vite, TanStack Table, ECharts and i18next
+schema         JSON Schema of the backup file (portfolio.schema.json)
+site           download page published on GitHub Pages
 ```
 
-Alguns princípios que guiam o código:
+A few principles that guide the code:
 
-- **Os dados ficam no computador do usuário.** Nada de telemetria, contas ou servidores próprios.
-  Chamadas externas enviam o mínimo: IDs de moedas para cotações e o endereço público para a Aave.
-- **Somente leitura na blockchain.** O app nunca pede chave privada, seed ou conexão de carteira.
-- **Cálculos no Rust, com testes.** Valores monetários usam decimais exatos (nunca ponto
-  flutuante), e a lógica de negócio fica em `crates/core`, sem dependência de interface.
-- **Tipos compartilhados.** Os tipos TypeScript em `ui/src/bindings` são gerados a partir do Rust
-  com `ts-rs` (`cargo test -p portfolio-core`); não edite esses arquivos à mão.
+- **Data stays on the user's computer.** No telemetry, accounts or servers of our own. External
+  calls send the minimum: coin IDs for quotes and the public address for Aave.
+- **Read-only on the blockchain.** The app never asks for a private key, a seed phrase or a wallet
+  connection.
+- **Calculations in Rust, with tests.** Money uses exact decimals (never floating point), and the
+  business logic lives in `crates/core`, with no UI dependency.
+- **Shared types.** The TypeScript types in `ui/src/bindings` are generated from Rust with `ts-rs`
+  (`cargo test -p portfolio-core`); do not edit those files by hand.
 
-## Preparando o ambiente
+## Setting up
 
-Pré-requisitos: Rust estável, Node LTS e as
-[dependências de sistema do Tauri](https://tauri.app/start/prerequisites/) para o seu sistema.
+Requirements: stable Rust, Node LTS and the
+[Tauri system dependencies](https://tauri.app/start/prerequisites/) for your system.
 
 ```bash
 git clone https://github.com/jdcarvalho/mirador-ledger-defi.git
 cd mirador-ledger-defi
 npm install && npm --prefix ui install
 
-npm run dev              # app desktop com recarga automática
-npm --prefix ui run dev  # só a interface no navegador, com um backend simulado e dados de exemplo
+npm run dev              # desktop app with hot reload
+npm --prefix ui run dev  # just the interface in the browser, with a mock backend and sample data
 ```
 
-A interface no navegador é o jeito mais rápido de mexer em telas: ela usa dados de exemplo
-(`ui/src/mock/`) e não toca no seu banco real.
+The interface in the browser is the fastest way to work on screens: it uses sample data
+(`ui/src/mock/`) and never touches your real database.
 
-## Testes e qualidade
+## Tests and quality
 
-Antes de enviar, rode tudo de uma vez:
+Before sending, run everything at once:
 
 ```bash
-npm run check   # rustfmt, clippy, eslint, tsc, testes Rust e testes da interface
+npm run check   # rustfmt, clippy, eslint, tsc, Rust tests and interface tests
 ```
 
-Ou por partes:
+Or piece by piece:
 
 ```bash
 npm test        # cargo test --workspace + vitest
 npm run lint    # fmt, clippy -D warnings, eslint
-npm run build   # instaladores da plataforma atual
+npm run build   # installers for the current platform
 ```
 
-Testes que acessam a rede real (Aave, CoinGecko, Binance) ficam marcados com `#[ignore]`:
+Tests that hit the real network (Aave, CoinGecko, Binance) are marked `#[ignore]`:
 
 ```bash
 cargo test -p portfolio-quotes -- --ignored
 MIRADOR_LIVE_AAVE_ADDRESS=0x… cargo test -p portfolio-defi -- --ignored
 ```
 
-O teste ao vivo da Aave usa o endereço que você passar em `MIRADOR_LIVE_AAVE_ADDRESS` (qualquer
-conta com posição na Aave V3 da Ethereum). Os fixtures em `crates/defi/tests/fixtures/` são
-respostas reais da API com endereço, hashes, datas e valores trocados por dados fictícios; mantenha
-assim ao atualizá-los.
+The live Aave test uses the address you pass in `MIRADOR_LIVE_AAVE_ADDRESS` (any account with an
+Aave V3 position on Ethereum). The fixtures in `crates/defi/tests/fixtures/` are real API responses
+with the address, hashes, dates and amounts replaced by fictitious data; keep them that way when
+updating them.
 
-Os testes de ponta a ponta (WebdriverIO + tauri-driver) rodam em Linux e Windows:
-`npm --prefix ui run e2e`. O tauri-driver não funciona no macOS.
+End-to-end tests (WebdriverIO + tauri-driver) run on Linux and Windows:
+`npm --prefix ui run e2e`. tauri-driver does not work on macOS.
 
-## Enviando sua contribuição
+## Sending your contribution
 
-1. Faça um fork e crie um branch a partir do `main` (`feat/...`, `fix/...`, `docs/...`).
-2. Faça commits pequenos e com mensagens claras, no estilo `feat: ...`, `fix: ...`, `docs: ...`.
-3. Inclua testes para mudanças de comportamento, principalmente em cálculos.
-4. Textos novos na interface precisam existir em `pt-BR.ts` e `en.ts`.
-5. Rode `npm run check` e abra o pull request explicando o quê e o porquê. Prints ajudam muito em
-   mudanças visuais.
-6. Registre a mudança na seção **[Não lançado]** do `CHANGELOG.md`.
+1. Fork the repository and create a branch from `main` (`feat/...`, `fix/...`, `docs/...`).
+2. Make small commits with clear messages, in the `feat: ...`, `fix: ...`, `docs: ...` style.
+3. Include tests for behavior changes, especially in calculations.
+4. New interface texts must exist in both `en.ts` and `pt-BR.ts`.
+5. Run `npm run check` and open the pull request explaining what and why. Screenshots help a lot
+   with visual changes.
+6. Record the change under **[Unreleased]** in `CHANGELOG.md`.
 
-Não se preocupe em acertar tudo de primeira: revisamos juntos.
+Don't worry about getting everything right the first time: we review it together.
 
-## Versões e releases
+## Versions and releases
 
-O projeto segue [SemVer](https://semver.org/lang/pt-BR/) e o formato
-[Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão vive em `Cargo.toml`
-(`[workspace.package]`) e é atualizada com `npm run version:bump -- patch|minor|major`.
+The project follows [SemVer](https://semver.org/) and the
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. The version lives in `Cargo.toml`
+(`[workspace.package]`) and is updated with `npm run version:bump -- patch|minor|major`.
 
-O release é manual, feito por quem mantém o projeto:
+Releases are manual, done by the maintainers:
 
-1. Bump da versão, revisão do `CHANGELOG.md`, commit e tag `vX.Y.Z`.
-2. Actions › Release › Run workflow, escolhendo **a tag**. O workflow confere a tag contra o
-   `Cargo.toml`, usa a seção da versão no CHANGELOG como texto e gera os instaladores: `.dmg`
-   universal (macOS), `.exe` e `.msi` (Windows), `.AppImage` e `.deb` (Linux).
-3. A release sai como rascunho; depois de conferida, é publicada.
+1. Bump the version, review `CHANGELOG.md`, commit and tag `vX.Y.Z`.
+2. Actions › Release › Run workflow, picking **the tag**. The workflow checks the tag against
+   `Cargo.toml`, uses the version's CHANGELOG section as the release text and builds the
+   installers: universal `.dmg` (macOS), `.exe` and `.msi` (Windows), `.AppImage` and `.deb`
+   (Linux).
+3. The release is created as a draft; once checked, it is published.
 
-A [página de download](https://jdcarvalho.github.io/mirador-ledger-defi/) (`site/`) lê as releases
-pela API do GitHub e é publicada pelo workflow "Download page" quando `site/` muda.
+The [download page](https://jdcarvalho.github.io/mirador-ledger-defi/) (`site/`) reads the releases
+from the GitHub API and is published by the "Download page" workflow when `site/` changes.
 
-Secrets opcionais do workflow de release (sem eles, a release sai do mesmo jeito):
+Optional secrets for the release workflow (without them, the release still ships):
 
-| Secret | Uso | Sem ele |
+| Secret | Purpose | Without it |
 | --- | --- | --- |
-| `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Assinatura dos pacotes do atualizador (`npx tauri signer generate`); a chave pública vai em `plugins.updater.pubkey` | Release sem atualizador automático |
-| `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID` | Developer ID e notarização no macOS | Assinatura ad hoc |
-| `WINDOWS_CERTIFICATE`, `WINDOWS_CERTIFICATE_PASSWORD`, `WINDOWS_CERTIFICATE_THUMBPRINT` | Assinatura do MSI e do instalador NSIS | Aviso do SmartScreen |
+| `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Signing the updater packages (`npx tauri signer generate`); the public key goes in `plugins.updater.pubkey` | Release without automatic updates |
+| `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID` | Developer ID signing and notarization on macOS | Ad hoc signature |
+| `WINDOWS_CERTIFICATE`, `WINDOWS_CERTIFICATE_PASSWORD`, `WINDOWS_CERTIFICATE_THUMBPRINT` | Signing the MSI and NSIS installers | SmartScreen warning |
 
-## Licença das contribuições
+## License of contributions
 
-O Mirador é licenciado sob a [AGPL-3.0-or-later](LICENSE). Ao enviar uma contribuição, você
-concorda que ela seja distribuída sob a mesma licença.
+Mirador is licensed under [AGPL-3.0-or-later](LICENSE). By sending a contribution, you agree that
+it is distributed under the same license.
 
-Obrigado por ajudar a construir o Mirador!
+Thank you for helping build Mirador!

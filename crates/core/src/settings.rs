@@ -37,6 +37,8 @@ pub struct Settings {
     /// existed count as done: only a fresh install sees the setup.
     #[serde(default = "already_onboarded")]
     pub onboarded: bool,
+    /// Look for a newer release on GitHub now and then (only the app version is sent).
+    pub check_updates: bool,
 }
 
 fn already_onboarded() -> bool {
@@ -61,6 +63,7 @@ impl Default for Settings {
             app_lock: false,
             app_lock_grace_minutes: 1,
             onboarded: false,
+            check_updates: true,
         }
     }
 }
@@ -116,6 +119,10 @@ mod tests {
         // Saved before the field existed: already set up.
         let old: super::Settings = serde_json::from_str(r#"{"language":"pt-BR"}"#).unwrap();
         assert!(old.onboarded);
+        assert!(
+            old.check_updates,
+            "update check on for existing installs too"
+        );
         assert_eq!(old.language, "pt-BR");
     }
 }

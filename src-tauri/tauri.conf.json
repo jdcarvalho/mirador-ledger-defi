@@ -32,15 +32,15 @@
     "category": "Finance",
     "license": "AGPL-3.0-or-later",
     "licenseFile": "../LICENSE",
-    "shortDescription": "Portfólio de criptomoedas local, sem conta e sem servidor",
-    "longDescription": "Acompanhe carteiras de criptomoedas localmente, com custo médio, caixa-alvo, posições Aave e dados portáveis em JSON.",
+    "shortDescription": "Local crypto portfolio, no account and no server",
+    "longDescription": "Track crypto wallets locally, with average cost, cash target, Aave V3 positions and portable JSON data.",
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
     "createUpdaterArtifacts": true,
     "fileAssociations": [
       {
         "ext": ["json"],
         "name": "Mirador JSON",
-        "description": "Backup do Mirador",
+        "description": "Mirador backup",
         "role": "Editor",
         "mimeType": "application/json"
       }

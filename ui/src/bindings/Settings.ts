@@ -46,4 +46,8 @@ appLockGraceMinutes: number,
  * The first-run setup (language, currency, theme, lock) was done. Settings saved before it
  * existed count as done: only a fresh install sees the setup.
  */
-onboarded: boolean, };
+onboarded: boolean, 
+/**
+ * Look for a newer release on GitHub now and then (only the app version is sent).
+ */
+checkUpdates: boolean, };

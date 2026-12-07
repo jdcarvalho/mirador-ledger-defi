@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/core", "crates/store", "crates/quotes", "crates/defi", "crates/io", "src-tauri"]
 
 [workspace.package]
-version = "1.13.1"
+version = "1.14.0"
 edition = "2021"
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/jdcarvalho/mirador-ledger-defi"
