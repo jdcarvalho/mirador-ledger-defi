@@ -124,6 +124,19 @@ Os instaladores ainda não são assinados pela Apple nem pela Microsoft. Na prim
   em **Abrir Mesmo Assim**.
 - **Windows:** se o SmartScreen avisar, clique em **Mais informações › Executar assim mesmo**.
 
+## Apoie o projeto
+
+O Mirador é gratuito, sem anúncios e sem plano pago. Se ele ajuda você, considere uma doação em
+cripto, direto para as carteiras do projeto (também disponível no app, em **Apoiar o Mirador**):
+
+| Moeda | Redes | Endereço |
+| --- | --- | --- |
+| Bitcoin | Bitcoin (on-chain) | `bc1qmkdulcy5fx7xe5e8zahd8tm69hpmnncscw0wgr` |
+| ETH, BNB, POL, USDC, USDT | Ethereum, Base, BNB Chain, Polygon, Arbitrum | `0x0007a8eCEEae0702ECf83B232B40a83E2e8a65dD` |
+
+Use só as redes listadas e confira o endereço antes de enviar. Doações são voluntárias e não são
+reembolsáveis.
+
 ## Contribua
 
 O Mirador é feito em Rust e React, e toda ajuda é bem-vinda: relatos de bugs, traduções, ideias,

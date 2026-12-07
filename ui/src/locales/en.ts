@@ -343,8 +343,8 @@ const en: Shape<Messages> = {
     },
     evm: {
       name: "Ethereum and EVM networks",
-      networks: "ETH, USDC, USDT or DAI on Ethereum, Arbitrum, Base, Optimism or Polygon.",
-      warning: "Use EVM-compatible networks only. Do not send over Tron, Solana or other networks: the funds would be lost.",
+      networks: "ETH, BNB, POL, USDC or USDT on Ethereum, Base, BNB Chain, Polygon or Arbitrum.",
+      warning: "Use only the networks listed. Do not send over Tron, Solana, Optimism or other networks: the funds may be lost.",
     },
   },
   defi: {

@@ -6,6 +6,14 @@ e é atualizada com `npm run version:bump -- patch|minor|major`. O release roda 
 
 ## [Não lançado]
 
+## [1.13.0] — 2026-12-07
+
+### Adicionado
+- **Apoie o Mirador:** doações em cripto direto para as carteiras do projeto, sem intermediários.
+  A janela mostra QR code, endereço e botão de copiar para Bitcoin e para redes EVM (Ethereum,
+  Base, BNB Chain, Polygon e Arbitrum), com aviso de rede. Abre pelo menu do app, pela barra
+  lateral e por Preferências › Sobre.
+
 ## [1.12.1] — 2026-12-07
 
 ### Adicionado

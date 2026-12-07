@@ -12,8 +12,8 @@ export interface DonationAddress {
 }
 
 export const DONATIONS: DonationAddress[] = [
-  { id: "btc", scheme: "bitcoin", address: "" },
-  { id: "evm", scheme: null, address: "" },
+  { id: "btc", scheme: "bitcoin", address: "bc1qmkdulcy5fx7xe5e8zahd8tm69hpmnncscw0wgr" },
+  { id: "evm", scheme: null, address: "0x0007a8eCEEae0702ECf83B232B40a83E2e8a65dD" },
 ];
 
 export function donationAddresses(list: DonationAddress[] = DONATIONS): DonationAddress[] {

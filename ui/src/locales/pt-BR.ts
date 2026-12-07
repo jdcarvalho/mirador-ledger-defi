@@ -338,8 +338,8 @@ const ptBR = {
     },
     evm: {
       name: "Ethereum e redes EVM",
-      networks: "ETH, USDC, USDT ou DAI na Ethereum, Arbitrum, Base, Optimism ou Polygon.",
-      warning: "Use só redes compatíveis com EVM. Não envie por Tron, Solana ou outras redes: o valor se perde.",
+      networks: "ETH, BNB, POL, USDC ou USDT nas redes Ethereum, Base, BNB Chain, Polygon ou Arbitrum.",
+      warning: "Use só as redes listadas. Não envie por Tron, Solana, Optimism ou outras redes: o valor pode se perder.",
     },
   },
   defi: {
