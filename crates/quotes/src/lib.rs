@@ -89,7 +89,7 @@ pub trait QuoteProvider: Send + Sync {
 pub(crate) fn http_client() -> reqwest::Client {
     reqwest::Client::builder()
         .timeout(Duration::from_secs(15))
-        .user_agent(concat!("mirador/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("urutau/", env!("CARGO_PKG_VERSION")))
         .https_only(!cfg!(test))
         .build()
         .expect("http client")

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <clipPath id="disc"><circle cx="512" cy="512" r="500"/></clipPath>
+    <clipPath id="eyeClip"><circle r="142"/></clipPath>
+    <g id="eye">
+      <circle r="146" fill="#2a231d"/>
+      <g clip-path="url(#eyeClip)">
+        <circle r="142" fill="#14161a"/>
+        <g transform="rotate(-63)" fill="none" stroke-width="56">
+          <circle r="112" stroke="#f7931a" stroke-dasharray="422 1000"/>
+          <circle r="112" stroke="#6b7cf0" stroke-dasharray="0 422 176 1000"/>
+          <circle r="112" stroke="#26a17b" stroke-dasharray="0 598 106 1000"/>
+        </g>
+        <circle r="82" fill="#14161a"/>
+        <circle cx="-28" cy="-6" r="20" fill="#fff" opacity=".9"/>
+        <path d="M-160 -160 H160 V-52 Q0 -18 -160 -52 Z" fill="#6e5d4c"/>
+        <path d="M-160 -52 Q0 -18 160 -52" fill="none" stroke="#2a231d" stroke-width="12"/>
+      </g>
+    </g>
+  </defs>
+  <circle cx="512" cy="512" r="500" fill="#1b1d22"/>
+  <g clip-path="url(#disc)">
+    <!-- head and body, bark-colored -->
+    <path d="M120 1030 C110 640 250 270 512 262 C774 270 914 640 904 1030 Z" fill="#6e5d4c"/>
+    <!-- bark streaks -->
+    <g stroke="#57493b" stroke-width="16" stroke-linecap="round" fill="none">
+      <path d="M300 760 q40 70 20 170"/><path d="M420 800 q20 60 0 150"/>
+      <path d="M604 800 q-20 60 0 150"/><path d="M724 760 q-40 70 -20 170"/>
+      <path d="M512 330 v70"/><path d="M440 345 q10 30 0 55"/><path d="M584 345 q-10 30 0 55"/>
+    </g>
+    <use href="#eye" x="356" y="548"/>
+    <use href="#eye" x="668" y="548"/>
+    <!-- small beak -->
+    <path d="M486 672 L538 672 L512 722 Z" fill="#2a231d"/>
+  </g>
+</svg>

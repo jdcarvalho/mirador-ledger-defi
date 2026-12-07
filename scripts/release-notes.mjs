@@ -42,11 +42,11 @@ const install = [
   "",
   "| System | File |",
   "| --- | --- |",
-  "| macOS 12+ (Intel and Apple Silicon) | `Mirador_" + version + "_universal.dmg` |",
-  "| Windows 10/11 | `Mirador_" + version + "_x64-setup.exe` (or the `.msi`) |",
-  "| Linux | `Mirador_" + version + "_amd64.AppImage` or `.deb` (Debian/Ubuntu) |",
+  "| macOS 12+ (Intel and Apple Silicon) | `Urutau_" + version + "_universal.dmg` |",
+  "| Windows 10/11 | `Urutau_" + version + "_x64-setup.exe` (or the `.msi`) |",
+  "| Linux | `Urutau_" + version + "_amd64.AppImage` or `.deb` (Debian/Ubuntu) |",
   "",
-  "Download page with every version: https://jdcarvalho.github.io/mirador-ledger-defi/",
+  "Download page with every version: https://jdcarvalho.github.io/urutau-ledger-defi/",
 ];
 if (!signedMac) {
   install.push(

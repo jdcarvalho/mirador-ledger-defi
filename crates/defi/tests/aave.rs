@@ -532,12 +532,12 @@ async fn resolves_ens_and_validates_addresses() {
 }
 
 /// Live check against the public API with an account that has an Aave V3 position on Ethereum:
-/// `MIRADOR_LIVE_AAVE_ADDRESS=0x… cargo test -p portfolio-defi -- --ignored`.
+/// `URUTAU_LIVE_AAVE_ADDRESS=0x… cargo test -p portfolio-defi -- --ignored`.
 #[tokio::test]
 #[ignore]
 async fn live_aave_api() {
-    let Ok(user) = std::env::var("MIRADOR_LIVE_AAVE_ADDRESS") else {
-        eprintln!("MIRADOR_LIVE_AAVE_ADDRESS not set: skipping the live Aave check");
+    let Ok(user) = std::env::var("URUTAU_LIVE_AAVE_ADDRESS") else {
+        eprintln!("URUTAU_LIVE_AAVE_ADDRESS not set: skipping the live Aave check");
         return;
     };
     let user = user.as_str();

@@ -16,7 +16,7 @@ import { useApp, useFmt } from "../store";
 export const CURRENCIES = ["BRL", "USD", "EUR", "GBP", "JPY", "CAD", "AUD", "CHF", "ARS", "MXN"];
 
 /** Where the source is published (AGPL §13: users can get the code of the version they run). */
-const SOURCE_URL = "https://github.com/jdcarvalho/mirador-ledger-defi";
+const SOURCE_URL = "https://github.com/jdcarvalho/urutau-ledger-defi";
 const LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html";
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);

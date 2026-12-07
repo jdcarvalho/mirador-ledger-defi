@@ -4,12 +4,12 @@
 <!-- Installed by the deb package: lets the app ask for the user's own password (or the
      fingerprint, when the system's PAM is set up for it) to unlock its window. -->
 <policyconfig>
-  <vendor>Mirador Ledger &amp; DeFi</vendor>
+  <vendor>Urutau Ledger &amp; DeFi</vendor>
   <action id="app.portfoliocrypto.desktop.unlock">
-    <description>Unlock Mirador</description>
-    <description xml:lang="pt_BR">Desbloquear o Mirador</description>
-    <message>Authentication is required to unlock Mirador</message>
-    <message xml:lang="pt_BR">Autentique-se para desbloquear o Mirador</message>
+    <description>Unlock Urutau</description>
+    <description xml:lang="pt_BR">Desbloquear o Urutau</description>
+    <message>Authentication is required to unlock Urutau</message>
+    <message xml:lang="pt_BR">Autentique-se para desbloquear o Urutau</message>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>no</allow_inactive>

@@ -43,13 +43,13 @@ describe("new version check", () => {
   it("suggests the newer release and opens the download page", async () => {
     localStorage.setItem("mockUpdate", "1");
     await start();
-    expect(banner()?.textContent).toContain("Mirador 1.14.0 está disponível");
+    expect(banner()?.textContent).toContain("Urutau 1.14.0 está disponível");
     await act(async () => button(banner()!, "Baixar").click());
     await flush();
-    expect(openedUrls).toEqual(["https://jdcarvalho.github.io/mirador-ledger-defi/?lang=pt"]);
+    expect(openedUrls).toEqual(["https://jdcarvalho.github.io/urutau-ledger-defi/?lang=pt"]);
     await act(async () => button(banner()!, "Pular esta versão").click());
     expect(banner()).toBeNull();
-    expect(localStorage.getItem("mirador.skipUpdate")).toBe("1.14.0");
+    expect(localStorage.getItem("urutau.skipUpdate")).toBe("1.14.0");
   });
 
   it("stays quiet when up to date", async () => {

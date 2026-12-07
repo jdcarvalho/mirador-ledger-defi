@@ -12,10 +12,10 @@ fn main() {
             .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
     };
     // CI passes the tagged commit: its release step adjusts tauri.conf.json before building.
-    let pinned = std::env::var("MIRADOR_BUILD_COMMIT")
+    let pinned = std::env::var("URUTAU_BUILD_COMMIT")
         .ok()
         .filter(|c| !c.trim().is_empty());
-    println!("cargo:rerun-if-env-changed=MIRADOR_BUILD_COMMIT");
+    println!("cargo:rerun-if-env-changed=URUTAU_BUILD_COMMIT");
     let commit = match &pinned {
         Some(c) => c.trim().chars().take(7).collect(),
         None => git(&["rev-parse", "--short", "HEAD"]).unwrap_or_default(),

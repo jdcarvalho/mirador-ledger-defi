@@ -2,10 +2,10 @@
 // Data comes straight from the public GitHub API, so a new release shows up without redeploying.
 "use strict";
 
-const REPO = "jdcarvalho/mirador-ledger-defi";
+const REPO = "jdcarvalho/urutau-ledger-defi";
 const API = `https://api.github.com/repos/${REPO}/releases?per_page=100`;
 const RELEASES_URL = `https://github.com/${REPO}/releases`;
-const CACHE_KEY = "mirador-releases";
+const CACHE_KEY = "urutau-releases";
 const CACHE_MS = 10 * 60 * 1000;
 
 // Static texts: English comes from the HTML itself (read once, before any change), Portuguese here.
@@ -27,16 +27,16 @@ for (const el of document.querySelectorAll("[data-i18n]")) STATIC.en[el.dataset.
 
 const META = {
   pt: {
-    title: "Mirador Ledger & DeFi — Download",
+    title: "Urutau Ledger & DeFi — Download",
     description:
-      "Baixe o Mirador Ledger & DeFi para macOS, Windows e Linux. Portfólio de criptomoedas local, sem conta e sem servidor.",
+      "Baixe o Urutau Ledger & DeFi para macOS, Windows e Linux. Portfólio de criptomoedas local, sem conta e sem servidor.",
     filters: "Sistema",
     lang: "Idioma",
   },
   en: {
-    title: "Mirador Ledger & DeFi — Download",
+    title: "Urutau Ledger & DeFi — Download",
     description:
-      "Download Mirador Ledger & DeFi for macOS, Windows and Linux. A local crypto portfolio: no account, no server.",
+      "Download Urutau Ledger & DeFi for macOS, Windows and Linux. A local crypto portfolio: no account, no server.",
     filters: "System",
     lang: "Language",
   },
@@ -71,7 +71,7 @@ const DYN = {
   },
 };
 
-const LANG_KEY = "mirador-lang";
+const LANG_KEY = "urutau-lang";
 // Order: ?lang= in the link, then the visitor's last choice; English otherwise.
 function initialLang() {
   const q = new URLSearchParams(location.search).get("lang");
@@ -250,7 +250,7 @@ function renderList() {
     const head = el(
       "div",
       { class: "release-head" },
-      el("h3", {}, `Mirador ${versionOf(r)}`),
+      el("h3", {}, `Urutau ${versionOf(r)}`),
       el("span", { class: "muted" }, fmtDate(r.published_at)),
       r === latestStable ? el("span", { class: "tag latest" }, T.latest) : null,
       r.prerelease ? el("span", { class: "tag" }, T.prerelease) : null,

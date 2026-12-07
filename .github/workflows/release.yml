@@ -113,11 +113,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # The prepare step edits tauri.conf.json, which would mark the build "-dirty".
-          MIRADOR_BUILD_COMMIT: ${{ github.sha }}
+          URUTAU_BUILD_COMMIT: ${{ github.sha }}
           # Updater and Apple signing variables come from the prepare step, only when set.
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: "Mirador ${{ github.ref_name }}"
+          releaseName: "Urutau ${{ github.ref_name }}"
           releaseBody: ${{ steps.prep.outputs.notes }}
           releaseDraft: true
           prerelease: false

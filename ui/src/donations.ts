@@ -1,4 +1,4 @@
-// Donation addresses shown in "Support Mirador". Direct to the project's own wallets: no payment
+// Donation addresses shown in "Support Urutau". Direct to the project's own wallets: no payment
 // processor, no server. An entry with an empty address is hidden; with none filled in, every
 // donation entry point (menu, sidebar, Preferences) stays hidden too.
 //

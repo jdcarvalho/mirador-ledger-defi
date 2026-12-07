@@ -42,7 +42,7 @@ impl AaveService {
     pub fn new(endpoint: Option<String>, rpc_urls: BTreeMap<String, String>) -> Self {
         let http = reqwest::Client::builder()
             .timeout(Duration::from_secs(25))
-            .user_agent(concat!("mirador/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("urutau/", env!("CARGO_PKG_VERSION")))
             .build()
             .expect("http client");
         let gql = GraphqlClient {

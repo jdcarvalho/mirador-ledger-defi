@@ -65,7 +65,7 @@ fn app_menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
             &PredefinedMenuItem::separator(app)?,
             &item("preferences", t("Preferências…", "Preferences…"))?,
             #[cfg(not(target_os = "macos"))]
-            &item("donate", t("Apoiar o Mirador…", "Support Mirador…"))?,
+            &item("donate", t("Apoiar o Urutau…", "Support Urutau…"))?,
             #[cfg(not(target_os = "macos"))]
             &PredefinedMenuItem::quit(app, None)?,
         ],
@@ -108,7 +108,7 @@ fn app_menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     {
         let app_sub = Submenu::with_items(
             app,
-            "Mirador",
+            "Urutau",
             true,
             &[
                 &PredefinedMenuItem::about(
@@ -123,7 +123,7 @@ fn app_menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
                 )?,
                 &PredefinedMenuItem::separator(app)?,
                 &item("preferences", t("Preferências…", "Preferences…"))?,
-                &item("donate", t("Apoiar o Mirador…", "Support Mirador…"))?,
+                &item("donate", t("Apoiar o Urutau…", "Support Urutau…"))?,
                 &PredefinedMenuItem::separator(app)?,
                 &PredefinedMenuItem::hide(app, None)?,
                 &PredefinedMenuItem::hide_others(app, None)?,

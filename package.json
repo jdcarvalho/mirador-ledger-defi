@@ -1,9 +1,9 @@
 {
   "name": "portfolio-crypto",
   "private": true,
-  "version": "1.14.0",
+  "version": "1.15.0",
   "license": "AGPL-3.0-or-later",
-  "description": "Mirador Ledger & DeFi — app desktop (Tauri 2)",
+  "description": "Urutau Ledger & DeFi — app desktop (Tauri 2)",
   "scripts": {
     "tauri": "tauri",
     "dev": "tauri dev",

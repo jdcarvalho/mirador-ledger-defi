@@ -6,6 +6,19 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
 
 ## [Unreleased]
 
+## [1.15.0] — 2026-12-07
+
+### Changed
+- The app is now called **Urutau Ledger & DeFi**, or just **Urutau** (window, menus, tray, installers,
+  download page and repository). "Mirador" was already in use, including in web3. The urutau is a
+  Brazilian bird that spends the day perfectly still and camouflaged, always watching: it keeps an
+  eye on your portfolio without drawing attention to it. Data, preferences and API keys stay where
+  they were: the internal identifier did not change.
+- New addresses: https://github.com/jdcarvalho/urutau-ledger-defi and
+  https://jdcarvalho.github.io/urutau-ledger-defi/.
+- New icon: the urutau's head, bark-colored, with its half-closed eyes; each iris is the
+  portfolio's allocation ring from the previous icon.
+
 ## [1.14.0] — 2026-12-07
 
 ### Added

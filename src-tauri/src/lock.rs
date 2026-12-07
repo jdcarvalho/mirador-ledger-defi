@@ -107,9 +107,9 @@ fn code(e: &AuthError) -> &'static str {
 /// Shows the system authentication prompt and waits for the answer.
 pub async fn authenticate(pt: bool) -> CmdResult<()> {
     let (title, reason) = if pt {
-        ("Mirador", "desbloquear o Mirador")
+        ("Urutau", "desbloquear o Urutau")
     } else {
-        ("Mirador", "unlock Mirador")
+        ("Urutau", "unlock Urutau")
     };
     let text = Text {
         android: AndroidText {

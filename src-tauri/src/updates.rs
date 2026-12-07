@@ -9,12 +9,12 @@ use portfolio_core::update::{is_newer, UpdateInfo};
 use serde::Deserialize;
 
 pub const LATEST_RELEASE_API: &str =
-    "https://api.github.com/repos/jdcarvalho/mirador-ledger-defi/releases/latest";
+    "https://api.github.com/repos/jdcarvalho/urutau-ledger-defi/releases/latest";
 
 /// Pages the app may open in the browser: the project's repository, download page and license.
 const ALLOWED_PREFIXES: [&str; 3] = [
-    "https://github.com/jdcarvalho/mirador-ledger-defi",
-    "https://jdcarvalho.github.io/mirador-ledger-defi",
+    "https://github.com/jdcarvalho/urutau-ledger-defi",
+    "https://jdcarvalho.github.io/urutau-ledger-defi",
     "https://www.gnu.org/licenses/agpl-3.0.html",
 ];
 
@@ -60,7 +60,7 @@ fn newer_release(json: &str, current: &str) -> Result<Option<UpdateInfo>, String
 async fn fetch(url: &str, current: &str) -> Result<Option<UpdateInfo>, String> {
     let client = reqwest::Client::builder()
         .timeout(Duration::from_secs(15))
-        .user_agent(format!("mirador/{current}"))
+        .user_agent(format!("urutau/{current}"))
         .build()
         .map_err(|e| e.to_string())?;
     let res = client
@@ -99,7 +99,7 @@ mod tests {
 
     const RELEASE: &str = r#"{
         "tag_name": "v1.14.0",
-        "html_url": "https://github.com/jdcarvalho/mirador-ledger-defi/releases/tag/v1.14.0",
+        "html_url": "https://github.com/jdcarvalho/urutau-ledger-defi/releases/tag/v1.14.0",
         "published_at": "2026-12-20T12:00:00Z",
         "body": "Added\n- Something",
         "draft": false,
@@ -117,7 +117,7 @@ mod tests {
         assert_eq!(newer_release(RELEASE, "1.15.0").unwrap(), None);
         let pre = RELEASE.replace(r#""prerelease": false"#, r#""prerelease": true"#);
         assert_eq!(newer_release(&pre, "1.13.2").unwrap(), None);
-        let elsewhere = RELEASE.replace("jdcarvalho/mirador-ledger-defi", "someone/else");
+        let elsewhere = RELEASE.replace("jdcarvalho/urutau-ledger-defi", "someone/else");
         assert_eq!(newer_release(&elsewhere, "1.13.2").unwrap(), None);
         assert!(newer_release("not json", "1.13.2").is_err());
     }
@@ -125,20 +125,20 @@ mod tests {
     #[test]
     fn opens_only_the_project_pages() {
         assert!(is_allowed_url(
-            "https://github.com/jdcarvalho/mirador-ledger-defi"
+            "https://github.com/jdcarvalho/urutau-ledger-defi"
         ));
         assert!(is_allowed_url(
-            "https://github.com/jdcarvalho/mirador-ledger-defi/releases/tag/v1.14.0"
+            "https://github.com/jdcarvalho/urutau-ledger-defi/releases/tag/v1.14.0"
         ));
         assert!(is_allowed_url(
-            "https://jdcarvalho.github.io/mirador-ledger-defi/?lang=pt"
+            "https://jdcarvalho.github.io/urutau-ledger-defi/?lang=pt"
         ));
         assert!(!is_allowed_url(
-            "https://github.com/jdcarvalho/mirador-ledger-defi-evil"
+            "https://github.com/jdcarvalho/urutau-ledger-defi-evil"
         ));
         assert!(!is_allowed_url("https://github.com/someone/else"));
         assert!(!is_allowed_url(
-            "http://github.com/jdcarvalho/mirador-ledger-defi"
+            "http://github.com/jdcarvalho/urutau-ledger-defi"
         ));
         assert!(!is_allowed_url("file:///etc/passwd"));
         assert!(is_allowed_url("https://www.gnu.org/licenses/agpl-3.0.html"));

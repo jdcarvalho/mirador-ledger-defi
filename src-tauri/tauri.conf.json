@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Mirador",
+  "productName": "Urutau",
   "mainBinaryName": "portfolio-crypto",
   "identifier": "app.portfoliocrypto.desktop",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Mirador",
+        "title": "Urutau",
         "width": 1280,
         "height": 800,
         "minWidth": 960,
@@ -39,8 +39,8 @@
     "fileAssociations": [
       {
         "ext": ["json"],
-        "name": "Mirador JSON",
-        "description": "Mirador backup",
+        "name": "Urutau JSON",
+        "description": "Urutau backup",
         "role": "Editor",
         "mimeType": "application/json"
       }
@@ -67,7 +67,7 @@
   "plugins": {
     "updater": {
       "pubkey": "REPLACE_WITH_TAURI_SIGNER_PUBLIC_KEY",
-      "endpoints": ["https://github.com/jdcarvalho/mirador-ledger-defi/releases/latest/download/latest.json"]
+      "endpoints": ["https://github.com/jdcarvalho/urutau-ledger-defi/releases/latest/download/latest.json"]
     }
   }
 }

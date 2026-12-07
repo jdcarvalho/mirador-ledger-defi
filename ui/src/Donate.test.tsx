@@ -39,7 +39,7 @@ const byText = (text: string) =>
     | HTMLElement
     | undefined;
 
-describe("Support Mirador", () => {
+describe("Support Urutau", () => {
   it("opens from the sidebar with a QR code and copy button per address", async () => {
     host = document.createElement("div");
     document.body.appendChild(host);
@@ -50,10 +50,10 @@ describe("Support Mirador", () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
 
-    await act(async () => byText("Apoiar o Mirador")!.click());
+    await act(async () => byText("Apoiar o Urutau")!.click());
     await flush();
     const dialog = document.querySelector('[role="dialog"]')!;
-    expect(dialog.textContent).toContain("Apoie o Mirador");
+    expect(dialog.textContent).toContain("Apoie o Urutau");
     expect(dialog.querySelectorAll("svg.qr")).toHaveLength(2);
     expect(dialog.textContent).toContain(FAKE[0].address);
     expect(dialog.textContent).toContain("Arbitrum");
