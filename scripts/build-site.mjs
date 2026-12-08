@@ -16,7 +16,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 /** Public address of the page. Change it here when the custom domain is set up. */
-export const SITE = "https://jdcarvalho.github.io/urutau-ledger-defi/";
+export const SITE = "https://urutau.xyz/";
 const REPO = "https://github.com/jdcarvalho/urutau-ledger-defi";
 
 const root = new URL("..", import.meta.url);

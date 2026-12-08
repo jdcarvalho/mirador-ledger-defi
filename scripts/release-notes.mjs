@@ -46,7 +46,7 @@ const install = [
   "| Windows 10/11 | `Urutau_" + version + "_x64-setup.exe` (or the `.msi`) |",
   "| Linux | `Urutau_" + version + "_amd64.AppImage` or `.deb` (Debian/Ubuntu) |",
   "",
-  "Download page with every version: https://jdcarvalho.github.io/urutau-ledger-defi/",
+  "Download page with every version: https://urutau.xyz/",
 ];
 if (!signedMac) {
   install.push(

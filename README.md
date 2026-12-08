@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://jdcarvalho.github.io/urutau-ledger-defi/?lang=en"><strong>⬇ Download Urutau</strong></a>
+  <a href="https://urutau.xyz/"><strong>⬇ Download Urutau</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/jdcarvalho/urutau-ledger-defi/releases">All versions</a>
   &nbsp;·&nbsp;
@@ -118,7 +118,7 @@ computer.
 ## Installation
 
 Download the installer for your system from the
-[download page](https://jdcarvalho.github.io/urutau-ledger-defi/?lang=en):
+[download page](https://urutau.xyz/):
 
 | System | File |
 | --- | --- |

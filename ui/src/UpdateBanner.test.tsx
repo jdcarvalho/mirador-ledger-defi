@@ -46,7 +46,7 @@ describe("new version check", () => {
     expect(banner()?.textContent).toContain("Urutau 1.14.0 está disponível");
     await act(async () => button(banner()!, "Baixar").click());
     await flush();
-    expect(openedUrls).toEqual(["https://jdcarvalho.github.io/urutau-ledger-defi/?lang=pt"]);
+    expect(openedUrls).toEqual(["https://urutau.xyz/pt/"]);
     await act(async () => button(banner()!, "Pular esta versão").click());
     expect(banner()).toBeNull();
     expect(localStorage.getItem("urutau.skipUpdate")).toBe("1.14.0");

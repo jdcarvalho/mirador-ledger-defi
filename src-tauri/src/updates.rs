@@ -11,9 +11,11 @@ use serde::Deserialize;
 pub const LATEST_RELEASE_API: &str =
     "https://api.github.com/repos/jdcarvalho/urutau-ledger-defi/releases/latest";
 
-/// Pages the app may open in the browser: the project's repository, download page and license.
-const ALLOWED_PREFIXES: [&str; 3] = [
+/// Pages the app may open in the browser: the project's repository, download page (urutau.xyz, and
+/// the GitHub Pages address it replaced) and license.
+const ALLOWED_PREFIXES: [&str; 4] = [
     "https://github.com/jdcarvalho/urutau-ledger-defi",
+    "https://urutau.xyz",
     "https://jdcarvalho.github.io/urutau-ledger-defi",
     "https://www.gnu.org/licenses/agpl-3.0.html",
 ];
@@ -141,6 +143,10 @@ mod tests {
             "http://github.com/jdcarvalho/urutau-ledger-defi"
         ));
         assert!(!is_allowed_url("file:///etc/passwd"));
+        assert!(is_allowed_url("https://urutau.xyz"));
+        assert!(is_allowed_url("https://urutau.xyz/pt/"));
+        assert!(!is_allowed_url("https://urutau.xyz.evil.com/"));
+        assert!(!is_allowed_url("https://urutau.xyzevil.com/"));
         assert!(is_allowed_url("https://www.gnu.org/licenses/agpl-3.0.html"));
     }
 }

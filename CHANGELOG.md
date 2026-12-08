@@ -6,6 +6,13 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
 
 ## [Unreleased]
 
+## [1.15.1] — 2026-12-07
+
+### Changed
+- The download page moves to its own domain: **https://urutau.xyz** (Portuguese at
+  https://urutau.xyz/pt/). The old GitHub Pages address redirects there. The "Download" button in
+  the new version notice opens it, in the app's language.
+
 ### Changed
 - The download page is now a landing page: a hero with the download button for the visitor's
   system, a reproduction of the app window, the three highlights (own capital on Aave V3, Bitcoin

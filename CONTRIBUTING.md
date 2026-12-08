@@ -126,7 +126,7 @@ Releases are manual, done by the maintainers:
    (Linux).
 3. The release is created as a draft; once checked, it is published.
 
-The [download page](https://jdcarvalho.github.io/urutau-ledger-defi/) (`site/`) reads the releases
+The [download page](https://urutau.xyz/) (`site/`) reads the releases
 from the GitHub API and is published by the "Download page" workflow when `site/` changes.
 Edit its texts in `site-src/index.template.html`, where each one is written as
 `⟦English⟧⟦Português⟧`, then run `npm run site:build`. It generates the English page
