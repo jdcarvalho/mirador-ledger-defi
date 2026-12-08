@@ -11,6 +11,8 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
   Portuguese (real profit on Aave, health factor, private portfolio tracking, average cost), and a
   "Support Urutau" section with the donation addresses, QR codes and copy buttons. The sitemap and
   `llms.txt` list the new pages.
+- Automatic updates: the updater public key is now set, so releases built with the signing key
+  ship the updater packages and `latest.json`, and the app can update itself.
 
 ### Changed
 - The download page, README and release notes explain that SmartScreen or an antivirus may warn
