@@ -1,0 +1,64 @@
+<!-- {"id": "aave-profit", "slug": "aave-real-profit", "title": "How to measure real profit on a leveraged Aave position", "description": "Net worth on the Aave dashboard is not your profit. Separate own capital, leverage and expenses, and compare the position with simply holding.", "date": "2026-12-08"} -->
+<p>Open the Aave app and you see supply, borrow and a net worth. None of them answers the question that matters: <strong>after all the loops, borrows and withdrawals, did this position make me money, and did it beat just holding?</strong></p>
+<p>This guide shows a simple method that works on any Aave V3 position, with a worked example you can follow on paper.</p>
+
+<h2>Why the dashboard numbers mislead</h2>
+<ul>
+  <li><strong>Supply includes borrowed money.</strong> If you borrowed stablecoins, bought more collateral and supplied it (a leverage loop), part of your supply was never yours.</li>
+  <li><strong>Net worth forgets what you took out.</strong> If you borrowed to pay for something in real life, net worth falls, even though you got value out of the position.</li>
+  <li><strong>Dollars hide the real comparison.</strong> A position in BTC that gained 40% in dollars may still have lost to holding the same BTC in a cold wallet.</li>
+</ul>
+
+<h2>Classify every event</h2>
+<p>The fix is to give each event in the position's history one of three roles:</p>
+<ul>
+  <li><strong>Own capital:</strong> money that came out of your pocket, such as the first deposit or a repay paid with fresh money.</li>
+  <li><strong>Leverage:</strong> borrowed money that went back into the position, such as a borrow used to buy and supply more collateral, or a repay made with the position itself.</li>
+  <li><strong>Expense (withdrawal):</strong> value that left the position for your life, such as a borrow spent outside Aave or a withdrawal to your wallet.</li>
+</ul>
+<p>With that, the result is one line:</p>
+<p class="formula">Result = value of the position today + what you took out − own capital you put in</p>
+<p>Here “value of the position” is collateral minus debt, with interest included.</p>
+
+<h2>A worked example</h2>
+<p>Suppose you did this, with BTC at $60,000:</p>
+<ol>
+  <li>Supplied <strong>1 WBTC</strong> from your own savings. <em>Own capital.</em></li>
+  <li>Borrowed <strong>30,000 USDC</strong>, bought 0.5 WBTC and supplied it. <em>Leverage.</em></li>
+  <li>Borrowed <strong>5,000 USDC</strong> to pay for a trip. <em>Expense.</em></li>
+</ol>
+<p>Months later, BTC is at $90,000 and the debt, with interest, is 36,000 USDC.</p>
+<table class="calc">
+  <tbody>
+    <tr><th scope="row">Collateral</th><td>1.5 WBTC × $90,000 = $135,000</td></tr>
+    <tr><th scope="row">Debt</th><td>$36,000</td></tr>
+    <tr><th scope="row">Value of the position</th><td>$99,000</td></tr>
+    <tr><th scope="row">Taken out (the trip)</th><td>$5,000</td></tr>
+    <tr><th scope="row">Own capital put in</th><td>$60,000</td></tr>
+    <tr class="total"><th scope="row">Result in dollars</th><td>$99,000 + $5,000 − $60,000 = <strong>+$44,000</strong></td></tr>
+  </tbody>
+</table>
+<p>That looks great, but most of it is just BTC going up. The fair question is how the position did <strong>against holding the 1 BTC</strong> you started with.</p>
+
+<h2>Measure in the asset you put in</h2>
+<p>Convert everything into BTC. You put in <strong>1 BTC</strong>. The trip cost $5,000 when BTC was at $60,000, which is about <strong>0.083 BTC</strong> you took out. Today the position is worth $99,000 ÷ $90,000 = <strong>1.1 BTC</strong>.</p>
+<p class="formula">Result in BTC = 1.1 + 0.083 − 1 = <strong>+0.183 BTC (+18.3%)</strong></p>
+<p>So the leverage paid off: on top of the BTC price rise, the position earned about 0.18 BTC more than holding, and it already paid for a trip. If BTC had fallen instead, the same calculation would show how much leverage cost you, in BTC, which is the number a long-term holder cares about.</p>
+
+<h2>Capital at risk, realized and unrealized profit</h2>
+<p>Two more numbers help decide what to do next:</p>
+<ul>
+  <li><strong>Capital at risk</strong> is the own capital you have not taken back yet: 1 − 0.083 = 0.917 BTC. If the position were liquidated tomorrow, this is what you could lose.</li>
+  <li><strong>Realized profit</strong> only exists once you have taken out more than you put in. Until then, every withdrawal first gives your own capital back. Here, nothing is realized yet; the 0.183 BTC is unrealized.</li>
+</ul>
+<p>This also tells you how to read a withdrawal: the first withdrawals recover capital, and only what comes after is profit. Withdrawing to a cold wallet while capital is still at risk is lowering risk, not cashing in gains.</p>
+
+<h2>Things that make the numbers drift</h2>
+<ul>
+  <li><strong>Interest:</strong> supply interest grows your collateral and borrow interest grows your debt. Always use the current on-chain balances, not the amounts you typed.</li>
+  <li><strong>Missing history:</strong> positions opened long ago or moved between networks can have gaps. Reconcile the computed balances with the on-chain ones and record an adjustment for the difference.</li>
+  <li><strong>Prices at the date:</strong> value each own-capital deposit and each expense at the price of that day, not today's.</li>
+</ul>
+
+<h2>Doing it without a spreadsheet</h2>
+<p>Urutau does this for you. Add the public address (or ENS name) of the account, read-only, and it imports the Aave V3 history from 11 networks. You classify each event once, and it shows the result on own capital in BTC, ETH and USD, how much capital has been recovered, how much is still at risk, and realized and unrealized profit. It never asks for a private key or a wallet connection, and everything stays on your computer.</p>

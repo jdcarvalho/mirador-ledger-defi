@@ -1,0 +1,50 @@
+<!-- {"id": "private-portfolio", "slug": "private-crypto-portfolio-tracker", "title": "How to track your crypto portfolio privately", "description": "What a portfolio tracker learns about you, why it matters for your safety, and how to keep a complete picture of your holdings without handing it to anyone.", "date": "2026-12-08"} -->
+<p>A portfolio tracker knows more about your money than your bank: every coin, every wallet, every amount, often linked to an email and a phone. That is convenient until the service is breached, sold or subpoenaed. This guide explains what is at stake and how to track everything without giving it away.</p>
+
+<h2>What a tracker learns about you</h2>
+<ul>
+  <li><strong>Your total net worth in crypto,</strong> and how it changes over time.</li>
+  <li><strong>Your addresses,</strong> linked together. Once two addresses are tied to one account, anyone with that data can follow both on a block explorer, including future transactions.</li>
+  <li><strong>Your identity,</strong> through the email, phone or payment used to sign up, and the IP address you connect from.</li>
+  <li><strong>Your exchange accounts,</strong> when you connect them with API keys.</li>
+</ul>
+
+<h2>Why it matters</h2>
+<p>Crypto holders are targets in a way that bank customers are not: a transfer cannot be reversed. Leaked customer lists from crypto companies have been used for phishing, extortion and physical threats. The less data about your holdings exists in other people's databases, the smaller that risk.</p>
+<p>There is also a quieter cost: a service that links your addresses can see, and sometimes share or sell, your behavior. Even with the best intentions, data that exists can leak.</p>
+
+<h2>Principles for a private setup</h2>
+<ul>
+  <li><strong>Local first.</strong> Keep the ledger of your holdings on your own computer, not on a server. A local database cannot be breached from someone else's infrastructure.</li>
+  <li><strong>No account.</strong> If a tool needs an email to show you your own numbers, it is storing them somewhere.</li>
+  <li><strong>Read-only access to chains.</strong> To read a DeFi position, a public address is enough. Never type a seed phrase or connect a wallet to a tracker.</li>
+  <li><strong>Minimal outgoing data.</strong> Fetching a price only needs the coin's name, not your quantities. Look for tools that say exactly what they send.</li>
+  <li><strong>No exchange API keys.</strong> Even read-only keys reveal balances and history. Recording trades by hand takes seconds and keeps exchanges from learning about each other.</li>
+  <li><strong>Open source.</strong> Privacy claims are only as good as the code. With open source, anyone can check what the app sends and to whom.</li>
+  <li><strong>Your own backups.</strong> Export to an open format and keep the file where you keep other sensitive documents, encrypted if possible.</li>
+</ul>
+
+<h2>Spreadsheet, web app or local app?</h2>
+<table class="calc compare">
+  <thead>
+    <tr><th scope="col"></th><th scope="col">Spreadsheet</th><th scope="col">Web tracker</th><th scope="col">Local app</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Where the data lives</th><td>Your file (or a cloud drive)</td><td>The provider's servers</td><td>Your computer</td></tr>
+    <tr><th scope="row">Live prices</th><td>Fragile formulas</td><td>Yes</td><td>Yes</td></tr>
+    <tr><th scope="row">DeFi positions</th><td>By hand</td><td>Usually, by linking addresses</td><td>Depends on the app</td></tr>
+    <tr><th scope="row">Account needed</th><td>No</td><td>Usually</td><td>No</td></tr>
+    <tr><th scope="row">Effort</th><td>High</td><td>Low</td><td>Low</td></tr>
+  </tbody>
+</table>
+<p>A spreadsheet is private but tends to break as the portfolio grows. A web tracker is easy but centralizes the most sensitive data you have. A local app gives you the convenience without the central database.</p>
+
+<h2>Small habits that help</h2>
+<ul>
+  <li>Lock the app or the file when you step away, and hide amounts on screen when you share it.</li>
+  <li>Use your own RPC node or a provider you trust if you want to avoid linking your IP to your addresses.</li>
+  <li>Avoid posting screenshots of balances, even cropped ones. Amounts and dates are often enough to find an address on-chain.</li>
+</ul>
+
+<h2>How Urutau does it</h2>
+<p>Urutau is a free, open-source desktop app built on these principles. Everything lives in a local database, with no account and no server of the project. Quote services receive only coin IDs; the Aave API and RPC nodes receive only the public address you look up; there is no telemetry. It locks with Touch ID, Windows Hello or the Linux password, has a privacy mode that hides amounts, keeps API keys in the operating system's vault, and exports everything to a documented JSON file.</p>

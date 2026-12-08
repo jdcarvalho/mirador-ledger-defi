@@ -37,8 +37,10 @@
         </a>
         <nav class="links" aria-label="⟦Sections⟧⟦Seções⟧">
           <a href="#features" data-t>⟦Features⟧⟦Funcionalidades⟧</a>
-          <a href="#privacy" data-t>⟦Privacy⟧⟦Privacidade⟧</a>
+          <a href="⟦/guides/⟧⟦/pt/guias/⟧" data-t>⟦Guides⟧⟦Guias⟧</a>
+          <a href="#faq" data-t>⟦FAQ⟧⟦Perguntas⟧</a>
           <a href="#download" data-t>⟦Download⟧⟦Download⟧</a>
+          <a class="heart" href="#support" data-t>⟦♥ Support⟧⟦♥ Apoie⟧</a>
         </nav>
         <div class="top-right">
           <div class="lang-switch" role="group" aria-label="⟦Language⟧⟦Idioma⟧">
@@ -327,6 +329,31 @@
         </div>
       </section>
 
+      <section class="band" id="faq">
+        <div class="wrap faq">
+          <div>
+            <p class="kicker" data-t>⟦Questions⟧⟦Dúvidas⟧</p>
+            <h2 data-t>⟦Frequently asked questions⟧⟦Perguntas frequentes⟧</h2>
+            <p class="lead-dark" data-t>⟦Straight answers about safety, Aave, costs and what the app does not do.⟧⟦Respostas diretas sobre segurança, Aave, custos e o que o app não faz.⟧</p>
+          </div>
+          <div class="faq-list">
+{{FAQ}}
+          </div>
+        </div>
+      </section>
+
+      <section class="band soft" id="guides">
+        <div class="wrap">
+          <p class="kicker" data-t>⟦Guides⟧⟦Guias⟧</p>
+          <h2 data-t>⟦Learn to read your positions⟧⟦Aprenda a ler suas posições⟧</h2>
+          <p class="lead-dark" data-t>⟦Practical guides on real profit, health factor and privacy, whether or not you use Urutau.⟧⟦Guias práticos sobre lucro real, health factor e privacidade, use você o Urutau ou não.⟧</p>
+          <div class="guide-grid">
+{{GUIDE_CARDS}}
+          </div>
+          <p class="all-guides"><a href="⟦/guides/⟧⟦/pt/guias/⟧" data-t>⟦All guides →⟧⟦Todos os guias →⟧</a></p>
+        </div>
+      </section>
+
       <section class="band end" id="download">
         <div class="glow" aria-hidden="true"></div>
         <div class="wrap">
@@ -357,6 +384,31 @@
           </div>
         </div>
       </section>
+
+      <section class="band" id="support">
+        <div class="wrap support">
+          <div class="support-text">
+            <p class="kicker" data-t>⟦Support Urutau⟧⟦Apoie o Urutau⟧</p>
+            <h2 data-t>⟦Free, no ads, no paid plan. Kept alive by people like you.⟧⟦Gratuito, sem anúncios, sem plano pago. Mantido por gente como você.⟧</h2>
+            <p class="lead-dark" data-t>⟦If Urutau helps you look after your holdings, consider a crypto donation, straight to the project's wallets, with no middlemen. It pays for time on new features, testing on every system and, one day, signed installers.⟧⟦Se o Urutau ajuda você a cuidar do seu patrimônio, considere uma doação em cripto, direto para as carteiras do projeto, sem intermediários. Ela paga o tempo de novas funcionalidades, testes em todos os sistemas e, um dia, instaladores assinados.⟧</p>
+            <p class="support-note" data-t>⟦Donations are voluntary and non-refundable. Always double-check the address before sending. Thank you for your support!⟧⟦Doações são voluntárias e não são reembolsáveis. Confira sempre o endereço antes de enviar. Obrigado pelo apoio!⟧</p>
+          </div>
+          <div class="wallets">
+            <div class="wallet">
+              <h3>Bitcoin</h3>
+              <a class="qr-link" href="{{URI_BTC}}" aria-label="⟦Open in your Bitcoin wallet⟧⟦Abrir na sua carteira Bitcoin⟧">{{QR_BTC}}</a>
+              <p class="nets" data-t>⟦Bitcoin network (on-chain). Send only BTC on the Bitcoin network.⟧⟦Rede Bitcoin (on-chain). Envie só BTC pela rede Bitcoin.⟧</p>
+              <div class="addr"><code>{{ADDR_BTC}}</code><button type="button" class="copy" data-copy="{{ADDR_BTC}}" data-t>⟦Copy⟧⟦Copiar⟧</button></div>
+            </div>
+            <div class="wallet">
+              <h3 data-t>⟦Ethereum and EVM networks⟧⟦Ethereum e redes EVM⟧</h3>
+              {{QR_EVM}}
+              <p class="nets" data-t>⟦ETH, BNB, POL, USDC or USDT on Ethereum, Base, BNB Chain, Polygon or Arbitrum. Do not send over Tron, Solana, Optimism or other networks: the funds may be lost.⟧⟦ETH, BNB, POL, USDC ou USDT nas redes Ethereum, Base, BNB Chain, Polygon ou Arbitrum. Não envie por Tron, Solana, Optimism ou outras redes: o valor pode se perder.⟧</p>
+              <div class="addr"><code>{{ADDR_EVM}}</code><button type="button" class="copy" data-copy="{{ADDR_EVM}}" data-t>⟦Copy⟧⟦Copiar⟧</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="foot">
@@ -364,7 +416,8 @@
         <span data-t>⟦Free software under the AGPL-3.0-or-later license.⟧⟦Software livre sob a licença AGPL-3.0-or-later.⟧</span>
         <a href="https://github.com/jdcarvalho/urutau-ledger-defi" data-t>⟦Source code⟧⟦Código-fonte⟧</a>
         <a href="https://github.com/jdcarvalho/urutau-ledger-defi/blob/main/CONTRIBUTING.md" data-t>⟦Contribute⟧⟦Contribua⟧</a>
-        <a href="https://github.com/jdcarvalho/urutau-ledger-defi#support-the-project" data-t>⟦Support the project⟧⟦Apoie o projeto⟧</a>
+        <a href="⟦/guides/⟧⟦/pt/guias/⟧" data-t>⟦Guides⟧⟦Guias⟧</a>
+        <a href="#support" data-t>⟦Support the project⟧⟦Apoie o projeto⟧</a>
         <a href="https://github.com/jdcarvalho/urutau-ledger-defi/releases" data-t>⟦Releases on GitHub⟧⟦Releases no GitHub⟧</a>
       </div>
     </footer>

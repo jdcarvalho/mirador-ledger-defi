@@ -1,0 +1,55 @@
+<!-- {"id": "average-cost", "slug": "preco-medio-cripto", "title": "Como calcular o preço médio das suas criptomoedas e o lucro real", "description": "A fórmula do preço médio ponderado, como taxas, vendas e transferências afetam o cálculo, e como separar lucro realizado e não realizado, com um exemplo.", "date": "2026-12-08"} -->
+<p>Se você comprou a mesma moeda mais de uma vez, a preços diferentes, a resposta para “quanto estou ganhando?” depende de um número: o seu <strong>preço médio</strong> (custo médio). Este guia mostra como calcular, como vendas, taxas e transferências mexem nele, e como separar o lucro que você já fez do lucro que ainda está no papel.</p>
+
+<h2>A fórmula</h2>
+<p class="formula">Preço médio = total pago (com taxas) ÷ quantidade comprada</p>
+<p>A cada nova compra, o preço médio é recalculado com tudo o que você ainda tem:</p>
+<p class="formula">Novo preço médio = (quantidade atual × preço médio atual + quantidade comprada × preço pago + taxa) ÷ (quantidade atual + quantidade comprada)</p>
+
+<h2>Um exemplo</h2>
+<table class="calc">
+  <thead>
+    <tr><th scope="col">Operação</th><th scope="col">Quantidade</th><th scope="col">Custo total</th><th scope="col">Preço médio</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Compra de 0,10 BTC a US$ 60.000</td><td>0,10</td><td>US$ 6.000</td><td>US$ 60.000</td></tr>
+    <tr><td>Compra de 0,05 BTC a US$ 80.000</td><td>0,15</td><td>US$ 10.000</td><td>US$ 66.667</td></tr>
+    <tr><td>Venda de 0,05 BTC a US$ 90.000</td><td>0,10</td><td>US$ 6.667</td><td>US$ 66.667</td></tr>
+  </tbody>
+</table>
+<p>As taxas ficaram de fora para manter os números redondos; na prática, some a taxa de cada compra ao custo dela. O mesmo vale em reais: escolha uma moeda de custo e use sempre ela.</p>
+
+<h2>O que uma venda faz</h2>
+<p>Uma venda <strong>não muda o preço médio</strong> do que sobrou. Ela tira uma fatia do custo, proporcional à quantidade vendida, e transforma a diferença em lucro ou prejuízo realizado:</p>
+<ul>
+  <li>Valor recebido: 0,05 × US$ 90.000 = US$ 4.500 (menos a taxa da venda, se houver).</li>
+  <li>Custo da fatia vendida: 0,05 × US$ 66.667 = US$ 3.333.</li>
+  <li><strong>Lucro realizado: US$ 4.500 − US$ 3.333 = US$ 1.167.</strong></li>
+</ul>
+
+<h2>Lucro realizado e não realizado</h2>
+<p>Com o BTC a US$ 90.000, os 0,10 BTC que você ainda tem valem US$ 9.000, contra um custo de US$ 6.667:</p>
+<ul>
+  <li><strong>Lucro não realizado:</strong> US$ 9.000 − US$ 6.667 = <strong>US$ 2.333</strong>. Ele oscila com o preço e só vira real quando você vende.</li>
+  <li><strong>Lucro realizado:</strong> <strong>US$ 1.167</strong>, garantido pela venda.</li>
+  <li><strong>Total:</strong> US$ 3.500, que bate com o que você tem mais o que recebeu (US$ 9.000 + US$ 4.500) menos tudo o que pagou (US$ 10.000).</li>
+</ul>
+
+<h2>Transferências e taxas</h2>
+<ul>
+  <li><strong>Mover moedas entre as suas próprias carteiras</strong> (da corretora para a carteira fria, por exemplo) não é venda. O custo viaja junto com as moedas e o preço médio continua o mesmo.</li>
+  <li><strong>A taxa de rede de uma transferência</strong> é paga na própria moeda, então você fica com um pouco menos dela. Trate isso como um pequeno prejuízo realizado, não como mudança no preço médio.</li>
+  <li><strong>Taxas de compra</strong> entram no custo, e <strong>taxas de venda</strong> reduzem o valor recebido.</li>
+</ul>
+
+<h2>Erros comuns</h2>
+<ul>
+  <li><strong>Recalcular o preço médio depois de uma venda.</strong> Só compras (e transferências recebidas com custo) mudam o preço médio.</li>
+  <li><strong>Misturar moedas.</strong> Se você compra em reais e pensa em dólar, escolha uma moeda de custo e converta pela cotação de cada dia.</li>
+  <li><strong>Esquecer compras antigas.</strong> Uma compra faltando deixa o preço médio errado para sempre. Quando não souber o preço pago, registre uma estimativa e marque como estimativa.</li>
+  <li><strong>Contar a mesma moeda duas vezes</strong> quando ela muda de carteira: registre a transferência como uma saída e uma entrada.</li>
+</ul>
+<p>No Brasil, o custo médio de aquisição é a referência usada na declaração de criptoativos, mas as regras de imposto mudam e têm detalhes próprios. Use este guia para entender a sua posição e confirme com um contador na hora de declarar.</p>
+
+<h2>No automático</h2>
+<p>O Urutau registra compras, vendas e transferências por carteira e recalcula o preço médio a cada edição, com as taxas incluídas e as transferências mantendo o custo. Ele mostra o P&amp;L realizado e não realizado na sua moeda base, em dólar, BTC ou ETH. Se você deixar o preço em branco, ele usa uma estimativa de mercado e marca o custo como estimado. Tudo fica no seu computador, sem conta.</p>

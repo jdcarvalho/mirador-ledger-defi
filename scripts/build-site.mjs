@@ -1,32 +1,127 @@
-// Builds the download page from site-src/.
+// Builds the website (download page, FAQ, guides, support) from site-src/.
 //
-// In site-src/index.template.html a translatable element carries `data-t` and starts with
-// ⟦English⟧⟦Português⟧; an attribute value may also be ⟦English⟧⟦Português⟧. Placeholders:
-// {{SITE}} (public address, below), {{ROOT}} (path to the site root), {{LANG}}, {{CANONICAL}},
-// {{OG_LOCALE}} and {{JSONLD}}.
+// Landing page: site-src/index.template.html. A translatable element carries `data-t` and starts
+// with ⟦English⟧⟦Português⟧; an attribute value may also be ⟦English⟧⟦Português⟧. Placeholders:
+// {{SITE}}, {{ROOT}} (path to the site root), {{LANG}}, {{CANONICAL}}, {{OG_LOCALE}}, {{JSONLD}},
+// {{FAQ}} and {{GUIDE_CARDS}} (from site-src/faq.json and the guides), {{QR_BTC}}, {{QR_EVM}},
+// {{ADDR_BTC}}, {{ADDR_EVM}} and {{URI_BTC}} (donation addresses from ui/src/donations.ts).
+//
+// Guides: site-src/guides/en/*.html and site-src/guides/pt/*.html. Each starts with a JSON
+// comment: <!-- {"id": "...", "slug": "...", "title": "...", "description": "...",
+// "date": "YYYY-MM-DD"} -->. The same id pairs the English and Portuguese versions.
 //
 // Output, all static so search engines and agents read it without running JavaScript:
-//   site/index.html     English
-//   site/pt/index.html  Portuguese
-//   site/i18n.js        both languages, for switching in place
-//   site/robots.txt, site/sitemap.xml, site/llms.txt  from the templates in site-src/
+//   site/index.html, site/pt/index.html          landing page in English and Portuguese
+//   site/guides/…, site/pt/guias/…                guides and their index pages
+//   site/i18n.js                                  landing texts in both languages (switch in place)
+//   site/robots.txt, site/sitemap.xml, site/llms.txt
 //
 //   node scripts/build-site.mjs          write the files
 //   node scripts/build-site.mjs --check  fail if they are out of date
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import qrcode from "../ui/node_modules/qrcode-generator/dist/qrcode.mjs";
 
-/** Public address of the page. Change it here when the custom domain is set up. */
+/** Public address of the site. */
 export const SITE = "https://urutau.xyz/";
 const REPO = "https://github.com/jdcarvalho/urutau-ledger-defi";
 
 const root = new URL("..", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8");
-const template = read("site-src/index.template.html");
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const strip = (html) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+
+// ---------- data ----------
+
+const DONATIONS = Object.fromEntries(
+  [...read("ui/src/donations.ts").matchAll(/id: "(\w+)", scheme: (?:"(\w+)"|null), address: "([^"]+)"/g)].map(
+    ([, id, scheme, address]) => [id, { address, uri: scheme ? `${scheme}:${address}` : address }],
+  ),
+);
+if (!DONATIONS.btc || !DONATIONS.evm) throw new Error("donation addresses not found in ui/src/donations.ts");
+
+/** QR code as an inline SVG (dark modules on a white quiet zone), like the app's QrCode component. */
+function qrSvg(text, label) {
+  const qr = qrcode(0, "M");
+  qr.addData(text);
+  qr.make();
+  const n = qr.getModuleCount();
+  let d = "";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+  const q = 4;
+  const t = n + q * 2;
+  return (
+    `<svg class="qr" viewBox="${-q} ${-q} ${t} ${t}" width="168" height="168" role="img" aria-label="${esc(label)}" shape-rendering="crispEdges">` +
+    `<rect x="${-q}" y="${-q}" width="${t}" height="${t}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`
+  );
+}
+
+const FAQ = JSON.parse(read("site-src/faq.json"));
+
+function loadGuides(lang) {
+  const dir = new URL(`site-src/guides/${lang}/`, root);
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(".html"))
+    .sort()
+    .map((f) => {
+      const src = readFileSync(new URL(f, dir), "utf8");
+      const m = src.match(/^<!--\s*(\{[\s\S]*?\})\s*-->\n/);
+      if (!m) throw new Error(`guide ${lang}/${f}: missing JSON header`);
+      const meta = JSON.parse(m[1]);
+      for (const k of ["id", "slug", "title", "description", "date"]) {
+        if (!meta[k]) throw new Error(`guide ${lang}/${f}: missing "${k}"`);
+      }
+      return { ...meta, lang, body: src.slice(m[0].length).trim() };
+    });
+}
+const GUIDES = { en: loadGuides("en"), pt: loadGuides("pt") };
+for (const g of GUIDES.en) {
+  if (!GUIDES.pt.some((p) => p.id === g.id)) throw new Error(`guide ${g.id}: no Portuguese version`);
+}
+for (const g of GUIDES.pt) {
+  if (!GUIDES.en.some((p) => p.id === g.id)) throw new Error(`guide ${g.id}: no English version`);
+}
+const ORDER = GUIDES.en.map((g) => g.id);
+const guide = (lang, id) => GUIDES[lang].find((g) => g.id === id);
+const guidesIndexPath = (lang) => (lang === "pt" ? "pt/guias/" : "guides/");
+const guidePath = (g) => `${guidesIndexPath(g.lang)}${g.slug}/`;
+
+// ---------- landing page ----------
+
+function faqHtml() {
+  return FAQ.map(
+    (f) =>
+      `          <details class="faq-item">\n` +
+      `            <summary data-t>⟦${f.q.en}⟧⟦${f.q.pt}⟧</summary>\n` +
+      `            <div class="faq-a" data-t>⟦${f.a.en}⟧⟦${f.a.pt}⟧</div>\n` +
+      `          </details>`,
+  ).join("\n");
+}
+
+function guideCardsHtml() {
+  return ORDER.map((id) => {
+    const en = guide("en", id);
+    const pt = guide("pt", id);
+    return (
+      `            <a class="guide-card" href="⟦/${guidePath(en)}⟧⟦/${guidePath(pt)}⟧">\n` +
+      `              <span class="guide-kicker" data-t>⟦Guide⟧⟦Guia⟧</span>\n` +
+      `              <h3 data-t>⟦${en.title}⟧⟦${pt.title}⟧</h3>\n` +
+      `              <p data-t>⟦${en.description}⟧⟦${pt.description}⟧</p>\n` +
+      `              <span class="more" data-t>⟦Read the guide →⟧⟦Ler o guia →⟧</span>\n` +
+      `            </a>`
+    );
+  }).join("\n");
+}
+
+const template = read("site-src/index.template.html")
+  .replace("{{FAQ}}", faqHtml())
+  .replace("{{GUIDE_CARDS}}", guideCardsHtml());
 
 const ELEMENT = /<(\w+)([^>]*?)\sdata-t([^>]*)>⟦([\s\S]*?)⟧⟦([\s\S]*?)⟧/g;
 const ATTRIBUTE = /<(\w+)([^>]*?)\s([\w-]+)="⟦([^⟧"]*)⟧⟦([^⟧"]*)⟧"/g;
 
-/** The page in one language, plus every translatable text of both, by key. */
+/** The landing page in one language, plus every translatable text of both, by key. */
 function render(which) {
   const dict = { en: {}, pt: {} };
   let n = 0;
@@ -49,11 +144,13 @@ function render(which) {
   return { html, dict, count: n };
 }
 
+const ldScript = (data) => `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n    </script>`;
+
 // Structured data (schema.org) so search engines and agents know what the page offers.
-function jsonLd(lang) {
+function landingLd(lang) {
   const pt = lang === "pt";
-  const data = {
-    "@context": "https://schema.org",
+  const url = pt ? `${SITE}pt/` : SITE;
+  const app = {
     "@type": "SoftwareApplication",
     name: "Urutau Ledger & DeFi",
     alternateName: "Urutau",
@@ -63,8 +160,8 @@ function jsonLd(lang) {
     description: pt
       ? "App desktop gratuito e de código aberto que acompanha portfólios de criptomoedas e posições na Aave V3 localmente: custo médio, capital próprio, alavancagem e gastos separados na Aave, Missão Bitcoin e caixa-alvo com rebalanceamento. Sem conta, sem servidor, sem telemetria."
       : "Free, open-source desktop app that tracks crypto portfolios and Aave V3 positions locally: average cost, own capital, leverage and expenses kept apart on Aave, a Bitcoin Mission and a cash target with rebalancing. No account, no server, no telemetry.",
-    url: pt ? `${SITE}pt/` : SITE,
-    downloadUrl: `${pt ? `${SITE}pt/` : SITE}#download`,
+    url,
+    downloadUrl: `${url}#download`,
     image: `${SITE}og.png`,
     screenshot: `${SITE}og.png`,
     inLanguage: ["en", "pt-BR"],
@@ -94,38 +191,334 @@ function jsonLd(lang) {
         ],
     sameAs: [REPO],
   };
-  return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n    </script>`;
+  const faq = {
+    "@type": "FAQPage",
+    inLanguage: pt ? "pt-BR" : "en",
+    mainEntity: FAQ.map((f) => ({
+      "@type": "Question",
+      name: strip(f.q[lang]),
+      acceptedAnswer: { "@type": "Answer", text: strip(f.a[lang]) },
+    })),
+  };
+  return ldScript({ "@context": "https://schema.org", "@graph": [app, faq] });
 }
 
-const GENERATED = "<!-- Generated by scripts/build-site.mjs from site-src/index.template.html. Do not edit. -->";
-function page(lang) {
+const GENERATED = "<!-- Generated by scripts/build-site.mjs from site-src/. Do not edit. -->";
+function fillPlaceholders(html, fill) {
+  return html.replace(/\{\{(\w+)\}\}/g, (m, k) => {
+    if (!(k in fill)) throw new Error(`unknown placeholder ${m}`);
+    return fill[k];
+  });
+}
+
+function landing(lang) {
   const { html } = render(lang);
   const pt = lang === "pt";
-  const fill = {
+  const out = fillPlaceholders(html, {
     SITE,
     ROOT: pt ? "../" : "",
     LANG: pt ? "pt-BR" : "en",
     CANONICAL: pt ? `${SITE}pt/` : SITE,
     OG_LOCALE: pt ? "pt_BR" : "en_US",
-    JSONLD: jsonLd(lang),
-  };
-  const out = html.replace(/\{\{(\w+)\}\}/g, (m, k) => {
-    if (!(k in fill)) throw new Error(`unknown placeholder ${m}`);
-    return fill[k];
+    JSONLD: landingLd(lang),
+    QR_BTC: qrSvg(DONATIONS.btc.uri, "Bitcoin QR code"),
+    QR_EVM: qrSvg(DONATIONS.evm.uri, "EVM QR code"),
+    ADDR_BTC: DONATIONS.btc.address,
+    ADDR_EVM: DONATIONS.evm.address,
+    URI_BTC: DONATIONS.btc.uri,
   });
   return out.replace(/^<!DOCTYPE html>\n/, `<!DOCTYPE html>\n${GENERATED}\n`);
 }
 
+// ---------- guides ----------
+
+const T = {
+  en: {
+    home: "/",
+    features: "Features",
+    guides: "Guides",
+    faq: "FAQ",
+    download: "Download",
+    support: "Support",
+    skip: "Skip to content",
+    sections: "Sections",
+    language: "Language",
+    read: (min) => `${min} min read`,
+    updated: "Updated",
+    ctaTitle: "Try it on your own data",
+    ctaText:
+      "Urutau is free and open source, for macOS, Windows and Linux. It runs entirely on your computer: no account, no server, and it never asks for a private key.",
+    ctaButton: "Download Urutau",
+    more: "More guides",
+    indexTitle: "Guides",
+    indexLead:
+      "Practical guides on tracking a crypto portfolio and Aave V3 positions: real profit, health factor and privacy.",
+    indexDescription:
+      "Practical guides on tracking a crypto portfolio and Aave V3 positions: real profit on leveraged positions, health factor and keeping your data private.",
+    license: "Free software under the AGPL-3.0-or-later license.",
+    source: "Source code",
+    breadcrumbHome: "Urutau",
+    date: (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" }),
+  },
+  pt: {
+    home: "/pt/",
+    features: "Funcionalidades",
+    guides: "Guias",
+    faq: "Perguntas",
+    download: "Download",
+    support: "Apoie",
+    skip: "Pular para o conteúdo",
+    sections: "Seções",
+    language: "Idioma",
+    read: (min) => `${min} min de leitura`,
+    updated: "Atualizado em",
+    ctaTitle: "Experimente com os seus dados",
+    ctaText:
+      "O Urutau é gratuito e de código aberto, para macOS, Windows e Linux. Roda inteiro no seu computador: sem conta, sem servidor, e nunca pede chave privada.",
+    ctaButton: "Baixar o Urutau",
+    more: "Mais guias",
+    indexTitle: "Guias",
+    indexLead:
+      "Guias práticos para acompanhar um portfólio cripto e posições na Aave V3: lucro real, health factor e privacidade.",
+    indexDescription:
+      "Guias práticos para acompanhar um portfólio cripto e posições na Aave V3: lucro real em posições alavancadas, health factor e privacidade dos seus dados.",
+    license: "Software livre sob a licença AGPL-3.0-or-later.",
+    source: "Código-fonte",
+    breadcrumbHome: "Urutau",
+    date: (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" }),
+  },
+};
+
+const GH_ICON =
+  '<svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>';
+
+/** Shared shell of the guide pages: head, top bar, footer. `alt` is the path of the other language. */
+function shell({ lang, path, alt, title, description, ld, body, ogType = "article" }) {
+  const t = T[lang];
+  const pt = lang === "pt";
+  const enPath = pt ? alt : path;
+  const ptPath = pt ? path : alt;
+  return `<!DOCTYPE html>
+${GENERATED}
+<html lang="${pt ? "pt-BR" : "en"}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>${esc(title)} · Urutau</title>
+    <meta name="description" content="${esc(description)}" />
+    <link rel="canonical" href="${SITE}${path}" />
+    <link rel="alternate" hreflang="en" href="${SITE}${enPath}" />
+    <link rel="alternate" hreflang="pt-BR" href="${SITE}${ptPath}" />
+    <link rel="alternate" hreflang="x-default" href="${SITE}${enPath}" />
+    <meta property="og:type" content="${ogType}" />
+    <meta property="og:site_name" content="Urutau Ledger &amp; DeFi" />
+    <meta property="og:url" content="${SITE}${path}" />
+    <meta property="og:locale" content="${pt ? "pt_BR" : "en_US"}" />
+    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:image" content="${SITE}og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="stylesheet" href="/style.css" />
+    ${ldScript(ld)}
+  </head>
+  <body class="doc">
+    <a class="skip" href="#main">${t.skip}</a>
+    <header class="top">
+      <div class="wrap nav">
+        <a class="brand" href="${t.home}" aria-label="Urutau Ledger &amp; DeFi">
+          <img src="/icon.png" alt="" width="36" height="36" />
+          <span><strong>Urutau</strong> <span class="brand-sub">Ledger &amp; DeFi</span></span>
+        </a>
+        <nav class="links" aria-label="${t.sections}">
+          <a href="${t.home}#features">${t.features}</a>
+          <a href="/${guidesIndexPath(lang)}">${t.guides}</a>
+          <a href="${t.home}#faq">${t.faq}</a>
+          <a href="${t.home}#download">${t.download}</a>
+          <a class="heart" href="${t.home}#support">♥ ${t.support}</a>
+        </nav>
+        <div class="top-right">
+          <div class="lang-switch" role="group" aria-label="${t.language}">
+            <a href="/${enPath}" hreflang="en" lang="en" title="English"${pt ? "" : ' aria-current="true"'}>EN</a>
+            <a href="/${ptPath}" hreflang="pt-BR" lang="pt-BR" title="Português"${pt ? ' aria-current="true"' : ""}>PT</a>
+          </div>
+          <a class="gh" href="${REPO}" aria-label="GitHub">
+            ${GH_ICON}
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+${body}
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-row">
+        <span>${t.license}</span>
+        <a href="/${guidesIndexPath(lang)}">${t.guides}</a>
+        <a href="${t.home}#support">${t.support}</a>
+        <a href="${REPO}">${t.source}</a>
+      </div>
+    </footer>
+  </body>
+</html>
+`;
+}
+
+function readingMinutes(html) {
+  return Math.max(1, Math.round(strip(html).split(" ").length / 200));
+}
+
+function guidePage(g) {
+  const t = T[g.lang];
+  const other = guide(g.lang === "pt" ? "en" : "pt", g.id);
+  const related = GUIDES[g.lang].filter((x) => x.id !== g.id);
+  const path = guidePath(g);
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: g.title,
+        description: g.description,
+        inLanguage: g.lang === "pt" ? "pt-BR" : "en",
+        datePublished: g.date,
+        dateModified: g.updated || g.date,
+        mainEntityOfPage: `${SITE}${path}`,
+        image: `${SITE}og.png`,
+        author: { "@type": "Organization", name: "Urutau Ledger & DeFi", url: SITE },
+        publisher: { "@type": "Organization", name: "Urutau Ledger & DeFi", url: SITE, logo: `${SITE}icon.png` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Urutau", item: `${SITE}${g.lang === "pt" ? "pt/" : ""}` },
+          { "@type": "ListItem", position: 2, name: t.indexTitle, item: `${SITE}${guidesIndexPath(g.lang)}` },
+          { "@type": "ListItem", position: 3, name: g.title, item: `${SITE}${path}` },
+        ],
+      },
+    ],
+  };
+  const body = `      <article class="article wrap-narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="${t.home}">Urutau</a> › <a href="/${guidesIndexPath(g.lang)}">${t.indexTitle}</a></nav>
+        <h1>${g.title}</h1>
+        <p class="article-lead">${g.description}</p>
+        <p class="article-meta">${t.updated} <time datetime="${g.updated || g.date}">${t.date(g.updated || g.date)}</time> · ${t.read(readingMinutes(g.body))}</p>
+        <div class="prose">
+${g.body}
+        </div>
+        <aside class="cta-box">
+          <img src="/icon.png" alt="" width="56" height="56" />
+          <div>
+            <h2>${t.ctaTitle}</h2>
+            <p>${t.ctaText}</p>
+          </div>
+          <a class="btn main" href="${t.home}#download">${t.ctaButton}</a>
+        </aside>
+        <section class="related">
+          <h2>${t.more}</h2>
+          <ul>
+${related.map((r) => `            <li><a href="/${guidePath(r)}">${r.title}</a><span>${r.description}</span></li>`).join("\n")}
+          </ul>
+        </section>
+      </article>`;
+  return shell({ lang: g.lang, path, alt: guidePath(other), title: g.title, description: g.description, ld, body });
+}
+
+function guidesIndex(lang) {
+  const t = T[lang];
+  const path = guidesIndexPath(lang);
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: t.indexTitle,
+    description: t.indexDescription,
+    url: `${SITE}${path}`,
+    inLanguage: lang === "pt" ? "pt-BR" : "en",
+    hasPart: GUIDES[lang].map((g) => ({ "@type": "Article", headline: g.title, url: `${SITE}${guidePath(g)}` })),
+  };
+  const body = `      <section class="article wrap-narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="${t.home}">Urutau</a></nav>
+        <h1>${t.indexTitle}</h1>
+        <p class="article-lead">${t.indexLead}</p>
+        <div class="guide-list">
+${GUIDES[lang]
+  .map(
+    (g) => `          <a class="guide-card" href="/${guidePath(g)}">
+            <h2>${g.title}</h2>
+            <p>${g.description}</p>
+            <span class="more">${t.read(readingMinutes(g.body))} →</span>
+          </a>`,
+  )
+  .join("\n")}
+        </div>
+      </section>`;
+  return shell({
+    lang,
+    path,
+    alt: guidesIndexPath(lang === "pt" ? "en" : "pt"),
+    title: t.indexTitle,
+    description: t.indexDescription,
+    ld,
+    body,
+    ogType: "website",
+  });
+}
+
+// ---------- sitemap and llms.txt ----------
+
+function sitemap() {
+  const pairs = [
+    ["", "pt/"],
+    [guidesIndexPath("en"), guidesIndexPath("pt")],
+    ...ORDER.map((id) => [guidePath(guide("en", id)), guidePath(guide("pt", id))]),
+  ];
+  const lastmod = (p) => {
+    const g = [...GUIDES.en, ...GUIDES.pt].find((x) => guidePath(x) === p);
+    return g ? `\n    <lastmod>${g.updated || g.date}</lastmod>` : "";
+  };
+  const entry = (loc, en, pt) => `  <url>
+    <loc>${SITE}${loc}</loc>${lastmod(loc)}
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${en}" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="${SITE}${pt}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${en}" />
+  </url>`;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${pairs.flatMap(([en, pt]) => [entry(en, en, pt), entry(pt, en, pt)]).join("\n")}
+  <url>
+    <loc>${SITE}llms.txt</loc>
+  </url>
+</urlset>
+`;
+}
+
+const llmsGuides = ORDER.map((id) => {
+  const en = guide("en", id);
+  const pt = guide("pt", id);
+  return `- [${en.title}](${SITE}${guidePath(en)}): ${en.description} ([Português](${SITE}${guidePath(pt)}))`;
+}).join("\n");
+
+const fromTemplate = (p) =>
+  read(p).replaceAll("{{SITE}}", SITE).replaceAll("{{REPO}}", REPO).replaceAll("{{GUIDES}}", llmsGuides);
+
+// ---------- output ----------
+
 const { dict, count } = render("en");
-const fromTemplate = (p) => read(p).replaceAll("{{SITE}}", SITE).replaceAll("{{REPO}}", REPO);
 const out = {
-  "site/index.html": page("en"),
-  "site/pt/index.html": page("pt"),
+  "site/index.html": landing("en"),
+  "site/pt/index.html": landing("pt"),
   "site/i18n.js":
     "// Generated by scripts/build-site.mjs from site-src/index.template.html. Do not edit.\n" +
     `window.URUTAU_I18N = ${JSON.stringify(dict, null, 1)};\n`,
+  [`site/${guidesIndexPath("en")}index.html`]: guidesIndex("en"),
+  [`site/${guidesIndexPath("pt")}index.html`]: guidesIndex("pt"),
+  ...Object.fromEntries([...GUIDES.en, ...GUIDES.pt].map((g) => [`site/${guidePath(g)}index.html`, guidePage(g)])),
   "site/robots.txt": fromTemplate("site-src/robots.txt"),
-  "site/sitemap.xml": fromTemplate("site-src/sitemap.xml"),
+  "site/sitemap.xml": sitemap(),
   "site/llms.txt": fromTemplate("site-src/llms.txt"),
 };
 
@@ -139,7 +532,10 @@ if (process.argv.includes("--check")) {
     process.exit(1);
   }
 } else {
-  mkdirSync(new URL("site/pt/", root), { recursive: true });
-  for (const [p, c] of Object.entries(out)) writeFileSync(new URL(p, root), c);
-  console.log(`site: ${count} texts, ${Object.keys(out).length} files`);
+  for (const [p, c] of Object.entries(out)) {
+    const file = fileURLToPath(new URL(p, root));
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, c);
+  }
+  console.log(`site: ${count} landing texts, ${GUIDES.en.length} guides, ${Object.keys(out).length} files`);
 }
