@@ -58,14 +58,9 @@ if (!signedMac) {
 if (!signedWin) {
   install.push(
     "",
-    "**Windows:** the installer is not signed. If SmartScreen warns you, click " +
-      "**More info › Run anyway**.",
+    "**Windows:** the installer is not signed. If SmartScreen or your antivirus warns you, click " +
+      "**More info › Run anyway**, or allow the file in the antivirus.",
   );
 }
-
-install.push(
-  "",
-  "Code signing policy: https://github.com/jdcarvalho/urutau-ledger-defi/blob/main/CODE_SIGNING_POLICY.md",
-);
 
 process.stdout.write(`${section}\n\n${install.join("\n")}\n`);
