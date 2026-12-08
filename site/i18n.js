@@ -218,7 +218,7 @@ window.URUTAU_I18N = {
   "t4": "Privacidade",
   "t5": "Download",
   "t6": "Gratuito e de código aberto · macOS · Windows · Linux",
-  "t7": "Seu portfólio cripto e suas posições na Aave. <span class=\"grad\">No seu computador, de mais ninguém.</span>",
+  "t7": "Seu portfólio cripto e suas posições na Aave. <span class=\"grad\">No seu computador, no de mais ninguém.</span>",
   "t8": "Custo médio de verdade a cada compra, Aave V3 lida direto da blockchain com capital próprio, alavancagem e gastos separados, Missão Bitcoin e um caixa-alvo que sugere o rebalanceamento. Sem conta, sem servidor, sem telemetria.",
   "t9": "Buscando a versão mais recente…",
   "t10": "Nunca pede cadastro",
