@@ -130,7 +130,9 @@ The installers are not signed by Apple or Microsoft yet. On first launch:
 
 - **macOS:** if the system blocks the app, open System Settings › Privacy & Security and click
   **Open Anyway**.
-- **Windows:** if SmartScreen warns you, click **More info › Run anyway**.
+- **Windows:** if SmartScreen or your antivirus warns you, click **More info › Run anyway** (or
+  allow the file in the antivirus). Signed Windows builds are on the way: see the
+  [code signing policy](CODE_SIGNING_POLICY.md).
 
 ## Support the project
 
