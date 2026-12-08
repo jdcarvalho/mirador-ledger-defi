@@ -6,6 +6,15 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
 
 ## [Unreleased]
 
+### Added
+- Code signing policy (`CODE_SIGNING_POLICY.md`) for the SignPath Foundation open source signing
+  program: what is signed, team roles and a privacy policy listing every network connection the app
+  makes. Linked from the README, the download page and each release.
+
+### Changed
+- The download page and README explain that SmartScreen or an antivirus may warn about the
+  unsigned Windows installer, and how to proceed.
+
 ## [1.15.1] — 2026-12-07
 
 ### Changed

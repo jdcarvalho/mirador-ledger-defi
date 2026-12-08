@@ -63,4 +63,9 @@ if (!signedWin) {
   );
 }
 
+install.push(
+  "",
+  "Code signing policy: https://github.com/jdcarvalho/urutau-ledger-defi/blob/main/CODE_SIGNING_POLICY.md",
+);
+
 process.stdout.write(`${section}\n\n${install.join("\n")}\n`);

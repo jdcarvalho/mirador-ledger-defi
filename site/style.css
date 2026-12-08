@@ -1417,3 +1417,7 @@ summary {
     grid-column: 1 / 3;
   }
 }
+
+.notes a {
+  color: #b9c8ff;
+}
