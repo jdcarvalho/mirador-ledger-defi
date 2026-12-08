@@ -136,7 +136,8 @@ The installers are not signed by Apple or Microsoft yet. On first launch:
 ## Support the project
 
 Urutau is free, ad-free and has no paid plan. If it helps you, consider a crypto donation,
-straight to the project's wallets (also available in the app, under **Support Urutau**):
+straight to the project's wallets (also on the [website](https://urutau.xyz/#support), with QR
+codes, and in the app, under **Support Urutau**):
 
 | Coin | Networks | Address |
 | --- | --- | --- |

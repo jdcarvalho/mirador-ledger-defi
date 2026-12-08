@@ -17,7 +17,7 @@ It is not an exchange, a wallet or a trading tool: it does not hold funds, sign 
 - [Latest release on GitHub](https://github.com/jdcarvalho/urutau-ledger-defi/releases/latest): `.dmg` (universal, macOS 12+), `.exe` and `.msi` (Windows 10/11, x64), `.AppImage` and `.deb` (Linux, x64)
 - [All releases](https://github.com/jdcarvalho/urutau-ledger-defi/releases)
 
-Installers are not yet signed by Apple or Microsoft. On macOS, if the system blocks the app: System Settings › Privacy & Security › Open Anyway. On Windows, if SmartScreen warns: More info › Run anyway. The app checks for new versions and shows a notice; this can be turned off.
+Installers are not yet signed by Apple or Microsoft. On macOS, if the system blocks the app: System Settings › Privacy & Security › Open Anyway. On Windows, if SmartScreen or an antivirus warns: More info › Run anyway, or allow the file in the antivirus. The app checks for new versions and shows a notice; this can be turned off.
 
 ## Features
 
@@ -39,6 +39,17 @@ Installers are not yet signed by Apple or Microsoft. On macOS, if the system blo
 - The update check sends only the app version to GitHub.
 - Balances, transactions and notes never leave the computer. There is no telemetry and no server operated by the project.
 
+## Guides
+
+Practical guides published on the site, each in English and Portuguese:
+
+- [How to measure real profit on a leveraged Aave position](https://urutau.xyz/guides/aave-real-profit/): Net worth on the Aave dashboard is not your profit. Separate own capital, leverage and expenses, and compare the position with simply holding. ([Português](https://urutau.xyz/pt/guias/lucro-real-aave/))
+- [Aave health factor explained: how to avoid liquidation](https://urutau.xyz/guides/aave-health-factor/): What the health factor measures, how to calculate it and your liquidation price, and how to check a withdrawal or a new borrow before you make it. ([Português](https://urutau.xyz/pt/guias/health-factor-aave/))
+- [How to track your crypto portfolio privately](https://urutau.xyz/guides/private-crypto-portfolio-tracker/): What a portfolio tracker learns about you, why it matters for your safety, and how to keep a complete picture of your holdings without handing it to anyone. ([Português](https://urutau.xyz/pt/guias/portfolio-cripto-privado/))
+- [How to calculate the average cost of your crypto, and real profit and loss](https://urutau.xyz/guides/crypto-average-cost/): The weighted average cost formula, how fees, sells and transfers affect it, and how to split realized and unrealized profit, with a worked example. ([Português](https://urutau.xyz/pt/guias/preco-medio-cripto/))
+- [All guides](https://urutau.xyz/guides/) · [Todos os guias](https://urutau.xyz/pt/guias/)
+- [Frequently asked questions](https://urutau.xyz/#faq): safety, data storage, cost, supported networks, exchange accounts, Windows antivirus warnings, what is sent over the network.
+
 ## Source and documentation
 
 - [Source code](https://github.com/jdcarvalho/urutau-ledger-defi)
@@ -50,5 +61,5 @@ Installers are not yet signed by Apple or Microsoft. On macOS, if the system blo
 
 ## Optional
 
-- [Support the project](https://github.com/jdcarvalho/urutau-ledger-defi#support-the-project): voluntary crypto donations to the project's own wallets.
+- [Support the project](https://urutau.xyz/#support): voluntary crypto donations to the project's own wallets (Bitcoin on-chain, and ETH, BNB, POL, USDC or USDT on Ethereum, Base, BNB Chain, Polygon or Arbitrum), with addresses and QR codes.
 - The name: the urutau (common potoo) is a Brazilian bird that stays perfectly still and camouflaged all day, always watching.

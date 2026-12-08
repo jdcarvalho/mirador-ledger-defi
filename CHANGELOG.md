@@ -6,6 +6,12 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
 
 ## [Unreleased]
 
+### Added
+- Website: frequently asked questions (with FAQPage structured data), four guides in English and
+  Portuguese (real profit on Aave, health factor, private portfolio tracking, average cost), and a
+  "Support Urutau" section with the donation addresses, QR codes and copy buttons. The sitemap and
+  `llms.txt` list the new pages.
+
 ### Changed
 - The download page, README and release notes explain that SmartScreen or an antivirus may warn
   about the unsigned Windows installer, and how to proceed.

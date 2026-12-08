@@ -1,0 +1,50 @@
+<!-- {"id": "private-portfolio", "slug": "portfolio-cripto-privado", "title": "Como acompanhar seu portfólio cripto com privacidade", "description": "O que um app de portfólio descobre sobre você, por que isso importa para a sua segurança, e como ter a visão completa dos seus ativos sem entregá-la a ninguém.", "date": "2026-12-08"} -->
+<p>Um app de portfólio sabe mais sobre o seu dinheiro do que o seu banco: cada moeda, cada carteira, cada quantia, muitas vezes ligadas a um e-mail e a um telefone. Isso é prático até o serviço ser invadido, vendido ou intimado. Este guia explica o que está em jogo e como acompanhar tudo sem entregar nada.</p>
+
+<h2>O que um app de portfólio descobre sobre você</h2>
+<ul>
+  <li><strong>O seu patrimônio total em cripto,</strong> e como ele muda com o tempo.</li>
+  <li><strong>Os seus endereços,</strong> ligados entre si. Quando dois endereços ficam associados a uma conta, quem tiver esse dado consegue seguir os dois num explorador de blocos, inclusive as transações futuras.</li>
+  <li><strong>A sua identidade,</strong> pelo e-mail, telefone ou pagamento usado no cadastro, e pelo endereço IP de onde você se conecta.</li>
+  <li><strong>As suas contas em corretoras,</strong> quando você conecta chaves de API.</li>
+</ul>
+
+<h2>Por que isso importa</h2>
+<p>Quem tem cripto é alvo de um jeito que cliente de banco não é: uma transferência não tem volta. Listas de clientes vazadas de empresas de cripto já foram usadas para phishing, extorsão e ameaças físicas. Quanto menos dados sobre o seu patrimônio existirem no banco de dados dos outros, menor esse risco.</p>
+<p>Há também um custo mais silencioso: um serviço que liga os seus endereços consegue ver, e às vezes compartilhar ou vender, o seu comportamento. Mesmo com as melhores intenções, dado que existe pode vazar.</p>
+
+<h2>Princípios para um controle privado</h2>
+<ul>
+  <li><strong>Local primeiro.</strong> Mantenha o registro do seu patrimônio no seu computador, não num servidor. Um banco de dados local não vaza pela infraestrutura de outra empresa.</li>
+  <li><strong>Sem cadastro.</strong> Se uma ferramenta precisa do seu e-mail para mostrar os seus próprios números, ela está guardando esses números em algum lugar.</li>
+  <li><strong>Acesso somente leitura à blockchain.</strong> Para ler uma posição em DeFi, o endereço público basta. Nunca digite frase-semente nem conecte carteira num app de portfólio.</li>
+  <li><strong>O mínimo de dados saindo.</strong> Buscar uma cotação só exige o nome da moeda, não as suas quantidades. Prefira ferramentas que digam exatamente o que enviam.</li>
+  <li><strong>Sem chave de API de corretora.</strong> Mesmo chaves somente leitura revelam saldos e histórico. Registrar as operações à mão leva segundos e impede que uma corretora saiba da outra.</li>
+  <li><strong>Código aberto.</strong> Promessa de privacidade vale o que o código faz. Com código aberto, qualquer pessoa pode conferir o que o app envia e para quem.</li>
+  <li><strong>Backups seus.</strong> Exporte num formato aberto e guarde o arquivo junto dos seus outros documentos sensíveis, criptografado se possível.</li>
+</ul>
+
+<h2>Planilha, app web ou app local?</h2>
+<table class="calc compare">
+  <thead>
+    <tr><th scope="col"></th><th scope="col">Planilha</th><th scope="col">App web</th><th scope="col">App local</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Onde ficam os dados</th><td>No seu arquivo (ou num drive na nuvem)</td><td>Nos servidores da empresa</td><td>No seu computador</td></tr>
+    <tr><th scope="row">Cotações ao vivo</th><td>Fórmulas frágeis</td><td>Sim</td><td>Sim</td></tr>
+    <tr><th scope="row">Posições em DeFi</th><td>À mão</td><td>Em geral, ligando endereços</td><td>Depende do app</td></tr>
+    <tr><th scope="row">Precisa de conta</th><td>Não</td><td>Em geral</td><td>Não</td></tr>
+    <tr><th scope="row">Trabalho</th><td>Alto</td><td>Baixo</td><td>Baixo</td></tr>
+  </tbody>
+</table>
+<p>A planilha é privada, mas tende a quebrar conforme o portfólio cresce. O app web é fácil, mas centraliza o dado mais sensível que você tem. Um app local dá a praticidade sem o banco de dados central.</p>
+
+<h2>Pequenos hábitos que ajudam</h2>
+<ul>
+  <li>Bloqueie o app ou o arquivo quando sair da frente do computador, e esconda os valores na tela ao compartilhá-la.</li>
+  <li>Use o seu próprio nó RPC ou um provedor de confiança se quiser evitar ligar o seu IP aos seus endereços.</li>
+  <li>Evite postar prints de saldo, mesmo recortados. Valores e datas muitas vezes bastam para achar um endereço na blockchain.</li>
+</ul>
+
+<h2>Como o Urutau faz</h2>
+<p>O Urutau é um app desktop gratuito e de código aberto construído sobre esses princípios. Tudo fica num banco de dados local, sem conta e sem servidor do projeto. Os serviços de cotação recebem só os IDs das moedas; a API da Aave e os nós RPC recebem só o endereço público consultado; não há telemetria. Ele bloqueia com Touch ID, Windows Hello ou a senha do Linux, tem um modo privacidade que esconde os valores, guarda chaves de API no cofre do sistema operacional e exporta tudo para um arquivo JSON documentado.</p>

@@ -36,8 +36,8 @@ crates/io      JSON export and import, JSON Schema and backups
 src-tauri      desktop app: commands, tray, menu, scheduler, lock and key vault
 ui             interface: React, TypeScript, Vite, TanStack Table, ECharts and i18next
 schema         JSON Schema of the backup file (portfolio.schema.json)
-site           download page published on GitHub Pages (generated: see below)
-site-src       download page template, English and Portuguese side by side
+site           website published on GitHub Pages (generated: see below)
+site-src       website sources: landing template, FAQ, guides, English and Portuguese side by side
 ```
 
 A few principles that guide the code:
@@ -128,11 +128,14 @@ Releases are manual, done by the maintainers:
 
 The [download page](https://urutau.xyz/) (`site/`) reads the releases
 from the GitHub API and is published by the "Download page" workflow when `site/` changes.
-Edit its texts in `site-src/index.template.html`, where each one is written as
-`⟦English⟧⟦Português⟧`, then run `npm run site:build`. It generates the English page
-(`site/index.html`), the Portuguese one (`site/pt/index.html`), both already rendered so search
-engines and agents read them without JavaScript, plus `site/i18n.js`, `robots.txt`, `sitemap.xml`
-and `llms.txt` from their templates in `site-src/`. The public address lives in one constant,
+Edit the landing texts in `site-src/index.template.html`, where each one is written as
+`⟦English⟧⟦Português⟧`, the questions in `site-src/faq.json`, and the guides in
+`site-src/guides/en/` and `site-src/guides/pt/` (one HTML file per guide, starting with a JSON
+header; the same `id` pairs the two languages). Then run `npm run site:build`. It generates the
+English page (`site/index.html`), the Portuguese one (`site/pt/index.html`), the guides
+(`site/guides/`, `site/pt/guias/`), all already rendered so search engines and agents read them
+without JavaScript, plus `site/i18n.js`, `sitemap.xml`, `robots.txt` and `llms.txt`. The donation
+addresses and QR codes come from `ui/src/donations.ts`, so the build needs `npm --prefix ui install`. The public address lives in one constant,
 `SITE`, in `scripts/build-site.mjs`. `npm run check` fails if the generated files are out of date.
 The link preview image `site/og.png` comes from `site-src/og.html` (see the comment there).
 

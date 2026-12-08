@@ -1,0 +1,92 @@
+[
+  {
+    "q": {
+      "en": "Is Urutau safe? Does it ask for my private key?",
+      "pt": "O Urutau é seguro? Ele pede minha chave privada?"
+    },
+    "a": {
+      "en": "It never asks for a private key, a seed phrase or a wallet connection, and it cannot sign or send transactions. Aave positions are read from the public address (or ENS name), the same data any block explorer shows. The code is open source, so anyone can check it.",
+      "pt": "Ele nunca pede chave privada, frase-semente nem conexão de carteira, e não consegue assinar nem enviar transações. As posições na Aave são lidas pelo endereço público (ou nome ENS), os mesmos dados que qualquer explorador de blocos mostra. O código é aberto, então qualquer pessoa pode conferir."
+    }
+  },
+  {
+    "q": {
+      "en": "Where is my data stored?",
+      "pt": "Onde ficam os meus dados?"
+    },
+    "a": {
+      "en": "In a local database on your computer, in a folder you can choose (a synced folder works too). There is no account and no server of ours. You can export everything to a documented JSON file at any time, and the app keeps ten automatic backups.",
+      "pt": "Num banco de dados local no seu computador, numa pasta que você pode escolher (uma pasta sincronizada também serve). Não há conta nem servidor nosso. Você pode exportar tudo para um arquivo JSON documentado a qualquer momento, e o app guarda dez backups automáticos."
+    }
+  },
+  {
+    "q": {
+      "en": "Is it really free?",
+      "pt": "É de graça mesmo?"
+    },
+    "a": {
+      "en": "Yes. Urutau is free software under the AGPL-3.0-or-later license, with no ads, no paid plan and no feature behind a paywall. The project is kept alive by <a href=\"#support\">voluntary donations</a>.",
+      "pt": "Sim. O Urutau é software livre sob a licença AGPL-3.0-or-later, sem anúncios, sem plano pago e sem funcionalidade bloqueada. O projeto se mantém com <a href=\"#support\">doações voluntárias</a>."
+    }
+  },
+  {
+    "q": {
+      "en": "Which networks and protocols are supported?",
+      "pt": "Quais redes e protocolos são suportados?"
+    },
+    "a": {
+      "en": "Aave V3 on Ethereum, Arbitrum, Base, Polygon, Optimism, Avalanche, Gnosis, Scroll, BNB Chain, Linea and zkSync. Aave v4 and other protocols are not supported yet. For the rest of your portfolio, you record buys, sells and transfers of any coin with a public quote, plus manual assets for anything else.",
+      "pt": "Aave V3 nas redes Ethereum, Arbitrum, Base, Polygon, Optimism, Avalanche, Gnosis, Scroll, BNB Chain, Linea e zkSync. Aave v4 e outros protocolos ainda não são suportados. Para o resto do portfólio, você registra compras, vendas e transferências de qualquer moeda com cotação pública, além de ativos manuais para o que não tiver."
+    }
+  },
+  {
+    "q": {
+      "en": "Does it connect to my exchange account?",
+      "pt": "Ele se conecta à minha conta na corretora?"
+    },
+    "a": {
+      "en": "No. Urutau does not ask for exchange API keys or logins. You record your transactions yourself (it takes a few seconds each), which also means no exchange learns what you hold elsewhere.",
+      "pt": "Não. O Urutau não pede chave de API nem login de corretora. Você registra as suas transações (leva poucos segundos cada uma), o que também significa que nenhuma corretora fica sabendo do que você tem em outros lugares."
+    }
+  },
+  {
+    "q": {
+      "en": "How is the result on an Aave position calculated?",
+      "pt": "Como é calculado o resultado de uma posição na Aave?"
+    },
+    "a": {
+      "en": "Each event is classified as own capital, leverage or expense. The result is what the position is worth today plus what you took out, minus the own capital you put in, shown in BTC, ETH and USD. The guide <a href=\"/guides/aave-real-profit/\">how to measure real profit on Aave</a> walks through an example.",
+      "pt": "Cada evento é classificado como capital próprio, alavancagem ou gasto. O resultado é quanto a posição vale hoje mais o que você já retirou, menos o capital próprio que você colocou, mostrado em BTC, ETH e USD. O guia <a href=\"/pt/guias/lucro-real-aave/\">como medir o lucro real na Aave</a> mostra um exemplo."
+    }
+  },
+  {
+    "q": {
+      "en": "Why does Windows or my antivirus warn about the installer?",
+      "pt": "Por que o Windows ou o antivírus avisa sobre o instalador?"
+    },
+    "a": {
+      "en": "The installers are not signed with a paid certificate yet, and new unsigned apps have no download reputation, so SmartScreen and some antivirus programs warn by default. Click “More info” and “Run anyway”, or allow the file in the antivirus. The installers are built in public on GitHub Actions from the open source code.",
+      "pt": "Os instaladores ainda não são assinados com um certificado pago, e apps novos sem assinatura não têm reputação de download, então o SmartScreen e alguns antivírus avisam por padrão. Clique em “Mais informações” e “Executar assim mesmo”, ou libere o arquivo no antivírus. Os instaladores são compilados publicamente no GitHub Actions a partir do código aberto."
+    }
+  },
+  {
+    "q": {
+      "en": "Does the app send anything to the internet?",
+      "pt": "O app envia alguma coisa para a internet?"
+    },
+    "a": {
+      "en": "Only what it needs to fetch public data: coin IDs to the quote service (CoinGecko or CoinMarketCap, with Binance as a fallback), the public address to the Aave API and RPC nodes, and the app version to GitHub to check for updates (you can turn that off). Balances, transactions and notes never leave your computer. There is no telemetry.",
+      "pt": "Só o necessário para buscar dados públicos: IDs de moedas para o serviço de cotação (CoinGecko ou CoinMarketCap, com Binance de reserva), o endereço público para a API da Aave e os nós RPC, e a versão do app para o GitHub verificar atualizações (dá para desligar). Saldos, transações e notas nunca saem do seu computador. Não há telemetria."
+    }
+  },
+  {
+    "q": {
+      "en": "Can I use it on more than one computer?",
+      "pt": "Dá para usar em mais de um computador?"
+    },
+    "a": {
+      "en": "Yes. Put the database in a synced folder (iCloud Drive, Dropbox, Syncthing…) and point each computer to it, or move your data with the JSON export and import. Use one computer at a time when sharing a synced database.",
+      "pt": "Sim. Coloque o banco de dados numa pasta sincronizada (iCloud Drive, Dropbox, Syncthing…) e aponte cada computador para ela, ou leve os dados com a exportação e importação em JSON. Ao compartilhar um banco sincronizado, use um computador de cada vez."
+    }
+  }
+]

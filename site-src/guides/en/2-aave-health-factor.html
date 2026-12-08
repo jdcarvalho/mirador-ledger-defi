@@ -1,0 +1,50 @@
+<!-- {"id": "health-factor", "slug": "aave-health-factor", "title": "Aave health factor explained: how to avoid liquidation", "description": "What the health factor measures, how to calculate it and your liquidation price, and how to check a withdrawal or a new borrow before you make it.", "date": "2026-12-08"} -->
+<p>On Aave, the <strong>health factor</strong> is the one number that decides whether your position is safe. Above 1, nothing happens. Below 1, anyone can liquidate part of your collateral at a discount. This guide explains where the number comes from, so you can see a liquidation coming long before it arrives.</p>
+
+<h2>The formula</h2>
+<p class="formula">Health factor = Σ (collateral value × liquidation threshold) ÷ total debt</p>
+<ul>
+  <li><strong>Collateral value</strong> is each supplied asset enabled as collateral, at the current oracle price.</li>
+  <li><strong>Liquidation threshold (LT)</strong> is set per asset by Aave governance, for example around 78% for WBTC or 83% for ETH on some markets. It changes between networks and in efficiency mode (E-Mode), so check the value on the market you use.</li>
+  <li><strong>Total debt</strong> is everything you borrowed, with interest, in dollars.</li>
+</ul>
+<p>The threshold is not the same as the maximum LTV (how much you can borrow). The LTV is lower on purpose, so a position that has just been opened at the limit is not already at risk.</p>
+
+<h2>A worked example</h2>
+<p>Suppose you have <strong>1.5 WBTC</strong> as collateral with BTC at $90,000, a liquidation threshold of 78%, and <strong>36,000 USDC</strong> of debt.</p>
+<table class="calc">
+  <tbody>
+    <tr><th scope="row">Collateral</th><td>1.5 × $90,000 = $135,000</td></tr>
+    <tr><th scope="row">Weighted by the threshold</th><td>$135,000 × 0.78 = $105,300</td></tr>
+    <tr><th scope="row">Debt</th><td>$36,000</td></tr>
+    <tr class="total"><th scope="row">Health factor</th><td>$105,300 ÷ $36,000 = <strong>2.93</strong></td></tr>
+  </tbody>
+</table>
+
+<h2>Your liquidation price</h2>
+<p>With a single collateral asset and stablecoin debt, the price at which the health factor hits 1 is:</p>
+<p class="formula">Liquidation price = debt ÷ (collateral quantity × liquidation threshold)</p>
+<p>In the example: $36,000 ÷ (1.5 × 0.78) = <strong>about $30,800</strong>. BTC would have to fall about 66% for the position to be liquidated. A handy shortcut: with stablecoin debt, the price can fall by <strong>1 − 1 ÷ HF</strong> before liquidation. A health factor of 2 survives a 50% drop; 1.5 survives 33%; 1.2 only 17%.</p>
+<p>Keep in mind that the debt keeps growing with interest, so the liquidation price slowly rises even if you do nothing.</p>
+
+<h2>What liquidation actually costs</h2>
+<p>When the health factor goes below 1, a liquidator repays part of your debt and receives the same value of your collateral <strong>plus a bonus</strong>, usually between about 4% and 10% depending on the asset. You keep the rest of the position, but the bonus is a real loss, and liquidations tend to happen in fast markets, when several positions are liquidated at once.</p>
+
+<h2>Check before you act</h2>
+<p>Most liquidations are not caused by a price drop alone, but by a move that lowered the health factor right before one: withdrawing collateral, borrowing a bit more, or swapping collateral for a riskier asset. Before any of these, recalculate:</p>
+<ul>
+  <li><strong>Withdrawing collateral:</strong> withdrawing 0.4 WBTC in the example leaves 1.1 WBTC, and the health factor drops from 2.93 to (1.1 × $90,000 × 0.78) ÷ $36,000 = <strong>2.15</strong>. The liquidation price rises from about $30,800 to about $42,000.</li>
+  <li><strong>Borrowing more:</strong> each extra dollar of debt lowers the health factor in proportion. Borrowing another $10,000 takes it from 2.93 to 2.29.</li>
+  <li><strong>Stablecoin debt vs. volatile debt:</strong> if you borrowed ETH against BTC, the health factor moves with the BTC/ETH ratio, not with the dollar price.</li>
+</ul>
+
+<h2>A routine that works</h2>
+<ul>
+  <li>Pick a floor that matches how often you look at the position. Someone who checks daily may live with 1.5; someone who checks once a month needs much more.</li>
+  <li>Set an alert above that floor, so you have time to add collateral or repay before it gets tight.</li>
+  <li>Keep some stablecoins or collateral outside Aave as a reserve for a repay during a crash.</li>
+  <li>Simulate every withdrawal and every new borrow before signing it.</li>
+</ul>
+
+<h2>How Urutau helps</h2>
+<p>Urutau reads the health factor, LTV and positions of your Aave V3 accounts from the public address, on 11 networks, and shows the lowest health factor in the menu bar or system tray. It alerts you when the health factor falls below a level you choose (1.5 by default), and its withdrawal simulator shows the projected health factor before you move anything. It is read-only: it never asks for a private key or a wallet connection.</p>

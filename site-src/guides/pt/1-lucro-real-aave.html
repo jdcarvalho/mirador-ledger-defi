@@ -1,0 +1,64 @@
+<!-- {"id": "aave-profit", "slug": "lucro-real-aave", "title": "Como medir o lucro real de uma posição alavancada na Aave", "description": "O patrimônio líquido no painel da Aave não é o seu lucro. Separe capital próprio, alavancagem e gastos, e compare a posição com simplesmente segurar os ativos.", "date": "2026-12-08"} -->
+<p>Abra o app da Aave e você vê depósitos, empréstimos e um patrimônio líquido. Nenhum deles responde à pergunta que importa: <strong>depois de todos os loops, empréstimos e retiradas, essa posição me deu lucro? E ganhou de simplesmente segurar os ativos?</strong></p>
+<p>Este guia mostra um método simples que funciona em qualquer posição na Aave V3, com um exemplo que dá para acompanhar no papel.</p>
+
+<h2>Por que os números do painel enganam</h2>
+<ul>
+  <li><strong>O depósito inclui dinheiro emprestado.</strong> Se você pegou stablecoins emprestadas, comprou mais colateral e depositou (um loop de alavancagem), parte do depósito nunca foi sua.</li>
+  <li><strong>O patrimônio líquido esquece o que você retirou.</strong> Se você pegou emprestado para pagar algo da vida real, o patrimônio cai, mesmo que você tenha tirado valor da posição.</li>
+  <li><strong>O dólar esconde a comparação de verdade.</strong> Uma posição em BTC que subiu 40% em dólar pode ter perdido para quem só guardou o mesmo BTC numa carteira fria.</li>
+</ul>
+
+<h2>Classifique cada evento</h2>
+<p>A solução é dar a cada evento do histórico da posição um de três papéis:</p>
+<ul>
+  <li><strong>Capital próprio:</strong> dinheiro que saiu do seu bolso, como o primeiro depósito ou um pagamento de dívida feito com dinheiro novo.</li>
+  <li><strong>Alavancagem:</strong> dinheiro emprestado que voltou para a posição, como um empréstimo usado para comprar e depositar mais colateral, ou um pagamento feito com a própria posição.</li>
+  <li><strong>Gasto (retirada):</strong> valor que saiu da posição para a sua vida, como um empréstimo gasto fora da Aave ou um saque para a sua carteira.</li>
+</ul>
+<p>Com isso, o resultado cabe numa linha:</p>
+<p class="formula">Resultado = valor da posição hoje + o que você retirou − capital próprio que você colocou</p>
+<p>Aqui “valor da posição” é o colateral menos a dívida, já com juros.</p>
+
+<h2>Um exemplo</h2>
+<p>Suponha que você fez isto, com o BTC a US$ 60.000:</p>
+<ol>
+  <li>Depositou <strong>1 WBTC</strong> das suas economias. <em>Capital próprio.</em></li>
+  <li>Pegou <strong>30.000 USDC</strong> emprestados, comprou 0,5 WBTC e depositou. <em>Alavancagem.</em></li>
+  <li>Pegou <strong>5.000 USDC</strong> emprestados para pagar uma viagem. <em>Gasto.</em></li>
+</ol>
+<p>Meses depois, o BTC está a US$ 90.000 e a dívida, com juros, é de 36.000 USDC.</p>
+<table class="calc">
+  <tbody>
+    <tr><th scope="row">Colateral</th><td>1,5 WBTC × US$ 90.000 = US$ 135.000</td></tr>
+    <tr><th scope="row">Dívida</th><td>US$ 36.000</td></tr>
+    <tr><th scope="row">Valor da posição</th><td>US$ 99.000</td></tr>
+    <tr><th scope="row">Retirado (a viagem)</th><td>US$ 5.000</td></tr>
+    <tr><th scope="row">Capital próprio colocado</th><td>US$ 60.000</td></tr>
+    <tr class="total"><th scope="row">Resultado em dólar</th><td>US$ 99.000 + US$ 5.000 − US$ 60.000 = <strong>+US$ 44.000</strong></td></tr>
+  </tbody>
+</table>
+<p>Parece ótimo, mas quase tudo isso é só o BTC subindo. A pergunta justa é como a posição se saiu <strong>contra segurar o 1 BTC</strong> com que você começou.</p>
+
+<h2>Meça no ativo que você colocou</h2>
+<p>Converta tudo para BTC. Você colocou <strong>1 BTC</strong>. A viagem custou US$ 5.000 quando o BTC estava a US$ 60.000, o que dá cerca de <strong>0,083 BTC</strong> retirados. Hoje a posição vale US$ 99.000 ÷ US$ 90.000 = <strong>1,1 BTC</strong>.</p>
+<p class="formula">Resultado em BTC = 1,1 + 0,083 − 1 = <strong>+0,183 BTC (+18,3%)</strong></p>
+<p>Ou seja, a alavancagem valeu a pena: além da alta do BTC, a posição rendeu cerca de 0,18 BTC a mais do que só segurar, e ainda pagou uma viagem. Se o BTC tivesse caído, a mesma conta mostraria quanto a alavancagem custou, em BTC, que é o número que interessa a quem acumula no longo prazo.</p>
+
+<h2>Capital em risco, lucro realizado e não realizado</h2>
+<p>Mais dois números ajudam a decidir o próximo passo:</p>
+<ul>
+  <li><strong>Capital em risco</strong> é o capital próprio que você ainda não recuperou: 1 − 0,083 = 0,917 BTC. Se a posição fosse liquidada amanhã, é isso que você poderia perder.</li>
+  <li><strong>Lucro realizado</strong> só existe depois que você retirou mais do que colocou. Até lá, cada retirada primeiro devolve o seu capital. Aqui ainda não há nada realizado; os 0,183 BTC são lucro não realizado.</li>
+</ul>
+<p>Isso também mostra como ler uma retirada: as primeiras recuperam capital, e só o que vem depois é lucro. Sacar para a carteira fria enquanto ainda há capital em risco é reduzir risco, não embolsar ganho.</p>
+
+<h2>O que faz os números escorregarem</h2>
+<ul>
+  <li><strong>Juros:</strong> os juros do depósito aumentam o colateral e os do empréstimo aumentam a dívida. Use sempre os saldos atuais na blockchain, não os valores que você digitou.</li>
+  <li><strong>Histórico incompleto:</strong> posições antigas ou movidas entre redes podem ter lacunas. Concilie os saldos calculados com os da blockchain e registre um ajuste para a diferença.</li>
+  <li><strong>Preço na data:</strong> avalie cada depósito de capital próprio e cada gasto pelo preço do dia em que aconteceu, não pelo de hoje.</li>
+</ul>
+
+<h2>Sem planilha</h2>
+<p>O Urutau faz isso por você. Adicione o endereço público (ou nome ENS) da conta, somente leitura, e ele importa o histórico da Aave V3 de 11 redes. Você classifica cada evento uma vez, e ele mostra o resultado sobre o capital próprio em BTC, ETH e USD, quanto do capital já foi recuperado, quanto ainda está em risco, e o lucro realizado e não realizado. Ele nunca pede chave privada nem conexão de carteira, e tudo fica no seu computador.</p>

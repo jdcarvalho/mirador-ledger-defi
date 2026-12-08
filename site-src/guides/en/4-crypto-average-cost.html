@@ -1,0 +1,55 @@
+<!-- {"id": "average-cost", "slug": "crypto-average-cost", "title": "How to calculate the average cost of your crypto, and real profit and loss", "description": "The weighted average cost formula, how fees, sells and transfers affect it, and how to split realized and unrealized profit, with a worked example.", "date": "2026-12-08"} -->
+<p>If you bought the same coin more than once, at different prices, “how much am I up?” depends on one number: your <strong>average cost</strong>. This guide shows how to calculate it, how sells, fees and transfers change it, and how to separate profit you have already made from profit that is still on paper.</p>
+
+<h2>The formula</h2>
+<p class="formula">Average cost = total paid (fees included) ÷ quantity bought</p>
+<p>After each new buy, the average is recalculated with everything you still hold:</p>
+<p class="formula">New average = (quantity held × current average + quantity bought × price paid + fee) ÷ (quantity held + quantity bought)</p>
+
+<h2>A worked example</h2>
+<table class="calc">
+  <thead>
+    <tr><th scope="col">Step</th><th scope="col">Quantity</th><th scope="col">Total cost</th><th scope="col">Average cost</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Buy 0.10 BTC at $60,000</td><td>0.10</td><td>$6,000</td><td>$60,000</td></tr>
+    <tr><td>Buy 0.05 BTC at $80,000</td><td>0.15</td><td>$10,000</td><td>$66,667</td></tr>
+    <tr><td>Sell 0.05 BTC at $90,000</td><td>0.10</td><td>$6,667</td><td>$66,667</td></tr>
+  </tbody>
+</table>
+<p>Fees are left out here to keep the numbers round; in practice, add each buy's fee to its cost.</p>
+
+<h2>What a sell does</h2>
+<p>A sell <strong>does not change the average cost</strong> of what is left. It takes out a slice of the cost, in proportion to the quantity sold, and turns the difference into realized profit or loss:</p>
+<ul>
+  <li>Proceeds: 0.05 × $90,000 = $4,500 (minus the sell fee, if any).</li>
+  <li>Cost of the slice sold: 0.05 × $66,667 = $3,333.</li>
+  <li><strong>Realized profit: $4,500 − $3,333 = $1,167.</strong></li>
+</ul>
+
+<h2>Realized and unrealized profit</h2>
+<p>With BTC at $90,000, the 0.10 BTC you still hold are worth $9,000 against a cost of $6,667:</p>
+<ul>
+  <li><strong>Unrealized profit:</strong> $9,000 − $6,667 = <strong>$2,333</strong>. It moves with the price and only becomes real when you sell.</li>
+  <li><strong>Realized profit:</strong> <strong>$1,167</strong>, locked in by the sell.</li>
+  <li><strong>Total:</strong> $3,500, which matches what you have plus what you received ($9,000 + $4,500) minus everything you paid ($10,000).</li>
+</ul>
+
+<h2>Transfers and fees</h2>
+<ul>
+  <li><strong>Moving coins between your own wallets</strong> (an exchange to a cold wallet, for example) is not a sell. The cost travels with the coins and the average stays the same.</li>
+  <li><strong>The network fee of a transfer</strong> is paid in the coin itself, so you end up with slightly less of it. Treat that as a small realized loss rather than a change in the average.</li>
+  <li><strong>Buy fees</strong> are part of the cost, and <strong>sell fees</strong> reduce what you received.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Recalculating the average after a sell.</strong> Only buys (and incoming transfers with a cost) change it.</li>
+  <li><strong>Mixing currencies.</strong> If you buy in your local currency and think in dollars, pick one cost currency and convert at the rate of each day.</li>
+  <li><strong>Forgetting old buys.</strong> A missing purchase makes the average wrong forever. When you don't know the price paid, record an estimate and mark it as one.</li>
+  <li><strong>Counting the same coin twice</strong> when it moves between wallets: record the transfer as one movement out and one in.</li>
+</ul>
+<p>Tax rules differ by country, and some require a specific method. Use this guide to understand your position, and check with an accountant for your tax return.</p>
+
+<h2>Doing it automatically</h2>
+<p>Urutau records buys, sells and transfers per wallet and recalculates the average cost on every edit, with fees included and transfers keeping their cost. It shows realized and unrealized P&amp;L in your base currency, in US dollars, BTC or ETH. If you leave the price blank, it uses a market estimate and marks the cost as estimated. Everything stays on your computer, with no account.</p>
