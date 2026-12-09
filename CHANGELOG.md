@@ -6,6 +6,13 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
 
 ## [Unreleased]
 
+## [1.16.1] — 2026-12-09
+
+### Fixed
+- Editing a transaction and switching the price currency to USDT no longer crashes the interface:
+  values in non-ISO units (stablecoins) are now shown as "1.234,56 USDT" instead of making
+  `Intl.NumberFormat` throw.
+
 ## [1.16.0] — 2026-12-09
 
 ### Added
