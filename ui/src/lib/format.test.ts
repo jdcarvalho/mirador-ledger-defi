@@ -31,6 +31,12 @@ describe("fiat formatting", () => {
   it("keeps significant digits for tiny prices", () => {
     expect(nbsp(formatPrice("0.00001234", "USD", "en"))).toBe("$0.00001234");
   });
+  it("does not throw for non-ISO units like USDT (falls back to ticker)", () => {
+    expect(nbsp(formatFiat("1234.5", "USDT", "pt-BR"))).toBe("1.234,50 USDT");
+    expect(nbsp(formatPrice("0.5", "USDT", "en"))).toBe("0.5 USDT");
+    expect(nbsp(formatPrice("65000", "USDT", "en"))).toBe("65,000.00 USDT");
+    expect(nbsp(formatSignedFiat("-10", "USDT", "en"))).toBe("▼ −10 USDT");
+  });
 });
 
 describe("crypto formatting", () => {

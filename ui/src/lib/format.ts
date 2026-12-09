@@ -27,6 +27,16 @@ function fmt(f: Intl.NumberFormat, v: string | number): string {
   return f.format(v as unknown as number);
 }
 
+/** Intl only accepts well-formed ISO 4217 codes (3 letters); "USDT" would throw a RangeError. */
+function isIsoCode(code: string): boolean {
+  return /^[A-Za-z]{3}$/.test(code);
+}
+
+/** Fallback for non-ISO units (stablecoins etc.): "1.234,56 USDT". */
+function withTicker(f: Intl.NumberFormat, v: string | number, unit: string): string {
+  return `${fmt(f, v)} ${unit}`;
+}
+
 const MINUS = "−";
 const fixMinus = (s: string) => s.replace(/^-/, MINUS).replace(/(\s|^)-/, `$1${MINUS}`);
 
@@ -37,6 +47,9 @@ export function maskIf(privacy: boolean, text: string): string {
 /** R$ 1.234,56 */
 export function formatFiat(v: Num, currency: string, locale: string): string {
   if (v === null || v === undefined || v === "") return "—";
+  if (!isIsoCode(currency)) {
+    return fixMinus(withTicker(nf(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }), v, currency));
+  }
   return fixMinus(
     fmt(nf(locale, { style: "currency", currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }), v),
   );
@@ -47,6 +60,11 @@ export function formatPrice(v: Num, currency: string, locale: string): string {
   if (v === null || v === undefined || v === "") return "—";
   const small = typeof v === "string" ? /^-?0\.0/.test(v) || /^-?0\.\d/.test(v) : Math.abs(v) < 1;
   if (!small) return formatFiat(v, currency, locale);
+  if (!isIsoCode(currency)) {
+    return fixMinus(
+      withTicker(nf(locale, { minimumFractionDigits: 2, maximumSignificantDigits: 6 }), v, currency),
+    );
+  }
   return fixMinus(
     fmt(
       nf(locale, { style: "currency", currency, minimumFractionDigits: 2, maximumSignificantDigits: 6 }),
@@ -95,6 +113,7 @@ export function formatPct(v: Num, locale: string, decimals = 2): string {
 /** "▲ +R$ 10,00" for P&L and 24h change values. */
 export function formatSignedFiat(v: Num, currency: string, locale: string): string {
   if (v === null || v === undefined || v === "") return "—";
+  if (!isIsoCode(currency)) return formatSignedUnit(v, currency, locale);
   const d = direction(v);
   const body = fmt(
     nf(locale, {
@@ -128,6 +147,9 @@ export function formatUnit(v: Num, unit: string, locale: string): string {
 /** Compact market cap: R$ 1,2 tri. */
 export function formatCompact(v: Num, currency: string, locale: string): string {
   if (v === null || v === undefined || v === "") return "—";
+  if (!isIsoCode(currency)) {
+    return withTicker(nf(locale, { notation: "compact", maximumFractionDigits: 2 }), v, currency);
+  }
   return fmt(nf(locale, { style: "currency", currency, notation: "compact", maximumFractionDigits: 2 }), v);
 }
 
