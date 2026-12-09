@@ -331,6 +331,11 @@ const ptBR = {
   update: {
     available: "Urutau {{version}} está disponível.",
     current: "Você usa a {{version}}.",
+    install: "Atualizar agora",
+    downloading: "Baixando a atualização…",
+    downloadingPct: "Baixando a atualização… {{pct}}%",
+    restarting: "Instalando e reiniciando…",
+    installFailed: "Não deu para atualizar automaticamente. Use Baixar para pegar o instalador.",
     download: "Baixar",
     whatsNew: "Novidades",
     later: "Agora não",

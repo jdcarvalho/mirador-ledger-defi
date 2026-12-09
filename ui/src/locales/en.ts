@@ -336,6 +336,11 @@ const en: Shape<Messages> = {
   update: {
     available: "Urutau {{version}} is available.",
     current: "You have {{version}}.",
+    install: "Update now",
+    downloading: "Downloading the update…",
+    downloadingPct: "Downloading the update… {{pct}}%",
+    restarting: "Installing and restarting…",
+    installFailed: "Couldn't update automatically. Use Download to get the installer.",
     download: "Download",
     whatsNew: "What's new",
     later: "Not now",
