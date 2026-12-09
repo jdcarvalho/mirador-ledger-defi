@@ -48,9 +48,24 @@ pub async fn check_for_update(
         return Ok(None);
     }
     let current = app.package_info().version.to_string();
-    crate::updates::check(&current, force)
+    let info = crate::updates::check(&current, force)
         .await
-        .map_err(|e| CmdError::new("update_check_failed", e))
+        .map_err(|e| CmdError::new("update_check_failed", e))?;
+    let supported = crate::updates::self_update_supported();
+    Ok(info.map(|mut i| {
+        i.can_install &= supported;
+        i
+    }))
+}
+
+/// Downloads, verifies and installs the newer release, then restarts the app. Only runs when the
+/// person clicks "Update now"; progress arrives as `update-progress` events.
+#[tauri::command]
+pub async fn install_update(app: AppHandle) -> CmdResult<()> {
+    crate::updates::install(&app)
+        .await
+        .map_err(|e| CmdError::new("update_install_failed", e))?;
+    app.restart()
 }
 
 /// Opens one of the project's pages (release notes, download page) in the default browser.

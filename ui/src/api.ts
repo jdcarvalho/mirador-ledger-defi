@@ -108,6 +108,8 @@ export const api = {
 
   // Updates: latest published release newer than this app (null when up to date or turned off).
   checkForUpdate: (force: boolean) => invoke<UpdateInfo | null>("check_for_update", { force }),
+  /** Downloads, verifies and installs the newer release, then restarts (only when `canInstall`). */
+  installUpdate: () => invoke<void>("install_update"),
   /** Opens one of the project's pages (repository, release notes, download page) in the browser. */
   openExternal: (url: string) => invoke<void>("open_external", { url }),
 };
@@ -116,5 +118,6 @@ export const api = {
 //   "quotes-updated"   payload: RefreshResult   (manual, automatic or tray refresh)
 //   "defi-synced"      payload: { accountId: string, result: SyncResult }
 //   "rebalance-suggested" payload: { walletId: string }
+//   "update-progress"  payload: { downloaded: number, total: number | null } (bytes, while installing an update)
 //   "menu"             payload: "new-wallet" | "new-transaction" | "refresh" | "export" | "import" | "preferences" | "privacy" | "donate"
 //   "open-file"        payload: string (path of a .json opened by double-click / drag; UI shows the import sheet)

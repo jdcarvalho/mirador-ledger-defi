@@ -18,6 +18,11 @@ pub struct UpdateInfo {
     pub published_at: Option<String>,
     /// Release notes (Markdown).
     pub notes: String,
+    /// The app can download and install this release itself: the release ships the signed updater
+    /// packages (`latest.json`) and this install is one the updater can replace (macOS, Windows,
+    /// Linux AppImage). Otherwise the UI only offers the download page.
+    #[serde(default)]
+    pub can_install: bool,
 }
 
 /// `1.2.3`, `v1.2.3` or `1.2.3-beta.1` → (1, 2, 3). Pre-release and build suffixes are ignored:

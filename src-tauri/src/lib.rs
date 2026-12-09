@@ -226,6 +226,7 @@ pub fn run() {
             commands::take_pending_file,
             commands::log_ui_error,
             commands::check_for_update,
+            commands::install_update,
             commands::open_external,
             commands::fetch_quote,
             commands::create_wallet,

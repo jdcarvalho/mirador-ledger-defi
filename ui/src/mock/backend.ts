@@ -1133,8 +1133,18 @@ handlers.check_for_update = ({ force }) => {
         url: "https://github.com/jdcarvalho/urutau-ledger-defi/releases/tag/v1.14.0",
         publishedAt: "2026-12-20T12:00:00Z",
         notes: "### Added\n- Sample release notes",
+        canInstall: on !== "download-only",
       }
     : null;
+};
+// localStorage.mockUpdateFail = "1" makes the install fail (e.g. a bad signature).
+export const installedUpdates: string[] = [];
+handlers.install_update = async () => {
+  emitLocal("update-progress", { downloaded: 512 * 1024, total: 1024 * 1024 });
+  await new Promise((r) => setTimeout(r, 10));
+  if (typeof localStorage !== "undefined" && localStorage.getItem("mockUpdateFail")) fail("update_install_failed");
+  emitLocal("update-progress", { downloaded: 1024 * 1024, total: 1024 * 1024 });
+  installedUpdates.push("1.14.0");
 };
 export const openedUrls: string[] = [];
 handlers.open_external = ({ url }) => {
@@ -1145,7 +1155,7 @@ export async function mockInvoke(cmd: string, args: Args): Promise<unknown> {
   const h = handlers[cmd];
   if (!h) throw { code: "unknown", message: `mock: unknown command ${cmd}`, field: null };
   await new Promise((r) => setTimeout(r, cmd === "refresh_quotes" || cmd === "sync_defi" ? 350 : 0));
-  return clone(h(args) ?? null);
+  return clone((await h(args)) ?? null);
 }
 
 export const mockCommands = Object.keys(handlers);

@@ -1,7 +1,13 @@
 import { isTauri } from "./invoke";
 
 export type BackendEvent =
-  "quotes-updated" | "defi-synced" | "rebalance-suggested" | "menu" | "open-file" | "app-locked";
+  | "quotes-updated"
+  | "defi-synced"
+  | "rebalance-suggested"
+  | "menu"
+  | "open-file"
+  | "app-locked"
+  | "update-progress";
 
 type Handler<T> = (payload: T) => void;
 

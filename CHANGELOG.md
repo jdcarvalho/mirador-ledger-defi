@@ -6,13 +6,20 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
 
 ## [Unreleased]
 
+## [1.16.0] — 2026-12-09
+
 ### Added
 - Website: frequently asked questions (with FAQPage structured data), four guides in English and
   Portuguese (real profit on Aave, health factor, private portfolio tracking, average cost), and a
   "Support Urutau" section with the donation addresses, QR codes and copy buttons. The sitemap and
   `llms.txt` list the new pages.
-- Automatic updates: the updater public key is now set, so releases built with the signing key
-  ship the updater packages and `latest.json`, and the app can update itself.
+- Automatic updates: the new-version banner gains **Update now**, which downloads the release,
+  checks its signature against the updater public key (now set), installs it and restarts the app,
+  with download progress on the banner. It appears only when the release ships the signed updater
+  packages (`latest.json`) and the install can replace itself (macOS, Windows, Linux AppImage);
+  otherwise, or if installing fails, the banner keeps offering the download page. Nothing is
+  installed without a click. Versions up to 1.15.1 don't have the updater, so they still need one
+  manual download.
 
 ### Changed
 - The download page, README and release notes explain that SmartScreen or an antivirus may warn

@@ -23,4 +23,10 @@ publishedAt: string | null,
 /**
  * Release notes (Markdown).
  */
-notes: string, };
+notes: string, 
+/**
+ * The app can download and install this release itself: the release ships the signed updater
+ * packages (`latest.json`) and this install is one the updater can replace (macOS, Windows,
+ * Linux AppImage). Otherwise the UI only offers the download page.
+ */
+canInstall: boolean, };
