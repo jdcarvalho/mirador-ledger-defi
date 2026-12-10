@@ -52,7 +52,6 @@ const en: Shape<Messages> = {
     lock: "Lock now",
     newTransaction: "New transaction",
     import: "Import",
-    importCmc: "Import CMC",
     export: "Export",
   },
   refresh: {

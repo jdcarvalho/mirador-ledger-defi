@@ -48,7 +48,6 @@ const ptBR = {
     lock: "Bloquear agora",
     newTransaction: "Nova transação",
     import: "Importar",
-    importCmc: "Importar CMC",
     export: "Exportar",
   },
   refresh: {

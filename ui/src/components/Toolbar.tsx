@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api } from "../api";
 import { minutesSince } from "../lib/format";
@@ -37,22 +37,10 @@ export function Toolbar() {
             + {t("toolbar.newTransaction")}
           </button>
         )}
-        <button
-          className="btn ghost"
-          onClick={() => openDialog({ kind: "import", path: null })}
-          title={`${MOD}O`}
-        >
-          {t("toolbar.import")}
-        </button>
-        {state && state.wallets.length > 0 && (
-          <button
-            className="btn ghost"
-            onClick={() => openDialog({ kind: "cmc", walletId })}
-            title={t("cmc.title")}
-          >
-            {t("toolbar.importCmc")}
-          </button>
-        )}
+        <ImportMenu
+          onUrutau={() => openDialog({ kind: "import", path: null })}
+          onCmc={() => openDialog({ kind: "cmc", walletId })}
+        />
         <button className="btn ghost" onClick={() => openDialog({ kind: "export" })} title={`${MOD}E`}>
           {t("toolbar.export")}
         </button>
@@ -91,5 +79,53 @@ export function Toolbar() {
         </button>
       </div>
     </header>
+  );
+}
+
+/** "Importar ▾": Urutau backup (JSON) or CoinMarketCap transaction history (CSV). */
+function ImportMenu({ onUrutau, onCmc }: { onUrutau: () => void; onCmc: () => void }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  const pick = (f: () => void) => () => {
+    setOpen(false);
+    f();
+  };
+  return (
+    <div className="menu-wrap" ref={ref}>
+      <button
+        className="btn ghost"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        {t("toolbar.import")} <span aria-hidden="true">▾</span>
+      </button>
+      {open && (
+        <div className="menu" role="menu">
+          <button role="menuitem" autoFocus onClick={pick(onUrutau)}>
+            <span>Urutau</span>
+            <span className="muted small">JSON · {MOD}O</span>
+          </button>
+          <button role="menuitem" onClick={pick(onCmc)}>
+            <span>CoinMarketCap</span>
+            <span className="muted small">CSV</span>
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
