@@ -105,6 +105,7 @@ function position(assetId: string): PositionStats {
   let lev = "0";
   let est = false;
   let oversold = false;
+  const txPnl: PositionStats["txPnl"] = [];
   for (const t of txs) {
     const rate = fx(t.priceCurrency, base) ?? "1";
     const price = t.unitPrice ? D.mul(t.unitPrice, rate) : null;
@@ -114,6 +115,7 @@ function position(assetId: string): PositionStats {
       t.type === "buy" || t.type === "transfer_in" || (t.type === "adjustment" && D.sign(t.quantity) > 0);
     if (inbound) {
       cost = D.add(cost, D.add(D.mul(t.quantity, price ?? "0"), fee));
+      txPnl.push({ txId: t.id, cost: price ? D.add(D.mul(t.quantity, price), fee) : null, realized: null });
       qty = D.add(qty, t.quantity);
       if (t.fundingSource === "own") own = D.add(own, t.quantity);
       else lev = D.add(lev, t.quantity);
@@ -124,7 +126,9 @@ function position(assetId: string): PositionStats {
         out = qty;
       }
       const avg = D.sign(qty) === 0 ? "0" : D.div(cost, qty)!;
-      if (t.type === "sell" && price) realized = D.add(realized, D.sub(D.mul(out, D.sub(price, avg)), fee));
+      const r = t.type === "sell" && price ? D.sub(D.mul(out, D.sub(price, avg)), fee) : null;
+      if (r) realized = D.add(realized, r);
+      txPnl.push({ txId: t.id, cost: r ? D.mul(out, avg) : null, realized: r });
       const before = qty;
       qty = D.sub(qty, out);
       cost = D.sign(qty) === 0 ? "0" : D.mul(qty, avg);
@@ -146,6 +150,7 @@ function position(assetId: string): PositionStats {
     hasEstimates: est,
     incomplete: false,
     oversold,
+    txPnl,
   };
 }
 
@@ -1142,7 +1147,8 @@ export const installedUpdates: string[] = [];
 handlers.install_update = async () => {
   emitLocal("update-progress", { downloaded: 512 * 1024, total: 1024 * 1024 });
   await new Promise((r) => setTimeout(r, 10));
-  if (typeof localStorage !== "undefined" && localStorage.getItem("mockUpdateFail")) fail("update_install_failed");
+  if (typeof localStorage !== "undefined" && localStorage.getItem("mockUpdateFail"))
+    fail("update_install_failed");
   emitLocal("update-progress", { downloaded: 1024 * 1024, total: 1024 * 1024 });
   installedUpdates.push("1.14.0");
 };

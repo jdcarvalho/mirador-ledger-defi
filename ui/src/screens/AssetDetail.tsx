@@ -5,11 +5,13 @@ import type { ChartPoint } from "../bindings/ChartPoint";
 import type { PositionRow } from "../bindings/PositionRow";
 import type { PositionStats } from "../bindings/PositionStats";
 import type { Transaction } from "../bindings/Transaction";
+import type { TxType } from "../bindings/TxType";
 import { AssetLogo } from "../components/AssetLogo";
 import { Change, Signed } from "../components/Change";
 import { EChart, cssVar, type EChartsOption } from "../components/EChart";
 import { errorText } from "../errors";
 import { confirmAction } from "../files";
+import * as D from "../lib/decimal";
 import { useApp, useFmt, type Route } from "../store";
 
 const RANGES = [
@@ -101,6 +103,27 @@ export function AssetDetail({ route }: { route: Extract<Route, { kind: "asset" }
       ],
     };
   }, [chart, f]);
+
+  // P&L of each transaction in the base currency: buys against the current price (open),
+  // sells against the average cost at the time of the sale (realized).
+  const txPnl = useMemo(() => {
+    const out = new Map<string, { value: string; pct: string | null; realized: boolean }>();
+    for (const tx of txs) {
+      const info = positions[tx.assetId]?.txPnl.find((x) => x.txId === tx.id);
+      if (!info) continue;
+      let value: string | null = null;
+      if (info.realized !== null) value = info.realized;
+      else if (info.cost !== null && row?.price) value = D.sub(D.mul(tx.quantity, row.price), info.cost);
+      if (value === null) continue;
+      const ratio = info.cost !== null && D.sign(info.cost) !== 0 ? D.div(value, info.cost) : null;
+      out.set(tx.id, {
+        value,
+        pct: ratio === null ? null : D.mul(ratio, "100"),
+        realized: info.realized !== null,
+      });
+    }
+    return out;
+  }, [txs, positions, row?.price]);
 
   const removeTx = async (tx: Transaction) => {
     if (!(await confirmAction(t("tx.deleteConfirm")))) return;
@@ -265,7 +288,7 @@ export function AssetDetail({ route }: { route: Extract<Route, { kind: "asset" }
                 <th>{t("asset.wallet")}</th>
                 <th className="num">{t("tx.quantity")}</th>
                 <th className="num">{t("tx.unitPrice")}</th>
-                <th className="num">{t("tx.fee")}</th>
+                <th className="num">{t("asset.txPnl")}</th>
                 <th>{t("asset.funding")}</th>
                 <th>{t("tx.note")}</th>
                 <th />
@@ -273,24 +296,41 @@ export function AssetDetail({ route }: { route: Extract<Route, { kind: "asset" }
             </thead>
             <tbody>
               {txs.map((tx) => (
-                <tr key={tx.id}>
+                <tr key={tx.id} className={`tx-row tx-${txDirection(tx.type)}`}>
                   <td>{f.date(tx.date)}</td>
                   <td>
-                    {t(`tx.types.${tx.type}`)}
+                    <span className={`tx-type tx-${txDirection(tx.type)}`}>
+                      <span className="tx-arrow" aria-hidden="true">
+                        {TX_ARROW[txDirection(tx.type)]}
+                      </span>
+                      {t(`tx.types.${tx.type}`)}
+                    </span>
                     {tx.origin && tx.origin !== "manual" && (
                       <span className="badge subtle">{t(`tx.origin.${tx.origin}`)}</span>
                     )}
                   </td>
                   <td>{walletOf(tx.assetId)?.name}</td>
-                  <td className="num">{f.crypto(tx.quantity)}</td>
+                  <td className={`num tx-qty tx-${txDirection(tx.type)}`}>
+                    {TX_SIGN[txDirection(tx.type)]}
+                    {f.crypto(tx.quantity)}
+                  </td>
                   <td className="num">
                     {f.privacy ? "••••" : f.price(tx.unitPrice, tx.priceCurrency)}
                     {tx.priceSource === "market_estimate" && (
                       <span className="badge est">{t("table.estimated")}</span>
                     )}
                   </td>
-                  <td className="num">
-                    {tx.fee !== "0" ? `${f.crypto(tx.fee)} ${tx.feeCurrency ?? tx.priceCurrency}` : "—"}
+                  <td className="num tx-pnl">
+                    {(() => {
+                      const p = txPnl.get(tx.id);
+                      if (!p) return "—";
+                      return (
+                        <span title={t(p.realized ? "asset.txPnlRealized" : "asset.txPnlOpen")}>
+                          <Signed value={p.value}>{f.signedFiat(p.value)}</Signed>
+                          {p.pct !== null && <Change value={p.pct} className="small" />}
+                        </span>
+                      );
+                    })()}
                   </td>
                   <td>
                     <span className={`chip-static ${tx.fundingSource}`}>{t(`tx.${tx.fundingSource}`)}</span>
@@ -323,3 +363,15 @@ export function AssetDetail({ route }: { route: Extract<Route, { kind: "asset" }
     </div>
   );
 }
+
+type TxDirection = "in" | "out" | "neutral";
+
+/** Buys and incoming transfers add to the position; sells and outgoing transfers remove from it. */
+function txDirection(type: TxType): TxDirection {
+  if (type === "buy" || type === "transfer_in") return "in";
+  if (type === "sell" || type === "transfer_out") return "out";
+  return "neutral";
+}
+
+const TX_ARROW: Record<TxDirection, string> = { in: "▲", out: "▼", neutral: "•" };
+const TX_SIGN: Record<TxDirection, string> = { in: "+", out: "−", neutral: "" };

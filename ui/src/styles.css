@@ -1669,3 +1669,51 @@ table.mini {
   gap: 8px 10px;
   margin-top: 8px;
 }
+
+/* Transactions table: buys/incoming in green, sells/outgoing in red, at a glance. */
+.txs tr.tx-row td:first-child {
+  box-shadow: inset 3px 0 0 var(--tx-color, transparent);
+}
+.tx-in {
+  --tx-color: var(--up);
+}
+.tx-out {
+  --tx-color: var(--down);
+}
+.tx-neutral {
+  --tx-color: var(--muted);
+}
+.txs tr.tx-out td {
+  background: color-mix(in srgb, var(--down) 4%, transparent);
+}
+.tx-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: var(--tx-color);
+  background: color-mix(in srgb, var(--tx-color) 14%, transparent);
+  white-space: nowrap;
+}
+.tx-arrow {
+  font-size: 9px;
+}
+.txs td.tx-qty {
+  color: var(--tx-color);
+  font-weight: 600;
+}
+.txs td.tx-qty.tx-neutral {
+  color: inherit;
+  font-weight: inherit;
+}
+.txs td.tx-pnl {
+  white-space: nowrap;
+}
+.txs td.tx-pnl .chg.small {
+  display: block;
+  font-size: 11px;
+  margin-left: 0;
+}
