@@ -168,6 +168,9 @@ function renderPrimary(releases, id) {
   }
 }
 
+// Releases from the GitHub API, newest first.
+let data = [];
+
 // What the page shows now, so a language switch can render it again.
 let view = "loading";
 
