@@ -262,6 +262,56 @@ const en: Shape<Messages> = {
     backupNote: "An automatic backup is taken before importing (last 10 kept).",
     dropHint: "Drop the .json file to import",
   },
+  cmc: {
+    title: "Import from CoinMarketCap",
+    intro:
+      "In your CoinMarketCap portfolio, export the “transaction history” (CSV) and pick the file here. Buys and sells go into the chosen wallet; Urutau recomputes the average cost.",
+    wallet: "Destination wallet",
+    noWallet: "Create a wallet before importing.",
+    portfolio: "CoinMarketCap portfolio",
+    period: "Period",
+    ignored: "Skipped rows",
+    ignoredHint: "only buys and sells are imported",
+    token: "Token",
+    rows: "Buys / sells",
+    buysSells: "{{buys}} / {{sells}}",
+    net: "Net amount",
+    destination: "Destination in the wallet",
+    destinationFor: "Destination of {{symbol}}",
+    toExisting: "Existing asset: {{name}}",
+    toCoin: "New coin: {{name}} ({{symbol}}, {{rank}})",
+    searchCoin: "Search another coin…",
+    searchPlaceholder: "Name or symbol",
+    noResults: "No coin found",
+    toManual: "Create manual asset (price from the file)",
+    skip: "Don't import",
+    notInCatalog: "Not in Urutau's coin list: search by name or create a manual asset.",
+    ambiguous: "More than one coin uses this symbol: check it is the right one.",
+    duplicates: "{{count}} transaction(s) already exist in this asset and will be skipped.",
+    priceSpread: "Prices range from {{min}} to {{max}} in the file: check for a typo on CoinMarketCap.",
+    manualHint:
+      "Manual assets have no automatic quote: the price is the last one in the file and can be edited later.",
+    apply: "Import {{count}} transactions",
+    importing: "Importing…",
+    applied:
+      "Import done: {{count}} transaction(s), {{assets}} new asset(s), {{duplicates}} repeated skipped.",
+    line: "Line {{line}}",
+    issue: {
+      empty: "The file is empty.",
+      overview_file:
+        "This is the portfolio overview. Export the “transaction history” from CoinMarketCap and pick that file.",
+      not_history: "The file does not look like a CoinMarketCap transaction history.",
+      missing_column: "Required column missing",
+      bad_timezone: "Unrecognized time zone",
+      bad_currency: "Unrecognized currency",
+      bad_date: "Invalid date",
+      missing_token: "Blank token",
+      bad_number: "Invalid number",
+      bad_amount: "Amount must be greater than zero",
+      missing_price: "No price or total value",
+      no_transactions: "No buys or sells in the file.",
+    },
+  },
   prefs: {
     title: "Preferences",
     general: "General",
@@ -368,7 +418,8 @@ const en: Shape<Messages> = {
     evm: {
       name: "Ethereum and EVM networks",
       networks: "ETH, BNB, POL, USDC or USDT on Ethereum, Base, BNB Chain, Polygon or Arbitrum.",
-      warning: "Use only the networks listed. Do not send over Tron, Solana, Optimism or other networks: the funds may be lost.",
+      warning:
+        "Use only the networks listed. Do not send over Tron, Solana, Optimism or other networks: the funds may be lost.",
     },
   },
   defi: {
@@ -524,6 +575,10 @@ const en: Shape<Messages> = {
     enableFirst: "Turn the lock on in Preferences → Security to use ⌘L.",
   },
   errors: {
+    cmc: {
+      invalid_choice: "Pick a valid destination for {{field}}.",
+      invalid_file: "The CoinMarketCap file has errors: nothing was imported.",
+    },
     lock: {
       canceled: "Authentication canceled.",
       unavailable: "No system authentication available on this computer.",
@@ -621,6 +676,8 @@ const en: Shape<Messages> = {
       read_failed: "Could not read the file.",
       write_failed: "Could not write the file.",
       not_json: "Choose a .json file.",
+      not_csv: "Choose a .csv file.",
+      too_big: "File too large.",
       file: "Could not access the file.",
     },
   },

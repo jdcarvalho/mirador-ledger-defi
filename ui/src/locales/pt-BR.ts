@@ -258,6 +258,57 @@ const ptBR = {
     backupNote: "Um backup automático é feito antes de importar (últimos 10 mantidos).",
     dropHint: "Solte o arquivo .json para importar",
   },
+  cmc: {
+    title: "Importar da CoinMarketCap",
+    intro:
+      "No portfólio da CoinMarketCap, exporte o “histórico de transações” (CSV) e escolha o arquivo aqui. Compras e vendas entram na carteira escolhida; o custo médio é recalculado pelo Urutau.",
+    wallet: "Carteira de destino",
+    noWallet: "Crie uma carteira antes de importar.",
+    portfolio: "Portfólio na CoinMarketCap",
+    period: "Período",
+    ignored: "Linhas ignoradas",
+    ignoredHint: "só compras e vendas são importadas",
+    token: "Token",
+    rows: "Compras / vendas",
+    buysSells: "{{buys}} / {{sells}}",
+    net: "Saldo líquido",
+    destination: "Destino na carteira",
+    destinationFor: "Destino de {{symbol}}",
+    toExisting: "Ativo existente: {{name}}",
+    toCoin: "Nova moeda: {{name}} ({{symbol}}, {{rank}})",
+    searchCoin: "Procurar outra moeda…",
+    searchPlaceholder: "Nome ou símbolo",
+    noResults: "Nenhuma moeda encontrada",
+    toManual: "Criar ativo manual (preço do arquivo)",
+    skip: "Não importar",
+    notInCatalog: "Não está na lista de moedas do Urutau: procure pelo nome ou crie um ativo manual.",
+    ambiguous: "Há mais de uma moeda com este símbolo: confira se é a certa.",
+    duplicates: "{{count}} transação(ões) já existem neste ativo e serão puladas.",
+    priceSpread:
+      "Os preços variam de {{min}} a {{max}} no arquivo: confira se não há erro de digitação na CoinMarketCap.",
+    manualHint:
+      "Ativos manuais não têm cotação automática: o preço fica o da última transação do arquivo e pode ser editado depois.",
+    apply: "Importar {{count}} transações",
+    importing: "Importando…",
+    applied:
+      "Importação concluída: {{count}} transação(ões), {{assets}} ativo(s) novo(s), {{duplicates}} repetida(s) pulada(s).",
+    line: "Linha {{line}}",
+    issue: {
+      empty: "O arquivo está vazio.",
+      overview_file:
+        "Este é o resumo do portfólio. Exporte o “histórico de transações” da CoinMarketCap e escolha esse arquivo.",
+      not_history: "O arquivo não parece um histórico de transações da CoinMarketCap.",
+      missing_column: "Coluna obrigatória ausente",
+      bad_timezone: "Fuso horário não reconhecido",
+      bad_currency: "Moeda não reconhecida",
+      bad_date: "Data inválida",
+      missing_token: "Token em branco",
+      bad_number: "Número inválido",
+      bad_amount: "Quantidade deve ser maior que zero",
+      missing_price: "Sem preço nem valor total",
+      no_transactions: "Nenhuma compra ou venda no arquivo.",
+    },
+  },
   prefs: {
     title: "Preferências",
     general: "Geral",
@@ -363,7 +414,8 @@ const ptBR = {
     evm: {
       name: "Ethereum e redes EVM",
       networks: "ETH, BNB, POL, USDC ou USDT nas redes Ethereum, Base, BNB Chain, Polygon ou Arbitrum.",
-      warning: "Use só as redes listadas. Não envie por Tron, Solana, Optimism ou outras redes: o valor pode se perder.",
+      warning:
+        "Use só as redes listadas. Não envie por Tron, Solana, Optimism ou outras redes: o valor pode se perder.",
     },
   },
   defi: {
@@ -521,6 +573,10 @@ const ptBR = {
     enableFirst: "Ative o bloqueio em Preferências → Segurança para usar ⌘L.",
   },
   errors: {
+    cmc: {
+      invalid_choice: "Escolha um destino válido para {{field}}.",
+      invalid_file: "O arquivo da CoinMarketCap tem erros: nada foi importado.",
+    },
     lock: {
       canceled: "Autenticação cancelada.",
       unavailable: "Nenhuma autenticação do sistema disponível neste computador.",
@@ -618,6 +674,8 @@ const ptBR = {
       read_failed: "Não foi possível ler o arquivo.",
       write_failed: "Não foi possível gravar o arquivo.",
       not_json: "Escolha um arquivo .json.",
+      not_csv: "Escolha um arquivo .csv.",
+      too_big: "Arquivo grande demais.",
       file: "Erro ao acessar o arquivo.",
     },
   },

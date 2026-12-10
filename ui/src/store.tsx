@@ -48,6 +48,7 @@ export type Dialog =
   | { kind: "wallet"; wallet: Wallet | null }
   | { kind: "tx"; opts: TxSheetOptions }
   | { kind: "import"; path: string | null }
+  | { kind: "cmc"; walletId: string | null }
   | { kind: "export" }
   | { kind: "defi"; account: DefiAccount | null }
   | { kind: "donate" }
@@ -235,8 +236,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
 
   // Backend events (automatic refresh, tray, sync, rebalancing, menu, file open).
-  const latest = useRef({ refresh, describeRefresh, reload, settings, state, togglePrivacy, t });
-  latest.current = { refresh, describeRefresh, reload, settings, state, togglePrivacy, t };
+  const latest = useRef({ refresh, describeRefresh, reload, settings, state, togglePrivacy, t, route });
+  latest.current = { refresh, describeRefresh, reload, settings, state, togglePrivacy, t, route };
   useEffect(() => {
     const offs = [
       onBackendEvent<RefreshResult>("quotes-updated", (r) => {
@@ -257,7 +258,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         else if (m === "refresh") void latest.current.refresh();
         else if (m === "export") setDialog({ kind: "export" });
         else if (m === "import") setDialog({ kind: "import", path: null });
-        else if (m === "preferences") setRoute({ kind: "preferences" });
+        else if (m === "import-cmc") {
+          const r = latest.current.route;
+          setDialog({ kind: "cmc", walletId: r.kind === "portfolio" ? r.walletId : null });
+        } else if (m === "preferences") setRoute({ kind: "preferences" });
         else if (m === "privacy") latest.current.togglePrivacy();
         else if (m === "donate") setDialog({ kind: "donate" });
       }),

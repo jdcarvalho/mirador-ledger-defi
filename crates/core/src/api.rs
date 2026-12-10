@@ -382,3 +382,103 @@ pub struct ProjectWithdrawResult {
     pub projected: Option<Decimal>,
     pub below_alert: bool,
 }
+
+// ---------- CoinMarketCap import ----------
+
+/// Problem found in a CoinMarketCap CSV. `code` is an i18n key under `cmc.issue`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct CmcIssue {
+    /// 1-based line in the file (0 = the file as a whole).
+    pub line: u32,
+    pub column: Option<String>,
+    pub code: String,
+    /// Offending value, when there is one.
+    pub value: Option<String>,
+}
+
+/// Rows of a type the import does not handle (they are skipped).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct CmcIgnored {
+    pub kind: String,
+    pub count: u32,
+}
+
+/// One token of the file and where it could go in the chosen wallet.
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct CmcTokenPreview {
+    pub symbol: String,
+    pub buys: u32,
+    pub sells: u32,
+    /// Bought minus sold.
+    #[ts(type = "string")]
+    pub net_quantity: Decimal,
+    #[ts(type = "string")]
+    pub price_min: Decimal,
+    #[ts(type = "string")]
+    pub price_max: Decimal,
+    /// Asset with this symbol already in the wallet.
+    pub existing_asset_id: Option<Id>,
+    pub existing_asset_name: Option<String>,
+    /// Catalog coins with this exact symbol, highest market cap first.
+    pub candidates: Vec<crate::quote::CatalogCoin>,
+    /// Rows already present in the existing asset (skipped on import).
+    pub duplicates: u32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct CmcPreview {
+    pub valid: bool,
+    pub errors: Vec<CmcIssue>,
+    /// From the file name (`<portfolio>_with_transaction_history.csv`).
+    pub portfolio_name: Option<String>,
+    /// As written in the header, e.g. `UTC-3:00`.
+    pub utc_offset: String,
+    pub price_currency: String,
+    pub first_date: Option<DateTime<Utc>>,
+    pub last_date: Option<DateTime<Utc>>,
+    /// Buy and sell rows.
+    pub transactions: u32,
+    pub tokens: Vec<CmcTokenPreview>,
+    pub ignored: Vec<CmcIgnored>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum CmcTargetKind {
+    /// An asset already in the wallet (`asset_id`).
+    Existing,
+    /// A catalog coin (`coin_id`); reuses the wallet's asset of that coin if there is one.
+    Coin,
+    /// A new manual asset priced by the last price in the file.
+    Manual,
+    Skip,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct CmcChoice {
+    pub symbol: String,
+    pub target: CmcTargetKind,
+    pub asset_id: Option<Id>,
+    pub coin_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct CmcImportResult {
+    pub backup_path: String,
+    pub transactions: u32,
+    pub duplicates: u32,
+    pub assets_created: u32,
+}

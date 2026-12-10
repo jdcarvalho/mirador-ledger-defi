@@ -6,6 +6,17 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
 
 ## [Unreleased]
 
+### Added
+- **Import from CoinMarketCap**: the toolbar’s Import button is now a menu (Urutau · CoinMarketCap); the new option (also in the File menu) reads the portfolio’s
+  “transaction history” CSV export into a wallet you pick. Buys and sells come in with their
+  price, fee and note, with the export's time zone converted to UTC; other row types are listed
+  and skipped. For each token you choose where it goes: the wallet's existing asset, a coin from
+  the catalog (tickers shared by several coins are listed by market cap, and any coin can be
+  searched by name), a new manual asset priced by the file, or nowhere. Rows already recorded are
+  skipped, so importing the same file again is safe; prices that vary widely within a token are
+  flagged before importing. The “portfolio overview” export is recognised and refused with a hint.
+  A backup is made before every import.
+
 ## [1.17.1] — 2026-12-10
 
 ### Fixed

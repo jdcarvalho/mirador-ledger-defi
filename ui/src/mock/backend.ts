@@ -6,6 +6,9 @@ import type { AppState } from "../bindings/AppState";
 import type { Asset } from "../bindings/Asset";
 import type { AssetInput } from "../bindings/AssetInput";
 import type { BackupInfo } from "../bindings/BackupInfo";
+import type { CmcChoice } from "../bindings/CmcChoice";
+import type { CmcImportResult } from "../bindings/CmcImportResult";
+import type { CmcPreview } from "../bindings/CmcPreview";
 import type { BuySimulation } from "../bindings/BuySimulation";
 import type { CapitalReport } from "../bindings/CapitalReport";
 import type { CashStatus } from "../bindings/CashStatus";
@@ -922,6 +925,72 @@ const handlers: Record<string, Handler> = {
       wallets: db.wallets.length,
       transactions: db.transactions.length,
       defiEvents: db.defiEvents.length,
+    };
+  },
+  preview_cmc_import: ({ walletId }): CmcPreview => {
+    const assets = db.assets.filter((a) => a.walletId === walletId);
+    const btc = assets.find((a) => a.symbol === "BTC");
+    const day = 86_400_000;
+    return {
+      valid: true,
+      errors: [],
+      portfolioName: "Main",
+      utcOffset: "UTC-3:00",
+      priceCurrency: "USD",
+      firstDate: new Date(Date.now() - 200 * day).toISOString(),
+      lastDate: new Date(Date.now() - 3 * day).toISOString(),
+      transactions: 9,
+      tokens: [
+        {
+          symbol: "BTC",
+          buys: 4,
+          sells: 1,
+          netQuantity: "0.035",
+          priceMin: "58000",
+          priceMax: "97000",
+          existingAssetId: btc?.id ?? null,
+          existingAssetName: btc?.name ?? null,
+          candidates: [{ id: "bitcoin", symbol: "btc", name: "Bitcoin", image: null, rank: 1 }],
+          duplicates: btc ? 1 : 0,
+        },
+        {
+          symbol: "USDC",
+          buys: 2,
+          sells: 0,
+          netQuantity: "500",
+          priceMin: "1",
+          priceMax: "1",
+          existingAssetId: null,
+          existingAssetName: null,
+          candidates: [
+            { id: "usd-coin", symbol: "usdc", name: "USDC", image: null, rank: 7 },
+            { id: "bridged-usdc", symbol: "usdc", name: "Bridged USDC", image: null, rank: 900 },
+          ],
+          duplicates: 0,
+        },
+        {
+          symbol: "ZZZ",
+          buys: 2,
+          sells: 0,
+          netQuantity: "1200",
+          priceMin: "0.03",
+          priceMax: "0.18",
+          existingAssetId: null,
+          existingAssetName: null,
+          candidates: [],
+          duplicates: 0,
+        },
+      ],
+      ignored: [{ kind: "transfer", count: 2 }],
+    };
+  },
+  apply_cmc_import: ({ choices }): CmcImportResult => {
+    const picked = (choices as CmcChoice[]).filter((c) => c.target !== "skip");
+    return {
+      backupPath: "/mock/backups/backup-cmc.json",
+      transactions: picked.length * 2,
+      duplicates: 1,
+      assetsCreated: picked.filter((c) => c.target !== "existing").length,
     };
   },
   list_backups: (): BackupInfo[] => [

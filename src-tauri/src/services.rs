@@ -26,6 +26,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::state::{CmdError, CmdResult, Ctx};
 
+pub mod cmc_import;
+
 pub const CATALOG_MAX_AGE_DAYS: i64 = 7;
 
 // ---------------------------------------------------------------- portfolio
