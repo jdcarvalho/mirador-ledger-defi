@@ -1,4 +1,4 @@
-// Download page: lists every published GitHub release, grouped by operating system.
+// Download page: download buttons for the latest GitHub release; older versions are a link to GitHub.
 // Data comes straight from the public GitHub API, so a new release shows up without redeploying.
 "use strict";
 
@@ -18,12 +18,8 @@ const DYN = {
   pt: {
     download: "Baixar para",
     latestOf: (v, d) => `Versão ${v} · ${d}`,
-    latest: "mais recente",
-    prerelease: "pré-lançamento",
     otherOs: "Outros sistemas:",
     allOs: "Escolha o sistema:",
-    notes: "Novidades desta versão (em inglês)",
-    noFiles: "Sem arquivos para este sistema nesta versão.",
     none: "A primeira versão está saindo do forno. Acompanhe no GitHub:",
     error: "Não foi possível carregar a lista agora. Veja as versões direto no GitHub:",
     onGithub: "Ver releases no GitHub",
@@ -32,12 +28,8 @@ const DYN = {
   en: {
     download: "Download for",
     latestOf: (v, d) => `Version ${v} · ${d}`,
-    latest: "latest",
-    prerelease: "pre-release",
     otherOs: "Other systems:",
     allOs: "Choose your system:",
-    notes: "What's new in this version",
-    noFiles: "No files for this system in this version.",
     none: "The first version is almost out of the oven. Follow it on GitHub:",
     error: "Could not load the list right now. See the versions on GitHub:",
     onGithub: "See releases on GitHub",
@@ -125,49 +117,6 @@ function el(tag, attrs = {}, ...children) {
   return e;
 }
 
-function escapeHtml(s) {
-  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-}
-
-// Small Markdown subset used by the CHANGELOG: ### headings, "- " lists with wrapped lines, **bold**,
-// `code` and http(s) links. Input is escaped first; the install section is dropped (the page shows it).
-function renderNotes(md) {
-  const body = md.split(/^### Downloads\s*$/m)[0].trim();
-  const inline = (s) =>
-    escapeHtml(s)
-      .replace(/`([^`]+)`/g, "<code>$1</code>")
-      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
-  const out = [];
-  let list = null;
-  let para = null;
-  const flush = () => {
-    if (list) out.push(`<ul>${list.map((i) => `<li>${inline(i)}</li>`).join("")}</ul>`);
-    if (para) out.push(`<p>${inline(para)}</p>`);
-    list = para = null;
-  };
-  for (const raw of body.split("\n")) {
-    const line = raw.trimEnd();
-    if (/^#{2,4}\s/.test(line)) {
-      flush();
-      out.push(`<h4>${inline(line.replace(/^#+\s*/, ""))}</h4>`);
-    } else if (/^\s*[-*]\s/.test(line)) {
-      if (para) flush();
-      list ??= [];
-      list.push(line.replace(/^\s*[-*]\s/, ""));
-    } else if (!line.trim()) {
-      flush();
-    } else if (list && /^\s+/.test(raw)) {
-      list[list.length - 1] += ` ${line.trim()}`;
-    } else {
-      if (list) flush();
-      para = para ? `${para} ${line.trim()}` : line.trim();
-    }
-  }
-  flush();
-  return out.join("");
-}
-
 function filesByOs(release) {
   const map = { mac: [], windows: [], linux: [] };
   for (const a of release.assets || []) {
@@ -219,52 +168,6 @@ function renderPrimary(releases, id) {
   }
 }
 
-let current = "all";
-let data = [];
-
-function renderList() {
-  const root = document.getElementById("releases");
-  root.replaceChildren();
-  const latestStable = data.find((r) => !r.prerelease);
-  for (const r of data) {
-    const files = filesByOs(r);
-    const oses = current === "all" ? OS_ORDER : [current];
-    const head = el(
-      "div",
-      { class: "release-head" },
-      el("h3", {}, `Urutau ${versionOf(r)}`),
-      el("span", { class: "muted" }, fmtDate(r.published_at)),
-      r === latestStable ? el("span", { class: "tag latest" }, T.latest) : null,
-      r.prerelease ? el("span", { class: "tag" }, T.prerelease) : null,
-    );
-    const ul = el("ul", { class: "assets" });
-    for (const os of oses) {
-      for (const f of files[os]) {
-        ul.append(
-          el(
-            "li",
-            {},
-            el("span", { class: "os" }, OS_NAME[os]),
-            el("a", { href: f.url }, f.name),
-            el("span", { class: "size muted" }, fmtSize(f.size)),
-          ),
-        );
-      }
-    }
-    if (!ul.children.length) ul.append(el("li", { class: "muted" }, T.noFiles));
-
-    const card = el("article", { class: "release" }, head, ul);
-    if (r.body && renderNotes(r.body)) {
-      const md = el("div", { class: "md" });
-      md.innerHTML = renderNotes(r.body);
-      const det = el("details", {}, el("summary", {}, T.notes), md);
-      if (r === data[0]) det.open = true;
-      card.append(det);
-    }
-    root.append(card);
-  }
-}
-
 // What the page shows now, so a language switch can render it again.
 let view = "loading";
 
@@ -277,13 +180,11 @@ function showMessage(text) {
         el("div", { class: "cta-row" }, el("a", { class: "btn main", href: RELEASES_URL }, T.onGithub)),
       );
   }
-  document.getElementById("releases").replaceChildren();
 }
 
 function render() {
   if (view === "data") {
     for (const id of PRIMARY) renderPrimary(data, id);
-    renderList();
   } else if (view === "none") showMessage(T.none);
   else if (view === "error") showMessage(T.error);
 }
@@ -322,7 +223,6 @@ async function load() {
       name: r.name,
       prerelease: r.prerelease,
       published_at: r.published_at,
-      body: r.body || "",
       assets: r.assets.map((a) => ({ name: a.name, size: a.size, browser_download_url: a.browser_download_url })),
     }));
   try {
@@ -331,14 +231,6 @@ async function load() {
     /* storage full or disabled */
   }
   return list;
-}
-
-for (const b of document.querySelectorAll(".filters button")) {
-  b.addEventListener("click", () => {
-    current = b.dataset.os;
-    for (const x of document.querySelectorAll(".filters button")) x.setAttribute("aria-pressed", String(x === b));
-    renderList();
-  });
 }
 
 for (const b of document.querySelectorAll(".lang-switch button")) {
