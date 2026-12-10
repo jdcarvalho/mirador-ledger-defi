@@ -1104,6 +1104,48 @@ kbd {
   font-size: 18px;
   line-height: 1.25;
 }
+.card.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 10px 36px;
+  align-items: start;
+  background:
+    linear-gradient(135deg, rgb(56 97 251 / 9%), transparent 60%),
+    var(--card);
+  border-color: rgb(56 97 251 / 30%);
+}
+.card.wide .wide-head {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.card.wide .wide-head .ico {
+  flex: none;
+  margin-bottom: 0;
+}
+.card.wide h3 {
+  font-size: 21px;
+}
+.card.wide .muted {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.card.wide ul {
+  margin-top: 4px;
+}
+.card .tag {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgb(56 97 251 / 12%);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
 .card ul {
   margin: 12px 0 0;
   padding-left: 18px;
@@ -1584,6 +1626,9 @@ summary {
   }
 }
 @media (max-width: 960px) {
+  .card.wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .pillar,
   .pillar.flip,
   .privacy,
