@@ -21,6 +21,16 @@
   },
   {
     "q": {
+      "en": "Can I bring my portfolio from CoinMarketCap?",
+      "pt": "Dá para trazer meu portfólio da CoinMarketCap?"
+    },
+    "a": {
+      "en": "Yes. In your CoinMarketCap portfolio, export the transaction history as CSV, then choose Import → CoinMarketCap in Urutau and pick a wallet. Buys and sells are imported with date, price, fee and note; other row types are listed and skipped. For each token you choose an existing asset, a coin from the list or a manual asset, and importing the same file again does not duplicate anything. The file never leaves your computer.",
+      "pt": "Dá. No seu portfólio da CoinMarketCap, exporte o histórico de transações em CSV; no Urutau, escolha Importar → CoinMarketCap e uma carteira. Compras e vendas entram com data, preço, taxa e nota; os outros tipos de linha são listados e pulados. Para cada token você escolhe um ativo existente, uma moeda da lista ou um ativo manual, e importar o mesmo arquivo de novo não duplica nada. O arquivo não sai do seu computador."
+    }
+  },
+  {
+    "q": {
       "en": "Is it really free?",
       "pt": "É de graça mesmo?"
     },

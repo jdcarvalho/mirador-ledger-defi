@@ -8,7 +8,7 @@ Urutau (short for Urutau Ledger & DeFi) is a good fit for someone who wants to:
 - understand whether an Aave V3 position really pays off, with own capital, leverage and expenses kept apart;
 - stack Bitcoin toward a goal (Bitcoin Mission) or keep a cash percentage per wallet with rebalancing suggestions.
 
-It is not an exchange, a wallet or a trading tool: it does not hold funds, sign transactions or connect to exchange accounts. Transactions are entered by the user (or imported from its own JSON format); Aave V3 positions are read from the public address. Aave v4 is not supported yet.
+It is not an exchange, a wallet or a trading tool: it does not hold funds, sign transactions or connect to exchange accounts. Transactions are entered by the user, imported from its own JSON format or imported from a CoinMarketCap portfolio's transaction history (CSV); Aave V3 positions are read from the public address. Aave v4 is not supported yet.
 
 ## Download
 
@@ -31,6 +31,7 @@ Installers are not yet signed by Apple or Microsoft. On macOS, if the system blo
 - App lock with Touch ID, Windows Hello or the Linux user password; privacy mode that hides amounts; API keys in the operating system's vault.
 - Menu bar / system tray widget; light and dark themes; English and Portuguese; keyboard shortcuts.
 - Full export and import as documented JSON, ten automatic backups, database location of the user's choice.
+- Import of a CoinMarketCap portfolio's transaction history (CSV) into a wallet: buys and sells with date, price, fee and note; each token mapped to an existing asset, a catalog coin or a manual asset; repeated rows skipped.
 
 ## Privacy
 

@@ -106,6 +106,8 @@ new average cost. Record, snooze or dismiss it with one click.
 - Balance, change and lowest health factor in the menu bar or the system tray.
 - Backup and restore as documented JSON, with ten automatic backups and import by double-clicking
   or dragging the file.
+- Import the transaction history of a CoinMarketCap portfolio (CSV) into a wallet, choosing for
+  each token an existing asset, a coin from the catalog or a manual asset; repeated rows are skipped.
 - Choose where the database lives (for example, in a synced folder).
 - Light and dark themes, English and Portuguese, and keyboard shortcuts.
 
