@@ -1184,16 +1184,14 @@ kbd {
   text-align: center;
   margin-inline: auto;
 }
-.first-run,
-.history {
+.first-run {
   margin-top: 56px;
   background: rgb(255 255 255 / 4%);
   border: 1px solid rgb(255 255 255 / 9%);
   border-radius: 18px;
   padding: clamp(18px, 3vw, 28px);
 }
-.first-run h3,
-.history h3 {
+.first-run h3 {
   font-size: 19px;
 }
 .notes {
@@ -1211,90 +1209,6 @@ kbd {
   color: #b9c2d3;
   font-size: 14.5px;
 }
-.history {
-  margin-top: 18px;
-}
-.history-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.filters {
-  display: inline-flex;
-  gap: 4px;
-  background: rgb(255 255 255 / 6%);
-  border-radius: 999px;
-  padding: 3px;
-}
-.filters button {
-  font: 600 13px var(--font);
-  color: #b9c2d3;
-  background: none;
-  border: 0;
-  border-radius: 999px;
-  padding: 5px 12px;
-  cursor: pointer;
-}
-.filters button[aria-pressed="true"] {
-  background: #fff;
-  color: var(--night);
-}
-#releases {
-  display: grid;
-  gap: 12px;
-  margin-top: 16px;
-}
-#releases:empty {
-  display: none;
-}
-.release {
-  border-top: 1px solid rgb(255 255 255 / 9%);
-  padding-top: 14px;
-}
-.release-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 12px;
-}
-.release-head h3 {
-  font-size: 17px;
-}
-.release-head .muted,
-.release .muted {
-  color: #93a0b6;
-}
-.release .tag {
-  background: rgb(255 255 255 / 10%);
-  color: #c8d0de;
-}
-.release .tag.latest {
-  background: rgb(22 199 132 / 18%);
-  color: #4fe0a6;
-}
-.assets {
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-}
-.assets li {
-  display: grid;
-  grid-template-columns: 80px minmax(0, 1fr) auto;
-  gap: 12px;
-  font-size: 14px;
-}
-.assets .os {
-  color: #93a0b6;
-  font-weight: 600;
-}
-.assets a {
-  color: #b9c8ff;
-  word-break: break-all;
-}
 details {
   margin-top: 10px;
 }
@@ -1304,23 +1218,12 @@ summary {
   font-weight: 600;
   font-size: 14px;
 }
-.md {
-  color: #c8d0de;
+.previous-versions {
+  margin: 18px 0 0;
+  text-align: center;
   font-size: 14.5px;
 }
-.md h4 {
-  font-size: 14px;
-  margin: 14px 0 4px;
-  color: #fff;
-}
-.md ul {
-  margin: 4px 0;
-  padding-left: 20px;
-}
-.md code {
-  background: rgb(255 255 255 / 10%);
-}
-.md a {
+.previous-versions a {
   color: #b9c8ff;
 }
 
@@ -1760,12 +1663,6 @@ summary {
   .name-row img {
     width: 96px;
     height: 96px;
-  }
-  .assets li {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .assets .os {
-    grid-column: 1 / 3;
   }
 }
 
