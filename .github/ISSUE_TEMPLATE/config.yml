@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Frequently asked questions
+    url: https://urutau.xyz/#faq
+    about: Installation, privacy, Aave and average cost — the most common questions are answered here.
+  - name: Guides
+    url: https://urutau.xyz/guides/
+    about: Real profit on Aave, health factor, average cost and private portfolio tracking.
+  - name: Download the latest version
+    url: https://github.com/jdcarvalho/urutau-ledger-defi/releases/latest
+    about: Many problems are already fixed in the latest release.

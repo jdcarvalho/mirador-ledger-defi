@@ -1,0 +1,50 @@
+name: Feature request
+description: Suggest an idea or an improvement for Urutau.
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! Português também é bem-vindo.
+
+        Start with the **problem** you want to solve; the best solution often shows up once we
+        understand it together.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem do you want to solve?
+      description: What are you trying to do, and what gets in the way today?
+      placeholder: "When I … I have to … which is hard because …"
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: How do you imagine it?
+      description: The solution you have in mind. Sketches or screenshots are welcome (without real data).
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: How do you handle it today?
+      description: Workarounds, other apps or spreadsheets you use for this.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area of the app
+      options:
+        - Portfolio / positions
+        - Transactions / average cost
+        - Aave (DeFi)
+        - Bitcoin Mission
+        - Rebalancing / target cash
+        - Quotes / prices
+        - Backup / import / export
+        - Website
+        - Other
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I would like to help build it (see CONTRIBUTING.md).
