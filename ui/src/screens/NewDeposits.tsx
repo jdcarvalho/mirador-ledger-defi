@@ -92,49 +92,51 @@ export function NewDeposits() {
                     {f.crypto(e.amount)} {e.asset}
                   </td>
                   <td className="num">{e.valueUsdAtDate ? f.fiat(e.valueUsdAtDate, "USD") : "—"}</td>
-                  <td className="row-actions">
-                    {e.type === "supply" ? (
-                      <>
-                        <SourceWalletSelect
-                          asset={e.asset}
-                          value={sourceOf(e)}
-                          onChange={(w) => setSources((s) => ({ ...s, [e.id]: w }))}
-                        />
-                        <button className="btn primary small" onClick={() => void mark(e, "own_capital")}>
-                          ✓ {t("deposits.markOwn")}
-                        </button>
-                        <button className="btn small" onClick={() => void mark(e, "leverage")}>
-                          {t("deposits.keepLeverage")}
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <button className="btn small" onClick={() => void mark(e, "leverage")}>
-                          {t("deposits.keepLeverage")}
-                        </button>
-                        <select
-                          className="input small"
-                          aria-label={t("defi.reason")}
-                          value={reasons[e.id] ?? ""}
-                          onChange={(ev) => setReasons((r) => ({ ...r, [e.id]: ev.target.value }))}
-                        >
-                          <option value="">{t("defi.reason")}…</option>
-                          {EXPENSE_REASONS.map((r) => (
-                            <option key={r} value={r}>
-                              {t(`defi.reasons.${r}`)}
-                            </option>
-                          ))}
-                        </select>
-                        <button
-                          className="btn small"
-                          disabled={!reasons[e.id]}
-                          title={reasons[e.id] ? undefined : t("defi.reasonRequired")}
-                          onClick={() => void mark(e, "expense", reasons[e.id])}
-                        >
-                          {t("deposits.markExpense")}
-                        </button>
-                      </>
-                    )}
+                  <td className="actions-cell">
+                    <div className="row-actions">
+                      {e.type === "supply" ? (
+                        <>
+                          <SourceWalletSelect
+                            asset={e.asset}
+                            value={sourceOf(e)}
+                            onChange={(w) => setSources((s) => ({ ...s, [e.id]: w }))}
+                          />
+                          <button className="btn primary small" onClick={() => void mark(e, "own_capital")}>
+                            ✓ {t("deposits.markOwn")}
+                          </button>
+                          <button className="btn small" onClick={() => void mark(e, "leverage")}>
+                            {t("deposits.keepLeverage")}
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button className="btn small" onClick={() => void mark(e, "leverage")}>
+                            {t("deposits.keepLeverage")}
+                          </button>
+                          <select
+                            className="input small"
+                            aria-label={t("defi.reason")}
+                            value={reasons[e.id] ?? ""}
+                            onChange={(ev) => setReasons((r) => ({ ...r, [e.id]: ev.target.value }))}
+                          >
+                            <option value="">{t("defi.reason")}…</option>
+                            {EXPENSE_REASONS.map((r) => (
+                              <option key={r} value={r}>
+                                {t(`defi.reasons.${r}`)}
+                              </option>
+                            ))}
+                          </select>
+                          <button
+                            className="btn small"
+                            disabled={!reasons[e.id]}
+                            title={reasons[e.id] ? undefined : t("defi.reasonRequired")}
+                            onClick={() => void mark(e, "expense", reasons[e.id])}
+                          >
+                            {t("deposits.markExpense")}
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}

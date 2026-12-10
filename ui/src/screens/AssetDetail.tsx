@@ -336,23 +336,25 @@ export function AssetDetail({ route }: { route: Extract<Route, { kind: "asset" }
                     <span className={`chip-static ${tx.fundingSource}`}>{t(`tx.${tx.fundingSource}`)}</span>
                   </td>
                   <td className="muted ellipsis">{tx.note}</td>
-                  <td className="row-actions">
-                    {(tx.type === "buy" || tx.type === "sell" || tx.type === "adjustment") && (
+                  <td className="actions-cell">
+                    <div className="row-actions">
+                      {(tx.type === "buy" || tx.type === "sell" || tx.type === "adjustment") && (
+                        <button
+                          className="icon-btn"
+                          aria-label={t("common.edit")}
+                          onClick={() => openDialog({ kind: "tx", opts: { edit: tx } })}
+                        >
+                          ✎
+                        </button>
+                      )}
                       <button
                         className="icon-btn"
-                        aria-label={t("common.edit")}
-                        onClick={() => openDialog({ kind: "tx", opts: { edit: tx } })}
+                        aria-label={t("common.delete")}
+                        onClick={() => void removeTx(tx)}
                       >
-                        ✎
+                        🗑
                       </button>
-                    )}
-                    <button
-                      className="icon-btn"
-                      aria-label={t("common.delete")}
-                      onClick={() => void removeTx(tx)}
-                    >
-                      🗑
-                    </button>
+                    </div>
                   </td>
                 </tr>
               ))}

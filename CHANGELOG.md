@@ -6,6 +6,11 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
 
 ## [Unreleased]
 
+### Fixed
+- Transactions table (and New deposits): the edit/delete column no longer breaks the row — its
+  border and the sell-row tint line up with the rest again. The buttons now sit in a flex wrapper
+  inside the cell instead of turning the cell itself into a flex box.
+
 ## [1.17.0] — 2026-12-10
 
 ### Added
