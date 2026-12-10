@@ -1344,8 +1344,61 @@ table.mini {
   margin-left: -1px;
   background: var(--border);
 }
+/* Reached milestones: gold bar with a glowing gem on top; the latest one pulses. */
 .mission-tick.hit {
-  background: #b86a0c;
+  --gold-glow: rgba(255, 196, 40, 0.75);
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #fff6c2, #f5c542 45%, #b8860b);
+  box-shadow:
+    0 0 4px 1px var(--gold-glow),
+    0 0 10px 2px rgba(255, 190, 40, 0.35);
+  z-index: 1;
+}
+.mission-tick.hit::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 1px;
+  background: linear-gradient(135deg, #fffbe0, #ffd54a 40%, #c8901a);
+  box-shadow: 0 0 6px 1px var(--gold-glow);
+}
+.mission-tick.latest::before {
+  animation: mission-gem 2.4s ease-in-out infinite;
+}
+.mission-tick.latest {
+  animation: mission-glow 2.4s ease-in-out infinite;
+}
+@keyframes mission-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 4px 1px var(--gold-glow),
+      0 0 10px 2px rgba(255, 190, 40, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 6px 2px var(--gold-glow),
+      0 0 18px 6px rgba(255, 190, 40, 0.55);
+  }
+}
+@keyframes mission-gem {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(45deg) scale(1);
+    box-shadow: 0 0 6px 1px var(--gold-glow);
+  }
+  50% {
+    transform: translateX(-50%) rotate(45deg) scale(1.25);
+    box-shadow:
+      0 0 10px 3px var(--gold-glow),
+      0 0 22px 6px rgba(255, 200, 60, 0.45);
+  }
 }
 .mission-tick.goal {
   width: 0;
@@ -1359,8 +1412,32 @@ table.mini {
   white-space: nowrap;
 }
 .mission-tick.hit .mission-label {
-  color: #b86a0c;
-  font-weight: 600;
+  font-weight: 700;
+  color: #b8860b;
+  background: linear-gradient(100deg, #b8860b 0%, #e0a91f 35%, #fff1a8 50%, #e0a91f 65%, #b8860b 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: mission-shine 3.5s ease-in-out infinite;
+}
+@keyframes mission-shine {
+  0%,
+  35% {
+    background-position: 100% 0;
+  }
+  70%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mission-tick.hit,
+  .mission-tick.hit::before,
+  .mission-tick.hit .mission-label {
+    animation: none !important;
+  }
 }
 .mission-tick.goal .mission-label {
   transform: translateX(-100%);

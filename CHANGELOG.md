@@ -17,6 +17,9 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
   currency with the percentage below — buys show the open result of the lot against the current
   price (fees included in the cost), sells show the realized result against the average cost at the
   time of the sale. The cost engine now reports each transaction's cost basis and realized P&L.
+- Bitcoin Mission: reached milestones turn gold, with a glowing gem on top of the tick and a shine
+  sweeping across the label; the latest milestone reached pulses. Animations are off when the system
+  asks for reduced motion.
 
 ## [1.16.1] — 2026-12-09
 
