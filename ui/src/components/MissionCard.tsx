@@ -34,11 +34,12 @@ export function MissionCard({ mission, onEdit }: { mission: MissionProgress; onE
         {mission.milestones.map((m, i) => {
           const left = (Number(m) / target) * 100;
           const hit = i < mission.reached;
+          const latest = i === mission.reached - 1;
           const dense = mission.milestones.length > 20;
           return (
             <div
               key={m}
-              className={`mission-tick ${hit ? "hit" : ""} ${i === mission.milestones.length - 1 ? "goal" : ""}`}
+              className={`mission-tick ${hit ? "hit" : ""} ${latest ? "latest" : ""} ${i === mission.milestones.length - 1 ? "goal" : ""}`}
               style={{ left: `${left}%` }}
               title={btc(m)}
             >
