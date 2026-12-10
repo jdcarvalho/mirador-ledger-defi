@@ -3,6 +3,8 @@
 //! The file is the portable source of truth: transactions are stored and every derived value
 //! (quantity, average cost, P&L) is recomputed. Quotes are not exported.
 
+pub mod cmc;
+
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};

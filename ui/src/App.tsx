@@ -9,6 +9,7 @@ import { UpdateBanner } from "./components/UpdateBanner";
 import { DefiAccountDialog } from "./dialogs/DefiAccountDialog";
 import { ExportDialog } from "./dialogs/ExportDialog";
 import { ImportSheet } from "./dialogs/ImportSheet";
+import { CmcImportSheet } from "./dialogs/CmcImportSheet";
 import { TransactionSheet } from "./dialogs/TransactionSheet";
 import { WalletDialog } from "./dialogs/WalletDialog";
 import { onJsonDrop } from "./files";
@@ -32,6 +33,8 @@ function Dialogs() {
       return <TransactionSheet opts={dialog.opts} />;
     case "import":
       return <ImportSheet key={dialog.path ?? "pick"} initialPath={dialog.path} />;
+    case "cmc":
+      return <CmcImportSheet walletId={dialog.walletId} />;
     case "export":
       return <ExportDialog />;
     case "defi":

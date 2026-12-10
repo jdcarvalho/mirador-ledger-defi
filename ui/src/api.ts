@@ -11,6 +11,9 @@ import type { BuySimulation } from "./bindings/BuySimulation";
 import type { CatalogCoin } from "./bindings/CatalogCoin";
 import type { ChartPoint } from "./bindings/ChartPoint";
 import type { ClassifyInput } from "./bindings/ClassifyInput";
+import type { CmcChoice } from "./bindings/CmcChoice";
+import type { CmcImportResult } from "./bindings/CmcImportResult";
+import type { CmcPreview } from "./bindings/CmcPreview";
 import type { DefiAccount } from "./bindings/DefiAccount";
 import type { DefiAccountInput } from "./bindings/DefiAccountInput";
 import type { DefiEvent } from "./bindings/DefiEvent";
@@ -76,6 +79,11 @@ export const api = {
   previewImport: (path: string) => invoke<ImportPreview>("preview_import", { path }),
   applyImport: (path: string, mode: ImportMode) => invoke<ImportResult>("apply_import", { path, mode }),
   listBackups: () => invoke<BackupInfo[]>("list_backups"),
+  // CoinMarketCap transaction history (CSV) into an existing wallet
+  previewCmcImport: (path: string, walletId: string) =>
+    invoke<CmcPreview>("preview_cmc_import", { path, walletId }),
+  applyCmcImport: (path: string, walletId: string, choices: CmcChoice[]) =>
+    invoke<CmcImportResult>("apply_cmc_import", { path, walletId, choices }),
   // SQLite database location (Preferences)
   databaseInfo: () => invoke<DatabaseInfo>("database_info"),
   moveDatabase: (destDir: string) => invoke<DatabaseInfo>("move_database", { destDir }),

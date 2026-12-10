@@ -1798,3 +1798,33 @@ table.mini {
 td.actions-cell {
   white-space: nowrap;
 }
+
+/* CoinMarketCap import */
+table.cmc-tokens td {
+  vertical-align: top;
+}
+table.cmc-tokens select.input {
+  min-width: 18rem;
+}
+table.cmc-tokens .warn-text {
+  margin: 0.25rem 0 0;
+  max-width: 26rem;
+}
+.cmc-search {
+  margin-top: 0.4rem;
+}
+.cmc-results {
+  list-style: none;
+  margin: 0.3rem 0;
+  padding: 0;
+  max-height: 11rem;
+  overflow: auto;
+}
+.cmc-results li {
+  padding: 0.15rem 0;
+}
+.cmc-results .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}

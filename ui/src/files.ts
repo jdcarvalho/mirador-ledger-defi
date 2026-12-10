@@ -16,6 +16,17 @@ export async function pickJsonToOpen(): Promise<string | null> {
   return typeof r === "string" ? r : null;
 }
 
+const CSV_FILTER = [{ name: "CSV", extensions: ["csv"] }];
+
+/** Asks the user for a .csv file (CoinMarketCap export). */
+export async function pickCsvToOpen(): Promise<string | null> {
+  if (e2ePath()) return e2ePath();
+  if (!isTauri()) return "/mock/Main_with_transaction_history.csv";
+  const { open } = await import("@tauri-apps/plugin-dialog");
+  const r = await open({ multiple: false, directory: false, filters: CSV_FILTER });
+  return typeof r === "string" ? r : null;
+}
+
 /** Asks for a folder (system dialog), e.g. where to move the database. */
 export async function pickFolder(defaultPath?: string): Promise<string | null> {
   if (e2ePath()) return e2ePath();

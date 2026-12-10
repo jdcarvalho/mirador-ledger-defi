@@ -390,6 +390,76 @@ pub async fn apply_import(
     })
 }
 
+// ---------- CoinMarketCap CSV ----------
+
+const MAX_CSV_BYTES: u64 = 20 * 1024 * 1024;
+
+fn read_cmc_csv(path: &str) -> CmdResult<portfolio_io::cmc::CmcFile> {
+    let p = PathBuf::from(path);
+    if p.extension()
+        .and_then(|e| e.to_str())
+        .map(|e| e.eq_ignore_ascii_case("csv"))
+        != Some(true)
+    {
+        return Err(CmdError::new("io.not_csv", "only .csv files"));
+    }
+    let too_big = std::fs::metadata(&p)
+        .map_err(|e| CmdError::new("io.read_failed", e.to_string()))?
+        .len()
+        > MAX_CSV_BYTES;
+    if too_big {
+        return Err(CmdError::new("io.too_big", "file too large"));
+    }
+    let bytes = std::fs::read(&p).map_err(|e| CmdError::new("io.read_failed", e.to_string()))?;
+    Ok(portfolio_io::cmc::parse(&String::from_utf8_lossy(&bytes)))
+}
+
+/// Reads a CoinMarketCap transaction history and says where each token would go in the wallet.
+/// The catalog is brought up to date first so tokens can be matched to coins.
+#[tauri::command]
+pub async fn preview_cmc_import(
+    ctx: State<'_, Ctx>,
+    path: String,
+    wallet_id: String,
+) -> CmdResult<CmcPreview> {
+    let file = read_cmc_csv(&path)?;
+    if let Err(e) = svc::ensure_catalog(&ctx).await {
+        tracing::warn!("catalog before CMC preview: {}", e.message);
+    }
+    svc::cmc_import::preview(&ctx.store(), &file, &path, &wallet_id)
+}
+
+#[tauri::command]
+pub async fn apply_cmc_import(
+    app: AppHandle,
+    ctx: State<'_, Ctx>,
+    path: String,
+    wallet_id: String,
+    choices: Vec<CmcChoice>,
+) -> CmdResult<CmcImportResult> {
+    let file = read_cmc_csv(&path)?;
+    let mut store = ctx.store();
+    let backup = portfolio_io::backup(&store, &ctx.backups_dir(), &ctx.version)?;
+    let applied = svc::cmc_import::apply(&mut store, &file, &wallet_id, &choices)?;
+    let _ = svc::complete_assets_from_catalog(&store);
+    drop(store);
+    changed(&app);
+    if applied.transactions > 0 {
+        let app2 = app.clone();
+        tauri::async_runtime::spawn(async move {
+            use tauri::Manager;
+            let ctx = app2.state::<Ctx>();
+            do_refresh(&app2, &ctx).await;
+        });
+    }
+    Ok(CmcImportResult {
+        backup_path: backup.to_string_lossy().into(),
+        transactions: applied.transactions,
+        duplicates: applied.duplicates,
+        assets_created: applied.assets_created,
+    })
+}
+
 #[tauri::command]
 pub fn list_backups(ctx: State<'_, Ctx>) -> CmdResult<Vec<BackupInfo>> {
     Ok(portfolio_io::list_backups(&ctx.backups_dir())?)

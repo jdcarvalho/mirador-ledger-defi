@@ -44,6 +44,15 @@ export function Toolbar() {
         >
           {t("toolbar.import")}
         </button>
+        {state && state.wallets.length > 0 && (
+          <button
+            className="btn ghost"
+            onClick={() => openDialog({ kind: "cmc", walletId })}
+            title={t("cmc.title")}
+          >
+            {t("toolbar.importCmc")}
+          </button>
+        )}
         <button className="btn ghost" onClick={() => openDialog({ kind: "export" })} title={`${MOD}E`}>
           {t("toolbar.export")}
         </button>
