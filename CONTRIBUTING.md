@@ -9,11 +9,12 @@ your contribution.
 
 ## Ways to help
 
-- **Report a bug:** open an [issue](https://github.com/jdcarvalho/urutau-ledger-defi/issues)
-  with your operating system, the app version (Preferences › About), what you did, what you
-  expected and what happened. **Never paste your JSON backup, addresses or real balances**: use
+- **Report a bug:** open a [bug report](https://github.com/jdcarvalho/urutau-ledger-defi/issues/new?template=bug_report.yml);
+  the form asks for your operating system, the app version (Preferences › About), what you did,
+  what you expected and what happened. **Never paste your JSON backup, addresses or real balances**: use
   sample values.
-- **Suggest an idea:** open an issue describing the problem you want to solve before the solution.
+- **Suggest an idea:** open a [feature request](https://github.com/jdcarvalho/urutau-ledger-defi/issues/new?template=feature_request.yml)
+  describing the problem you want to solve before the solution.
   That helps us find the best path together.
 - **Test on other systems:** the app is developed mostly on macOS. Testing on Windows and on Linux
   distributions is very valuable.
