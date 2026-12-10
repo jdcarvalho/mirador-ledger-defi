@@ -1794,3 +1794,7 @@ table.mini {
   font-size: 11px;
   margin-left: 0;
 }
+/* Action buttons sit in a flex wrapper; the cell itself stays a table cell. */
+td.actions-cell {
+  white-space: nowrap;
+}
