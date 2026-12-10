@@ -6,6 +6,8 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
 
 ## [Unreleased]
 
+## [1.18.0] — 2026-12-10
+
 ### Added
 - **Import from CoinMarketCap**: the toolbar’s Import button is now a menu (Urutau · CoinMarketCap); the new option (also in the File menu) reads the portfolio’s
   “transaction history” CSV export into a wallet you pick. Buys and sells come in with their
