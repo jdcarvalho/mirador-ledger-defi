@@ -54,6 +54,23 @@ pub struct PositionStats {
     pub incomplete: bool,
     /// More was sold/transferred than held at some point.
     pub oversold: bool,
+    /// Per-transaction cost and realized P&L, in `cost_currency`, in chronological order.
+    pub tx_pnl: Vec<TxPnl>,
+}
+
+/// What one transaction contributed to the position, in the position's `cost_currency`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct TxPnl {
+    pub tx_id: String,
+    /// Cost basis: for inbound with a price, quantity × unit price + fee (the lot's cost);
+    /// for sells, sold quantity × average cost at the time of the sale.
+    #[ts(type = "string | null")]
+    pub cost: Option<Decimal>,
+    /// Sells: proceeds − fee − sold quantity × average cost at the time of the sale.
+    #[ts(type = "string | null")]
+    pub realized: Option<Decimal>,
 }
 
 impl PositionStats {
@@ -129,6 +146,11 @@ pub fn compute_position(
             };
             s.total_cost += t.quantity * unit + fee_cost;
             s.quantity += q_in;
+            s.tx_pnl.push(TxPnl {
+                tx_id: t.id.clone(),
+                cost: price.map(|p| t.quantity * p + fee_cost),
+                realized: None,
+            });
             match t.funding_source {
                 FundingSource::Own => s.own_quantity += q_in,
                 FundingSource::Leverage => s.leverage_quantity += q_in,
@@ -142,16 +164,29 @@ pub fn compute_position(
                 q_out
             };
             let a = avg(&s);
+            let mut realized = None;
+            let mut basis = None;
             if t.tx_type == TxType::Sell {
                 let sold = t.quantity.min(q_out);
                 match price {
-                    Some(p) => s.realized_pnl += sold * p - fee_cost - sold * a,
+                    Some(p) => {
+                        let r = sold * p - fee_cost - sold * a;
+                        s.realized_pnl += r;
+                        realized = Some(r);
+                        basis = Some(sold * a);
+                    }
                     None => s.incomplete = true,
                 }
             } else if !fee_cost.is_zero() {
                 // Network fee on transfers is a realized loss.
                 s.realized_pnl -= fee_cost;
+                realized = Some(-fee_cost);
             }
+            s.tx_pnl.push(TxPnl {
+                tx_id: t.id.clone(),
+                cost: basis,
+                realized,
+            });
             let before = s.quantity;
             s.quantity -= q_out;
             s.total_cost = if s.quantity.is_zero() {
@@ -309,6 +344,14 @@ mod tests {
         assert_eq!(pos.quantity, dec!(1));
         assert_eq!(pos.realized_pnl, dec!(145));
         assert_eq!(pos.unrealized_pnl(dec!(300)), dec!(150));
+        let costs: Vec<_> = pos.tx_pnl.iter().map(|x| x.cost).collect();
+        let realized: Vec<_> = pos.tx_pnl.iter().map(|x| x.realized).collect();
+        assert_eq!(
+            costs,
+            vec![Some(dec!(100)), Some(dec!(200)), Some(dec!(150))]
+        );
+        assert_eq!(realized, vec![None, None, Some(dec!(145))]);
+        assert_eq!(pos.tx_pnl[2].tx_id, txs[2].id);
     }
 
     #[test]

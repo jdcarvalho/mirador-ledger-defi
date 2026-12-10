@@ -6,6 +6,18 @@ updated with `npm run version:bump -- patch|minor|major`. Releases run from a `v
 
 ## [Unreleased]
 
+## [1.17.0] — 2026-12-10
+
+### Added
+- Asset transactions table: buys and sells are told apart at a glance. The type is a colored pill
+  (▲ green for buys and incoming transfers, ▼ red for sells and outgoing transfers, grey for
+  adjustments), each row has a matching colored edge, quantities are signed (+/−) and colored, and
+  sell rows get a faint red tint.
+- Asset transactions table: the Fee column gives way to **P&L** per transaction, in the base
+  currency with the percentage below — buys show the open result of the lot against the current
+  price (fees included in the cost), sells show the realized result against the average cost at the
+  time of the sale. The cost engine now reports each transaction's cost basis and realized P&L.
+
 ## [1.16.1] — 2026-12-09
 
 ### Fixed
