@@ -264,7 +264,7 @@ const ptBR = {
       "No portfólio da CoinMarketCap, exporte o “histórico de transações” (CSV) e escolha o arquivo aqui. Compras e vendas entram na carteira escolhida; o custo médio é recalculado pelo Urutau.",
     wallet: "Carteira de destino",
     noWallet: "Crie uma carteira antes de importar.",
-    portfolio: "Portfólio na CMC",
+    portfolio: "Portfólio na CoinMarketCap",
     period: "Período",
     ignored: "Linhas ignoradas",
     ignoredHint: "só compras e vendas são importadas",
@@ -285,7 +285,7 @@ const ptBR = {
     ambiguous: "Há mais de uma moeda com este símbolo: confira se é a certa.",
     duplicates: "{{count}} transação(ões) já existem neste ativo e serão puladas.",
     priceSpread:
-      "Os preços variam de {{min}} a {{max}} no arquivo: confira se não há erro de digitação na CMC.",
+      "Os preços variam de {{min}} a {{max}} no arquivo: confira se não há erro de digitação na CoinMarketCap.",
     manualHint:
       "Ativos manuais não têm cotação automática: o preço fica o da última transação do arquivo e pode ser editado depois.",
     apply: "Importar {{count}} transações",

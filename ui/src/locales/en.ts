@@ -268,7 +268,7 @@ const en: Shape<Messages> = {
       "In your CoinMarketCap portfolio, export the “transaction history” (CSV) and pick the file here. Buys and sells go into the chosen wallet; Urutau recomputes the average cost.",
     wallet: "Destination wallet",
     noWallet: "Create a wallet before importing.",
-    portfolio: "CMC portfolio",
+    portfolio: "CoinMarketCap portfolio",
     period: "Period",
     ignored: "Skipped rows",
     ignoredHint: "only buys and sells are imported",
@@ -288,7 +288,7 @@ const en: Shape<Messages> = {
     notInCatalog: "Not in Urutau's coin list: search by name or create a manual asset.",
     ambiguous: "More than one coin uses this symbol: check it is the right one.",
     duplicates: "{{count}} transaction(s) already exist in this asset and will be skipped.",
-    priceSpread: "Prices range from {{min}} to {{max}} in the file: check for a typo on CMC.",
+    priceSpread: "Prices range from {{min}} to {{max}} in the file: check for a typo on CoinMarketCap.",
     manualHint:
       "Manual assets have no automatic quote: the price is the last one in the file and can be edited later.",
     apply: "Import {{count}} transactions",
