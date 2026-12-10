@@ -16,9 +16,15 @@
 //   site/i18n.js                                  landing texts in both languages (switch in place)
 //   site/robots.txt, site/sitemap.xml, site/llms.txt
 //
+// Cache busting: GitHub Pages serves every file with max-age=600, so each page links style.css,
+// app.js, i18n.js and icon.png as "?v=<content hash>". A changed file gets a new URL and is fetched
+// together with the new page, instead of mixing an old script with a new page. Editing one of
+// those files therefore needs a rebuild (the --check run catches it).
+//
 //   node scripts/build-site.mjs          write the files
 //   node scripts/build-site.mjs --check  fail if they are out of date
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import qrcode from "../ui/node_modules/qrcode-generator/dist/qrcode.mjs";
@@ -521,6 +527,20 @@ const out = {
   "site/sitemap.xml": sitemap(),
   "site/llms.txt": fromTemplate("site-src/llms.txt"),
 };
+
+// ---------- cache busting ----------
+
+const hash = (buf) => createHash("sha256").update(buf).digest("hex").slice(0, 10);
+const ASSET_HASH = {
+  "style.css": hash(readFileSync(new URL("site/style.css", root))),
+  "app.js": hash(readFileSync(new URL("site/app.js", root))),
+  "i18n.js": hash(out["site/i18n.js"]),
+  "icon.png": hash(readFileSync(new URL("site/icon.png", root))),
+};
+const ASSET_REF = /((?:href|src)="(?:\.\.\/|\/)*)(style\.css|app\.js|i18n\.js|icon\.png)"/g;
+for (const p of Object.keys(out)) {
+  if (p.endsWith(".html")) out[p] = out[p].replace(ASSET_REF, (_, pre, name) => `${pre}${name}?v=${ASSET_HASH[name]}"`);
+}
 
 if (process.argv.includes("--check")) {
   const stale = Object.entries(out).filter(([p, c]) => {
